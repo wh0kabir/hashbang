@@ -219,3 +219,53 @@ def test_exact_threshold_boundaries_and_schema_serialization():
     roundtrip = AuditReport.model_validate_json(report.model_dump_json())
     assert len(roundtrip.issues) == 1
     assert len(roundtrip.images[0].predictions) == 2
+
+
+def test_systemic_model_failure_propagates_and_does_not_return_empty():
+    import pytest
+
+    class BrokenModelDetector:
+        model_name = "broken_detector"
+        weights_name = "NONE"
+        device = "cpu"
+
+        def detect(self, image_path, *, class_names=None, min_confidence=0.3):
+            raise RuntimeError("CUDA device-side assert or missing weights")
+
+    rec = _img("a.jpg")
+    with pytest.raises(RuntimeError, match="AI inference failed"):
+        verify_images(".", [rec], CLASSES, detector=BrokenModelDetector())
+
+
+def test_corrupt_images_logged_and_valid_images_still_audited():
+    det = FakeDetector({
+        "valid.jpg": [("person", 0.91, BBox(x1=0.1, y1=0.1, x2=0.5, y2=0.5))],
+    })
+    skipped: list[dict[str, str]] = []
+    issues, info = verify_images(
+        ".",
+        [_img("corrupt.jpg"), _img("valid.jpg")],
+        CLASSES,
+        detector=det,
+        skipped_images=skipped,
+    )
+    assert len(skipped) == 1
+    assert skipped[0]["image_id"] == "images/corrupt.jpg"
+    assert len(issues) == 1
+    assert issues[0].image_id == "images/valid.jpg"
+    assert info.seconds_per_image is not None
+
+
+def test_all_corrupt_images_reports_none_seconds_per_image():
+    det = FakeDetector({})
+    skipped: list[dict[str, str]] = []
+    issues, info = verify_images(
+        ".",
+        [_img("corrupt.jpg"), _img("meta_corrupt.jpg", width=None, height=None)],
+        CLASSES,
+        detector=det,
+        skipped_images=skipped,
+    )
+    assert issues == []
+    assert len(skipped) == 2
+    assert info.seconds_per_image is None

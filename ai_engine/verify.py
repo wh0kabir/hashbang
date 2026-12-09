@@ -5,12 +5,15 @@ SUSPECTED issues for a human to review, never confirmed errors.
 """
 from __future__ import annotations
 
+import logging
 import time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable, Optional
 
-from ai_engine.detector import DEFAULT_MODEL_NAME, ObjectDetector
+from PIL import UnidentifiedImageError
+
+from ai_engine.detector import DEFAULT_MODEL_NAME, CorruptImageError, ObjectDetector
 from shared.schema import (
     BBox,
     ImageRecord,
@@ -21,6 +24,8 @@ from shared.schema import (
     Severity,
     Source,
 )
+
+logger = logging.getLogger(__name__)
 
 ProgressFn = Callable[[float, str], None]
 
@@ -228,11 +233,16 @@ def verify_images(
     progress: Optional[ProgressFn] = None,
     config: Optional[VerifyConfig] = None,
     detector: Optional[Any] = None,
+    skipped_images: Optional[list[dict[str, str]]] = None,
 ) -> tuple[list[Issue], ModelInfo]:
     """Run the detector on every decodable image and compare with annotations.
 
     Side effect: fills image.predictions (all detections >= 0.3 confidence,
     so the UI can draw them) on the ImageRecord objects passed in.
+
+    Corrupt/unreadable images are logged and skipped without crashing the audit.
+    Systemic model initialization or inference errors propagate with diagnostic
+    context so they are never silently reported as a clean dataset.
 
     Returns (issues, model_info). Issues: MISSING_ANNOTATION, WRONG_CLASS,
     BAD_BOX_POSITION, all with source=Source.AI, confidence and
@@ -257,6 +267,10 @@ def verify_images(
             progress(idx / total, f"AI verifying {image.image_id} ({idx + 1}/{total})")
 
         if image.width is None or image.height is None:
+            reason = "missing image dimensions (marked corrupt at load time)"
+            logger.warning("Skipping %s: %s", image.image_id, reason)
+            if skipped_images is not None:
+                skipped_images.append({"image_id": image.image_id, "reason": reason})
             image.predictions = []
             continue
 
@@ -268,15 +282,29 @@ def verify_images(
                 min_confidence=cfg.store_threshold,
             )
             processed += 1
-        except Exception:
-            # Corrupt or unreadable image: skip AI checks without crashing the audit.
+        except (CorruptImageError, UnidentifiedImageError, FileNotFoundError, OSError) as exc:
+            reason = f"corrupt or unreadable image ({exc})"
+            logger.warning("Skipping %s: %s", image.image_id, reason)
+            if skipped_images is not None:
+                skipped_images.append({"image_id": image.image_id, "reason": reason})
             image.predictions = []
             continue
+        except Exception as exc:
+            raise RuntimeError(
+                f"AI inference failed on '{image.image_id}' using model "
+                f"'{getattr(det, 'model_name', cfg.model_name)}': {exc}"
+            ) from exc
 
         all_issues.extend(_compare_image(image, detections, class_to_id, cfg))
 
     elapsed = time.perf_counter() - t_start
-    sec_per_image = round(elapsed / processed, 4) if processed > 0 else 0.0
+    sec_per_image: Optional[float] = round(elapsed / processed, 4) if processed > 0 else None
+
+    if total > 0 and processed == 0:
+        logger.warning(
+            "AI verification skipped all %d images (no valid images processed).",
+            total,
+        )
 
     if progress is not None:
         progress(1.0, f"AI verification complete ({processed}/{total} images)")

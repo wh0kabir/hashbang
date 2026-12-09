@@ -105,3 +105,76 @@ def test_detector_cache_hit_invalidation_and_corrupt_recovery(tmp_path: Path):
 def test_detector_unsupported_model_raises():
     with pytest.raises(ValueError, match="Unsupported model"):
         ObjectDetector(model_name="nonexistent_model")
+
+
+@pytest.mark.parametrize(
+    "bad_payload",
+    [
+        # Out-of-range confidence
+        {
+            "model_name": "fasterrcnn_mobilenet_v3_large_fpn",
+            "weights_name": "COCO_V1",
+            "store_threshold": 0.3,
+            "detections": [{"class_name": "person", "confidence": 1.5, "bbox": {"x1": 0.1, "y1": 0.1, "x2": 0.5, "y2": 0.5}}],
+        },
+        # Invalid bbox (x1 >= x2)
+        {
+            "model_name": "fasterrcnn_mobilenet_v3_large_fpn",
+            "weights_name": "COCO_V1",
+            "store_threshold": 0.3,
+            "detections": [{"class_name": "person", "confidence": 0.9, "bbox": {"x1": 0.5, "y1": 0.1, "x2": 0.2, "y2": 0.5}}],
+        },
+        # Illegitimate category name not in model categories
+        {
+            "model_name": "fasterrcnn_mobilenet_v3_large_fpn",
+            "weights_name": "COCO_V1",
+            "store_threshold": 0.3,
+            "detections": [{"class_name": "unicorn", "confidence": 0.9, "bbox": {"x1": 0.1, "y1": 0.1, "x2": 0.5, "y2": 0.5}}],
+        },
+        # Mismatched store_threshold
+        {
+            "model_name": "fasterrcnn_mobilenet_v3_large_fpn",
+            "weights_name": "COCO_V1",
+            "store_threshold": 0.9,
+            "detections": [{"class_name": "person", "confidence": 0.9, "bbox": {"x1": 0.1, "y1": 0.1, "x2": 0.5, "y2": 0.5}}],
+        },
+    ],
+)
+def test_detector_rejects_invalid_cache_and_regenerates(tmp_path: Path, bad_payload: dict):
+    img_path = tmp_path / "img.png"
+    _make_rgb_image(img_path, color=(40, 50, 60), size=(100, 100))
+
+    cache_dir = tmp_path / "cache"
+    cache_dir.mkdir()
+    unrelated_cache = cache_dir / "unrelated_other_image.json"
+    unrelated_cache.write_text("{}", encoding="utf-8")
+
+    det = ObjectDetector(device="cpu", cache_dir=cache_dir, store_threshold=0.3)
+    det.categories = ["__background__", "person", "bowl"]
+
+    from ai_engine.detector import compute_file_sha256
+
+    cpath = det._cache_path(compute_file_sha256(img_path))
+    cpath.write_text(json.dumps(bad_payload), encoding="utf-8")
+
+    class FakeModel:
+        calls = 0
+
+        def __call__(self, tensors):
+            self.calls += 1
+            return [
+                {
+                    "boxes": torch.tensor([[10.0, 10.0, 50.0, 50.0]]),
+                    "scores": torch.tensor([0.92]),
+                    "labels": torch.tensor([1]),
+                }
+            ]
+
+    fake = FakeModel()
+    det._model = fake
+
+    res = det.detect(img_path, class_names=["person"])
+    assert fake.calls == 1
+    assert len(res) == 1
+    assert res[0][0] == "person"
+    assert unrelated_cache.exists()

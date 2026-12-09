@@ -8,11 +8,14 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
+import os
+import tempfile
 from pathlib import Path
 from typing import Any, Optional, Sequence
 
 import torch
-from PIL import Image
+from PIL import Image, UnidentifiedImageError
 from torchvision.models.detection import (
     FasterRCNN_MobileNet_V3_Large_FPN_Weights,
     FasterRCNN_ResNet50_FPN_Weights,
@@ -40,6 +43,10 @@ _MODEL_REGISTRY: dict[str, tuple[Any, Any]] = {
 _IGNORED_CATEGORIES = {"", "N/A", "__background__", "background"}
 
 
+class CorruptImageError(OSError):
+    """Raised when an individual image file cannot be opened or decoded."""
+
+
 def select_device(preferred: Optional[str] = None) -> str:
     """Select the best available torch execution device (CUDA, MPS, or CPU)."""
     if preferred is not None:
@@ -54,9 +61,12 @@ def select_device(preferred: Optional[str] = None) -> str:
 def compute_file_sha256(path: str | Path) -> str:
     """Return the hex SHA-256 digest of a file's raw bytes."""
     h = hashlib.sha256()
-    with Path(path).open("rb") as f:
-        for chunk in iter(lambda: f.read(65536), b""):
-            h.update(chunk)
+    try:
+        with Path(path).open("rb") as f:
+            for chunk in iter(lambda: f.read(65536), b""):
+                h.update(chunk)
+    except OSError as exc:
+        raise CorruptImageError(f"Cannot read image '{path}': {exc}") from exc
     return h.hexdigest()
 
 
@@ -94,6 +104,9 @@ def normalize_xyxy_box(
     zero/negative area.
     """
     if width <= 0 or height <= 0:
+        return None
+    vals = (x1, y1, x2, y2)
+    if not all(math.isfinite(float(v)) for v in vals):
         return None
     nx1 = _clamp01(x1 / width)
     ny1 = _clamp01(y1 / height)
@@ -153,25 +166,56 @@ class ObjectDetector:
             return None
         try:
             raw = json.loads(cache_file.read_text(encoding="utf-8"))
-            if not isinstance(raw, dict) or raw.get("model_name") != self.model_name:
+            if not isinstance(raw, dict):
+                return None
+            if raw.get("model_name") != self.model_name:
                 return None
             if raw.get("weights_name") != self.weights_name:
                 return None
+            cached_thresh = raw.get("store_threshold")
+            if not isinstance(cached_thresh, (int, float)) or not math.isfinite(float(cached_thresh)):
+                return None
+            if abs(float(cached_thresh) - self.store_threshold) > 1e-6:
+                return None
+
             items = raw.get("detections")
             if not isinstance(items, list):
                 return None
+
+            valid_categories = {c for c in self.categories if c and c not in _IGNORED_CATEGORIES}
             results: list[tuple[str, float, BBox]] = []
             for item in items:
-                cls_name = str(item["class_name"])
-                conf = float(item["confidence"])
-                b = item["bbox"]
-                bbox = BBox(x1=float(b["x1"]), y1=float(b["y1"]), x2=float(b["x2"]), y2=float(b["y2"]))
+                if not isinstance(item, dict):
+                    return None
+                cls_name = item.get("class_name")
+                if not isinstance(cls_name, str) or cls_name not in valid_categories:
+                    return None
+                conf_raw = item.get("confidence")
+                if not isinstance(conf_raw, (int, float)) or isinstance(conf_raw, bool):
+                    return None
+                conf = float(conf_raw)
+                if not math.isfinite(conf) or not (0.0 <= conf <= 1.0):
+                    return None
+
+                b = item.get("bbox")
+                if not isinstance(b, dict):
+                    return None
+                coords = []
+                for key in ("x1", "y1", "x2", "y2"):
+                    v = b.get(key)
+                    if not isinstance(v, (int, float)) or isinstance(v, bool) or not math.isfinite(float(v)):
+                        return None
+                    coords.append(float(v))
+                bbox = BBox(x1=coords[0], y1=coords[1], x2=coords[2], y2=coords[3])
+                if not bbox.is_valid():
+                    return None
                 results.append((cls_name, conf, bbox))
             return results
         except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError):
             return None
 
     def _write_cache(self, cache_file: Path, detections: list[tuple[str, float, BBox]]) -> None:
+        tmp_path: Optional[Path] = None
         try:
             cache_file.parent.mkdir(parents=True, exist_ok=True)
             payload = {
@@ -192,9 +236,21 @@ class ObjectDetector:
                     for cls_name, conf, bbox in detections
                 ],
             }
-            cache_file.write_text(json.dumps(payload), encoding="utf-8")
+            fd, tmp_name = tempfile.mkstemp(
+                prefix=f".{cache_file.stem}.",
+                suffix=".tmp",
+                dir=str(cache_file.parent),
+            )
+            tmp_path = Path(tmp_name)
+            with os.fdopen(fd, "w", encoding="utf-8") as f:
+                json.dump(payload, f)
+            os.replace(tmp_path, cache_file)
         except OSError:
-            pass
+            if tmp_path is not None and tmp_path.exists():
+                try:
+                    tmp_path.unlink()
+                except OSError:
+                    pass
 
     def detect(
         self,
@@ -207,6 +263,8 @@ class ObjectDetector:
 
         Results are cached at `store_threshold` (0.3 by default) independently of
         downstream `flag_threshold` or `class_names` filtering.
+        Raises CorruptImageError if the image file cannot be read or decoded.
+        Systemic model/PyTorch errors propagate directly.
         """
         path = Path(image_path)
         threshold = self.store_threshold if min_confidence is None else float(min_confidence)
@@ -216,14 +274,18 @@ class ObjectDetector:
         raw_detections = self._read_cache(cache_file)
 
         if raw_detections is None:
-            with Image.open(path) as img:
-                rgb = img.convert("RGB")
-                width, height = rgb.size
-                tensor = self._transforms(rgb).to(self.device)
+            try:
+                with Image.open(path) as img:
+                    rgb = img.convert("RGB")
+                    width, height = rgb.size
+                    tensor = self._transforms(rgb)
+            except (FileNotFoundError, UnidentifiedImageError, OSError, ValueError) as exc:
+                raise CorruptImageError(f"Cannot decode image '{path}': {exc}") from exc
 
             model = self._ensure_model()
+            tensor_dev = tensor.to(self.device)
             with torch.inference_mode():
-                outputs = model([tensor])
+                outputs = model([tensor_dev])
 
             output = outputs[0]
             boxes = output["boxes"].detach().cpu().tolist()
@@ -233,7 +295,7 @@ class ObjectDetector:
             raw_detections = []
             for box, score, label_id in zip(boxes, scores, labels):
                 conf = float(score)
-                if conf < self.store_threshold:
+                if not math.isfinite(conf) or conf < self.store_threshold:
                     continue
                 cls_name = map_coco_label(int(label_id), self.categories)
                 if cls_name is None:
