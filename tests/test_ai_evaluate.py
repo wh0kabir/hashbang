@@ -171,3 +171,84 @@ def test_evaluate_report_end_to_end_synthetic(tmp_path: Path):
     assert abs(res["overall"]["recall"] - 0.5) < 1e-4
     assert abs(res["overall"]["precision_lower_bound"] - 1.0) < 1e-4
     assert "lower bound" in out_md.read_text(encoding="utf-8").lower()
+
+
+def test_duplicate_partial_filename_1_vs_11_does_not_match():
+    gt = [
+        {
+            "image_id": "images/copy_11.jpg",
+            "type": "duplicate_image",
+            "detail": "exact copy of images/11.jpg",
+        }
+    ]
+    # Issue is for images/1.jpg with related_image_id images/copy_1.jpg -> must NOT match 11.jpg!
+    issues = [
+        _issue("ISS-0001", "images/1.jpg", IssueType.DUPLICATE_IMAGE, related_image_id="images/copy_1.jpg"),
+    ]
+    metrics = compute_metrics(issues, gt)
+    assert metrics["overall"]["matched"] == 0
+
+
+def test_duplicate_pair_exact_reversed_and_unrelated_copy():
+    gt = [
+        {
+            "image_id": "images/copy_a.jpg",
+            "original_image_id": "images/orig.jpg",
+            "type": "duplicate_image",
+            "detail": "structured original_image_id",
+        }
+    ]
+    # Unrelated copy sharing the same original -> must NOT match
+    unrelated = [_issue("ISS-0001", "images/orig.jpg", IssueType.DUPLICATE_IMAGE, related_image_id="images/copy_b.jpg")]
+    assert compute_metrics(unrelated, gt)["overall"]["matched"] == 0
+
+    # Reversed pair (orig -> copy_a) -> MUST match
+    reversed_pair = [_issue("ISS-0001", "images/orig.jpg", IssueType.DUPLICATE_IMAGE, related_image_id="images/copy_a.jpg")]
+    assert compute_metrics(reversed_pair, gt)["overall"]["matched"] == 1
+
+    # Direct pair (copy_a -> orig) -> MUST match
+    direct_pair = [_issue("ISS-0001", "images/copy_a.jpg", IssueType.DUPLICATE_IMAGE, related_image_id="images/orig.jpg")]
+    assert compute_metrics(direct_pair, gt)["overall"]["matched"] == 1
+
+
+def test_duplicate_detail_only_and_competing_issues():
+    gt = [
+        {
+            "image_id": "images/dup_1.jpg",
+            "type": "near_duplicate_image",
+            "detail": "near duplicate of 000000000009.jpg",
+        }
+    ]
+    issues = [
+        _issue("ISS-0001", "images/000000000009.jpg", IssueType.NEAR_DUPLICATE_IMAGE, related_image_id="images/dup_1.jpg", priority=0.9),
+        _issue("ISS-0002", "images/dup_1.jpg", IssueType.NEAR_DUPLICATE_IMAGE, related_image_id="images/000000000009.jpg", priority=0.5),
+    ]
+    metrics = compute_metrics(issues, gt)
+    assert metrics["overall"]["matched"] == 1
+    assert metrics["overall"]["unmatched_flags"] == 1
+
+
+def test_maximum_cardinality_matching_avoids_greedy_blocking():
+    # Issue 1 (higher priority) overlaps both GT A (IoU 1.0) and GT B (IoU 0.5).
+    # Issue 2 (lower priority) ONLY overlaps GT A (IoU 0.8).
+    # Greedy matching would pair Issue 1 -> GT A, leaving Issue 2 unmatched.
+    # Maximum-cardinality matching pairs Issue 1 -> GT B and Issue 2 -> GT A (2 matches).
+    gt = [
+        {"image_id": "images/1.jpg", "type": "missing_annotation", "detail": "GT A", "box": [0.0, 0.0, 0.4, 0.4]},
+        {"image_id": "images/1.jpg", "type": "missing_annotation", "detail": "GT B", "box": [0.2, 0.0, 0.6, 0.4]},
+    ]
+    issues = [
+        _issue("ISS-0001", "images/1.jpg", IssueType.MISSING_ANNOTATION, bbox=BBox(x1=0.0, y1=0.0, x2=0.45, y2=0.4), priority=0.95),
+        _issue("ISS-0002", "images/1.jpg", IssueType.MISSING_ANNOTATION, bbox=BBox(x1=0.0, y1=0.0, x2=0.35, y2=0.4), priority=0.75),
+    ]
+    match = match_issues_to_ground_truth(issues, gt, iou_threshold=0.3)
+    assert len(match.matched_pairs) == 2
+
+
+def test_malformed_ground_truth_raises_value_error():
+    import pytest
+
+    with pytest.raises(ValueError, match="invalid 'type'"):
+        compute_metrics([], [{"image_id": "images/1.jpg", "type": "not_a_real_type"}])
+    with pytest.raises(ValueError, match="malformed 'box'"):
+        compute_metrics([], [{"image_id": "images/1.jpg", "type": "missing_annotation", "box": [0.1, 0.2]}])
