@@ -1,0 +1,1775 @@
+[
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000049.jpg",
+    "type": "missing_annotation",
+    "source": "ai",
+    "severity": "medium",
+    "priority_score": 0.7718,
+    "confidence": 0.7718,
+    "class_name": "person",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.29268357885165475,
+      "y1": 0.6734994506835937,
+      "x2": 0.3182919119286725,
+      "y2": 0.733845703125
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected missing annotation: detector sees 'person' (77% confidence) with no nearby human label.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000049.jpg",
+    "type": "bad_box_position",
+    "source": "ai",
+    "severity": "low",
+    "priority_score": 0.5416,
+    "confidence": 0.9027,
+    "class_name": "person",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.31084,
+      "y1": 0.52264,
+      "x2": 0.46021,
+      "y2": 0.6485000000000001
+    },
+    "suggested_bbox": {
+      "x1": 0.3908608904660843,
+      "y1": 0.5211883544921875,
+      "x2": 0.457037337495899,
+      "y2": 0.6452844848632813
+    },
+    "related_image_id": null,
+    "message": "Suspected misplaced box: 'person' label overlaps detector box (90% confidence) by only 43% IoU.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000049.jpg",
+    "type": "bad_box_position",
+    "source": "ai",
+    "severity": "low",
+    "priority_score": 0.5078,
+    "confidence": 0.8464,
+    "class_name": "person",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.3132287,
+      "y1": 0.66842,
+      "x2": 0.3445673,
+      "y2": 0.73556
+    },
+    "suggested_bbox": {
+      "x1": 0.3050629022553211,
+      "y1": 0.6728408203125,
+      "x2": 0.3335329391199147,
+      "y2": 0.7340192260742188
+    },
+    "related_image_id": null,
+    "message": "Suspected misplaced box: 'person' label overlaps detector box (85% confidence) by only 48% IoU.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000049.jpg",
+    "type": "bad_box_position",
+    "source": "ai",
+    "severity": "low",
+    "priority_score": 0.4783,
+    "confidence": 0.7972,
+    "class_name": "person",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.7462987999999999,
+      "y1": 0.6668000000000001,
+      "x2": 0.7748552,
+      "y2": 0.72166
+    },
+    "suggested_bbox": {
+      "x1": 0.7321682026380003,
+      "y1": 0.6541175537109375,
+      "x2": 0.7683296904476296,
+      "y2": 0.7217449951171875
+    },
+    "related_image_id": null,
+    "message": "Suspected misplaced box: 'person' label overlaps detector box (80% confidence) by only 43% IoU.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000071.jpg",
+    "type": "missing_annotation",
+    "source": "ai",
+    "severity": "medium",
+    "priority_score": 0.7938,
+    "confidence": 0.7938,
+    "class_name": "car",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.964057731628418,
+      "y1": 0.555206298828125,
+      "x2": 1.0,
+      "y2": 0.584126718727076
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected missing annotation: detector sees 'car' (79% confidence) with no nearby human label.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000071.jpg",
+    "type": "bad_box_position",
+    "source": "ai",
+    "severity": "low",
+    "priority_score": 0.5254,
+    "confidence": 0.8757,
+    "class_name": "car",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.81670355,
+      "y1": 0.5244135000000001,
+      "x2": 0.85475045,
+      "y2": 0.5525825
+    },
+    "suggested_bbox": {
+      "x1": 0.8142255783081055,
+      "y1": 0.5171894557039503,
+      "x2": 0.8520999908447265,
+      "y2": 0.5418891727644513
+    },
+    "related_image_id": null,
+    "message": "Suspected misplaced box: 'car' label overlaps detector box (88% confidence) by only 45% IoU.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000074.jpg",
+    "type": "bad_box_position",
+    "source": "ai",
+    "severity": "low",
+    "priority_score": 0.4685,
+    "confidence": 0.7808,
+    "class_name": "person",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.51084405,
+      "y1": 0.22781675,
+      "x2": 0.5320159499999999,
+      "y2": 0.28868525
+    },
+    "suggested_bbox": {
+      "x1": 0.510474967956543,
+      "y1": 0.217559599540603,
+      "x2": 0.5392347812652588,
+      "y2": 0.34923567794298344
+    },
+    "related_image_id": null,
+    "message": "Suspected misplaced box: 'person' label overlaps detector box (78% confidence) by only 34% IoU.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000074.jpg",
+    "type": "bad_box_position",
+    "source": "ai",
+    "severity": "low",
+    "priority_score": 0.5306,
+    "confidence": 0.8844,
+    "class_name": "person",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.55721855,
+      "y1": 0.22410800000000003,
+      "x2": 0.58176545,
+      "y2": 0.346362
+    },
+    "suggested_bbox": {
+      "x1": 0.5450252532958985,
+      "y1": 0.22506876842516688,
+      "x2": 0.5728599071502686,
+      "y2": 0.3505394805764928
+    },
+    "related_image_id": null,
+    "message": "Suspected misplaced box: 'person' label overlaps detector box (88% confidence) by only 41% IoU.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000074.jpg",
+    "type": "bad_box_position",
+    "source": "ai",
+    "severity": "low",
+    "priority_score": 0.4645,
+    "confidence": 0.7742,
+    "class_name": "person",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.43298445,
+      "y1": 0.2437555,
+      "x2": 0.45693754999999997,
+      "y2": 0.3538025
+    },
+    "suggested_bbox": {
+      "x1": 0.4201951026916504,
+      "y1": 0.19445797199374634,
+      "x2": 0.46047024726867675,
+      "y2": 0.3596386976645026
+    },
+    "related_image_id": null,
+    "message": "Suspected misplaced box: 'person' label overlaps detector box (77% confidence) by only 40% IoU.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000089.jpg",
+    "type": "missing_annotation",
+    "source": "ai",
+    "severity": "high",
+    "priority_score": 0.9499,
+    "confidence": 0.9499,
+    "class_name": "microwave",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.003249628096818924,
+      "y1": 0.07950166066487631,
+      "x2": 0.18179547786712646,
+      "y2": 0.38644634882609047
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected missing annotation: detector sees 'microwave' (95% confidence) with no nearby human label.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000089.jpg",
+    "type": "bad_box_position",
+    "source": "ai",
+    "severity": "medium",
+    "priority_score": 0.5565,
+    "confidence": 0.9275,
+    "class_name": "knife",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.8682343,
+      "y1": 0.21020799999999998,
+      "x2": 0.9008436999999999,
+      "y2": 0.49975
+    },
+    "suggested_bbox": {
+      "x1": 0.8440999984741211,
+      "y1": 0.2005524476369222,
+      "x2": 0.887322998046875,
+      "y2": 0.5072136243184407
+    },
+    "related_image_id": null,
+    "message": "Suspected misplaced box: 'knife' label overlaps detector box (93% confidence) by only 32% IoU.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000094.jpg",
+    "type": "wrong_class",
+    "source": "ai",
+    "severity": "medium",
+    "priority_score": 0.6476,
+    "confidence": 0.7196,
+    "class_name": "truck",
+    "suggested_class": "car",
+    "bbox": {
+      "x1": 0.846875,
+      "y1": 0.6159255,
+      "x2": 0.975937,
+      "y2": 0.8349185
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected wrong class: label says 'truck', but detector sees 'car' (72% confidence, IoU 0.78).",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000109.jpg",
+    "type": "missing_annotation",
+    "source": "ai",
+    "severity": "medium",
+    "priority_score": 0.7818,
+    "confidence": 0.7818,
+    "class_name": "boat",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.010716839879751205,
+      "y1": 0.06367945212584275,
+      "x2": 0.08543673753738404,
+      "y2": 0.25716295609107387
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected missing annotation: detector sees 'boat' (78% confidence) with no nearby human label.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000110.jpg",
+    "type": "bad_box_position",
+    "source": "ai",
+    "severity": "low",
+    "priority_score": 0.4784,
+    "confidence": 0.7973,
+    "class_name": "chair",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.381188,
+      "y1": 0.286687,
+      "x2": 0.5121720000000001,
+      "y2": 0.533979
+    },
+    "suggested_bbox": {
+      "x1": 0.38237411975860597,
+      "y1": 0.2778065999348958,
+      "x2": 0.4722921848297119,
+      "y2": 0.38826300303141276
+    },
+    "related_image_id": null,
+    "message": "Suspected misplaced box: 'chair' label overlaps detector box (80% confidence) by only 28% IoU.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000113.jpg",
+    "type": "missing_annotation",
+    "source": "ai",
+    "severity": "high",
+    "priority_score": 0.9932,
+    "confidence": 0.9932,
+    "class_name": "person",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.8199188525860126,
+      "y1": 0.12182331085205078,
+      "x2": 0.9963095738337591,
+      "y2": 0.676573371887207
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected missing annotation: detector sees 'person' (99% confidence) with no nearby human label.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000133.jpg",
+    "type": "missing_annotation",
+    "source": "ai",
+    "severity": "high",
+    "priority_score": 0.9731,
+    "confidence": 0.9731,
+    "class_name": "bed",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.008462243527173997,
+      "y1": 0.047229615847269694,
+      "x2": 0.9284048080444336,
+      "y2": 0.9064069747924804
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected missing annotation: detector sees 'bed' (97% confidence) with no nearby human label.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000149.jpg",
+    "type": "bad_box_position",
+    "source": "ai",
+    "severity": "medium",
+    "priority_score": 0.5529,
+    "confidence": 0.9215,
+    "class_name": "kite",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.6809845999999999,
+      "y1": 0.1932942,
+      "x2": 0.6972034,
+      "y2": 0.2224998
+    },
+    "suggested_bbox": {
+      "x1": 0.6776914596557617,
+      "y1": 0.188494602096415,
+      "x2": 0.7012980937957763,
+      "y2": 0.2332253500679943
+    },
+    "related_image_id": null,
+    "message": "Suspected misplaced box: 'kite' label overlaps detector box (92% confidence) by only 45% IoU.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000154.jpg",
+    "type": "missing_annotation",
+    "source": "ai",
+    "severity": "high",
+    "priority_score": 0.9996,
+    "confidence": 0.9996,
+    "class_name": "zebra",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.04602985248074319,
+      "y1": 0.49124879837036134,
+      "x2": 0.8285722576203893,
+      "y2": 0.9925707817077637
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected missing annotation: detector sees 'zebra' (100% confidence) with no nearby human label.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000164.jpg",
+    "type": "missing_annotation",
+    "source": "ai",
+    "severity": "medium",
+    "priority_score": 0.739,
+    "confidence": 0.739,
+    "class_name": "microwave",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.19928783178329468,
+      "y1": 0.5165068626403808,
+      "x2": 0.3233182430267334,
+      "y2": 0.6078229268391927
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected missing annotation: detector sees 'microwave' (74% confidence) with no nearby human label.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000164.jpg",
+    "type": "missing_annotation",
+    "source": "ai",
+    "severity": "medium",
+    "priority_score": 0.702,
+    "confidence": 0.702,
+    "class_name": "bottle",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.6025096416473389,
+      "y1": 0.2684035619099935,
+      "x2": 0.6122213363647461,
+      "y2": 0.31766557693481445
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected missing annotation: detector sees 'bottle' (70% confidence) with no nearby human label.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000164.jpg",
+    "type": "bad_box_position",
+    "source": "ai",
+    "severity": "low",
+    "priority_score": 0.5113,
+    "confidence": 0.8522,
+    "class_name": "wine glass",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.09154665000000001,
+      "y1": 0.4085831,
+      "x2": 0.12226535,
+      "y2": 0.4869789
+    },
+    "suggested_bbox": {
+      "x1": 0.11078524589538574,
+      "y1": 0.3949001312255859,
+      "x2": 0.1333065629005432,
+      "y2": 0.48731203079223634
+    },
+    "related_image_id": null,
+    "message": "Suspected misplaced box: 'wine glass' label overlaps detector box (85% confidence) by only 25% IoU.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000164.jpg",
+    "type": "bad_box_position",
+    "source": "ai",
+    "severity": "low",
+    "priority_score": 0.4948,
+    "confidence": 0.8247,
+    "class_name": "wine glass",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.1277505,
+      "y1": 0.407208,
+      "x2": 0.1518755,
+      "y2": 0.48970800000000003
+    },
+    "suggested_bbox": {
+      "x1": 0.13308861255645751,
+      "y1": 0.3920170783996582,
+      "x2": 0.1609414577484131,
+      "y2": 0.4886232058207194
+    },
+    "related_image_id": null,
+    "message": "Suspected misplaced box: 'wine glass' label overlaps detector box (82% confidence) by only 49% IoU.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000164.jpg",
+    "type": "bad_box_position",
+    "source": "ai",
+    "severity": "low",
+    "priority_score": 0.4869,
+    "confidence": 0.8115,
+    "class_name": "dining table",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.5824685000000001,
+      "y1": 0.95649965,
+      "x2": 0.7967495,
+      "y2": 0.98766635
+    },
+    "suggested_bbox": {
+      "x1": 0.5073377132415772,
+      "y1": 0.9448160171508789,
+      "x2": 0.8635595321655274,
+      "y2": 0.9943901697794596
+    },
+    "related_image_id": null,
+    "message": "Suspected misplaced box: 'dining table' label overlaps detector box (81% confidence) by only 38% IoU.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000194.jpg",
+    "type": "missing_annotation",
+    "source": "ai",
+    "severity": "medium",
+    "priority_score": 0.7477,
+    "confidence": 0.7477,
+    "class_name": "broccoli",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.5285314559936524,
+      "y1": 0.5998992284138998,
+      "x2": 0.6312849044799804,
+      "y2": 0.9627202987670899
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected missing annotation: detector sees 'broccoli' (75% confidence) with no nearby human label.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000196.jpg",
+    "type": "missing_annotation",
+    "source": "ai",
+    "severity": "high",
+    "priority_score": 0.8871,
+    "confidence": 0.8871,
+    "class_name": "dining table",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.0,
+      "y1": 0.09522106647491455,
+      "x2": 0.9955376625061035,
+      "y2": 1.0
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected missing annotation: detector sees 'dining table' (89% confidence) with no nearby human label.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000196.jpg",
+    "type": "missing_annotation",
+    "source": "ai",
+    "severity": "high",
+    "priority_score": 0.805,
+    "confidence": 0.805,
+    "class_name": "bowl",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.03885408639907837,
+      "y1": 0.47918399175008136,
+      "x2": 0.6260627746582031,
+      "y2": 0.9870730717976888
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected missing annotation: detector sees 'bowl' (80% confidence) with no nearby human label.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000196.jpg",
+    "type": "bad_box_position",
+    "source": "ai",
+    "severity": "low",
+    "priority_score": 0.4366,
+    "confidence": 0.7277,
+    "class_name": "carrot",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.7002658500000001,
+      "y1": 0.75774975,
+      "x2": 0.73617215,
+      "y2": 0.8463122500000001
+    },
+    "suggested_bbox": {
+      "x1": 0.6900615215301513,
+      "y1": 0.7706157048543294,
+      "x2": 0.767496919631958,
+      "y2": 0.9027548472086588
+    },
+    "related_image_id": null,
+    "message": "Suspected misplaced box: 'carrot' label overlaps detector box (73% confidence) by only 25% IoU.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000196.jpg",
+    "type": "bad_box_position",
+    "source": "ai",
+    "severity": "low",
+    "priority_score": 0.4514,
+    "confidence": 0.7523,
+    "class_name": "carrot",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.6113126,
+      "y1": 0.7805624999999999,
+      "x2": 0.6497814,
+      "y2": 0.8926875
+    },
+    "suggested_bbox": {
+      "x1": 0.584373140335083,
+      "y1": 0.792303466796875,
+      "x2": 0.6612780094146729,
+      "y2": 0.9286682764689128
+    },
+    "related_image_id": null,
+    "message": "Suspected misplaced box: 'carrot' label overlaps detector box (75% confidence) by only 35% IoU.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000241.jpg",
+    "type": "missing_annotation",
+    "source": "ai",
+    "severity": "high",
+    "priority_score": 0.9068,
+    "confidence": 0.9068,
+    "class_name": "cup",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.001269335796435674,
+      "y1": 0.9340397834777832,
+      "x2": 0.09036448001861572,
+      "y2": 1.0
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected missing annotation: detector sees 'cup' (91% confidence) with no nearby human label.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000257.jpg",
+    "type": "missing_annotation",
+    "source": "ai",
+    "severity": "high",
+    "priority_score": 0.8909,
+    "confidence": 0.8909,
+    "class_name": "car",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.8119224548339844,
+      "y1": 0.7386183420817057,
+      "x2": 0.9961015701293945,
+      "y2": 0.9918874104817709
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected missing annotation: detector sees 'car' (89% confidence) with no nearby human label.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000257.jpg",
+    "type": "wrong_class",
+    "source": "ai",
+    "severity": "medium",
+    "priority_score": 0.6856,
+    "confidence": 0.7618,
+    "class_name": "truck",
+    "suggested_class": "bus",
+    "bbox": {
+      "x1": 0.08631199999999999,
+      "y1": 0.6273124999999999,
+      "x2": 0.306984,
+      "y2": 0.7519795
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected wrong class: label says 'truck', but detector sees 'bus' (76% confidence, IoU 0.83).",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000257.jpg",
+    "type": "bad_box_position",
+    "source": "ai",
+    "severity": "low",
+    "priority_score": 0.4408,
+    "confidence": 0.7347,
+    "class_name": "traffic light",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.1395312,
+      "y1": 0.41091615000000004,
+      "x2": 0.1762968,
+      "y2": 0.47920785
+    },
+    "suggested_bbox": {
+      "x1": 0.13829056024551392,
+      "y1": 0.4089003245035807,
+      "x2": 0.16296600103378295,
+      "y2": 0.462872568766276
+    },
+    "related_image_id": null,
+    "message": "Suspected misplaced box: 'traffic light' label overlaps detector box (73% confidence) by only 46% IoU.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000257.jpg",
+    "type": "bad_box_position",
+    "source": "ai",
+    "severity": "low",
+    "priority_score": 0.4306,
+    "confidence": 0.7177,
+    "class_name": "person",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.89215655,
+      "y1": 0.682896,
+      "x2": 0.91520345,
+      "y2": 0.770896
+    },
+    "suggested_bbox": {
+      "x1": 0.9027691841125488,
+      "y1": 0.679477310180664,
+      "x2": 0.9311015129089355,
+      "y2": 0.7645952860514323
+    },
+    "related_image_id": null,
+    "message": "Suspected misplaced box: 'person' label overlaps detector box (72% confidence) by only 30% IoU.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000257.jpg",
+    "type": "bad_box_position",
+    "source": "ai",
+    "severity": "low",
+    "priority_score": 0.5265,
+    "confidence": 0.8776,
+    "class_name": "traffic light",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.1405158,
+      "y1": 0.3707706,
+      "x2": 0.1640002,
+      "y2": 0.4012914
+    },
+    "suggested_bbox": {
+      "x1": 0.1344483256340027,
+      "y1": 0.37061456044514973,
+      "x2": 0.1664747714996338,
+      "y2": 0.46699021657307943
+    },
+    "related_image_id": null,
+    "message": "Suspected misplaced box: 'traffic light' label overlaps detector box (88% confidence) by only 23% IoU.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000308.jpg",
+    "type": "missing_annotation",
+    "source": "ai",
+    "severity": "high",
+    "priority_score": 0.8814,
+    "confidence": 0.8814,
+    "class_name": "potted plant",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.4898396015167236,
+      "y1": 0.31641409430705325,
+      "x2": 0.5437380313873291,
+      "y2": 0.378011318439609
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected missing annotation: detector sees 'potted plant' (88% confidence) with no nearby human label.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000308.jpg",
+    "type": "bad_box_position",
+    "source": "ai",
+    "severity": "low",
+    "priority_score": 0.5031,
+    "confidence": 0.8385,
+    "class_name": "person",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.07146849999999999,
+      "y1": 0.03600949999999997,
+      "x2": 0.3261095,
+      "y2": 0.6601645
+    },
+    "suggested_bbox": {
+      "x1": 0.04273909330368042,
+      "y1": 0.0860608329235668,
+      "x2": 0.2156266450881958,
+      "y2": 0.7299753108494719
+    },
+    "related_image_id": null,
+    "message": "Suspected misplaced box: 'person' label overlaps detector box (84% confidence) by only 44% IoU.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000309.jpg",
+    "type": "wrong_class",
+    "source": "ai",
+    "severity": "medium",
+    "priority_score": 0.6502,
+    "confidence": 0.7224,
+    "class_name": "dog",
+    "suggested_class": "sheep",
+    "bbox": {
+      "x1": 0.7002495,
+      "y1": 0.1190835,
+      "x2": 0.8549665,
+      "y2": 0.32516649999999997
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected wrong class: label says 'dog', but detector sees 'sheep' (72% confidence, IoU 0.91).",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000315.jpg",
+    "type": "bad_box_position",
+    "source": "ai",
+    "severity": "low",
+    "priority_score": 0.4604,
+    "confidence": 0.7673,
+    "class_name": "umbrella",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.3170465,
+      "y1": 0.26171,
+      "x2": 0.5176715,
+      "y2": 0.42824399999999996
+    },
+    "suggested_bbox": {
+      "x1": 0.43144841194152833,
+      "y1": 0.2693424626870792,
+      "x2": 0.5914883613586426,
+      "y2": 0.42625902519851433
+    },
+    "related_image_id": null,
+    "message": "Suspected misplaced box: 'umbrella' label overlaps detector box (77% confidence) by only 30% IoU.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000315.jpg",
+    "type": "bad_box_position",
+    "source": "ai",
+    "severity": "low",
+    "priority_score": 0.5369,
+    "confidence": 0.8949,
+    "class_name": "chair",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.31784349999999995,
+      "y1": 0.6449415000000001,
+      "x2": 0.7736405,
+      "y2": 0.9505625
+    },
+    "suggested_bbox": {
+      "x1": 0.3188262701034546,
+      "y1": 0.5431111891878293,
+      "x2": 0.49252634048461913,
+      "y2": 0.825105975327503
+    },
+    "related_image_id": null,
+    "message": "Suspected misplaced box: 'chair' label overlaps detector box (89% confidence) by only 20% IoU.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000321.jpg",
+    "type": "wrong_class",
+    "source": "ai",
+    "severity": "medium",
+    "priority_score": 0.66,
+    "confidence": 0.7334,
+    "class_name": "sandwich",
+    "suggested_class": "hot dog",
+    "bbox": {
+      "x1": 0.12273399999999998,
+      "y1": 0.09091700000000003,
+      "x2": 0.459734,
+      "y2": 0.880521
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected wrong class: label says 'sandwich', but detector sees 'hot dog' (73% confidence, IoU 0.95).",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000332.jpg",
+    "type": "wrong_class",
+    "source": "ai",
+    "severity": "high",
+    "priority_score": 0.8663,
+    "confidence": 0.9626,
+    "class_name": "cup",
+    "suggested_class": "bowl",
+    "bbox": {
+      "x1": 0.138203,
+      "y1": 0.0,
+      "x2": 0.409547,
+      "y2": 0.149875
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected wrong class: label says 'cup', but detector sees 'bowl' (96% confidence, IoU 0.88).",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000332.jpg",
+    "type": "missing_annotation",
+    "source": "ai",
+    "severity": "high",
+    "priority_score": 0.8093,
+    "confidence": 0.8093,
+    "class_name": "cup",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.9175335884094238,
+      "y1": 0.0,
+      "x2": 0.9991385459899902,
+      "y2": 0.36031697591145834
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected missing annotation: detector sees 'cup' (81% confidence) with no nearby human label.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000349.jpg",
+    "type": "missing_annotation",
+    "source": "ai",
+    "severity": "high",
+    "priority_score": 0.8101,
+    "confidence": 0.8101,
+    "class_name": "fire hydrant",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.819762134552002,
+      "y1": 0.22998108863830566,
+      "x2": 0.985279655456543,
+      "y2": 0.8766664505004883
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected missing annotation: detector sees 'fire hydrant' (81% confidence) with no nearby human label.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000360.jpg",
+    "type": "bad_box_position",
+    "source": "ai",
+    "severity": "medium",
+    "priority_score": 0.5749,
+    "confidence": 0.9581,
+    "class_name": "person",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.52204,
+      "y1": 0.37002635,
+      "x2": 0.62624,
+      "y2": 0.46855965000000005
+    },
+    "suggested_bbox": {
+      "x1": 0.4827874145507812,
+      "y1": 0.36028251139322914,
+      "x2": 0.6344129638671875,
+      "y2": 0.5394762369791667
+    },
+    "related_image_id": null,
+    "message": "Suspected misplaced box: 'person' label overlaps detector box (96% confidence) by only 38% IoU.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000384.jpg",
+    "type": "missing_annotation",
+    "source": "ai",
+    "severity": "high",
+    "priority_score": 0.9051,
+    "confidence": 0.9051,
+    "class_name": "couch",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.004137134605459033,
+      "y1": 0.6551314353942871,
+      "x2": 0.40334511658535943,
+      "y2": 0.9656327247619629
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected missing annotation: detector sees 'couch' (91% confidence) with no nearby human label.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000384.jpg",
+    "type": "wrong_class",
+    "source": "ai",
+    "severity": "medium",
+    "priority_score": 0.7116,
+    "confidence": 0.7907,
+    "class_name": "laptop",
+    "suggested_class": "book",
+    "bbox": {
+      "x1": 0.27665955000000003,
+      "y1": 0.73259425,
+      "x2": 0.36426045,
+      "y2": 0.76278175
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected wrong class: label says 'laptop', but detector sees 'book' (79% confidence, IoU 0.72).",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000389.jpg",
+    "type": "bad_box_position",
+    "source": "ai",
+    "severity": "low",
+    "priority_score": 0.5448,
+    "confidence": 0.9079,
+    "class_name": "person",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.1426565,
+      "y1": 0.5200629999999999,
+      "x2": 0.28593749999999996,
+      "y2": 0.875521
+    },
+    "suggested_bbox": {
+      "x1": 0.15021376609802245,
+      "y1": 0.5237490653991699,
+      "x2": 0.27523202896118165,
+      "y2": 0.692987060546875
+    },
+    "related_image_id": null,
+    "message": "Suspected misplaced box: 'person' label overlaps detector box (91% confidence) by only 42% IoU.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000389.jpg",
+    "type": "bad_box_position",
+    "source": "ai",
+    "severity": "medium",
+    "priority_score": 0.5575,
+    "confidence": 0.9292,
+    "class_name": "person",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.8858440000000001,
+      "y1": 0.5638955,
+      "x2": 1.0,
+      "y2": 0.8240625
+    },
+    "suggested_bbox": {
+      "x1": 0.9387070655822753,
+      "y1": 0.5594483693440755,
+      "x2": 0.9989896774291992,
+      "y2": 0.876029904683431
+    },
+    "related_image_id": null,
+    "message": "Suspected misplaced box: 'person' label overlaps detector box (93% confidence) by only 47% IoU.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000395.jpg",
+    "type": "bad_box_position",
+    "source": "ai",
+    "severity": "medium",
+    "priority_score": 0.5953,
+    "confidence": 0.9922,
+    "class_name": "person",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.0854683,
+      "y1": 0.370552,
+      "x2": 0.1610777,
+      "y2": 0.589414
+    },
+    "suggested_bbox": {
+      "x1": 0.003002110682427883,
+      "y1": 0.36880032769564924,
+      "x2": 0.13183079957962035,
+      "y2": 0.8407908998686692
+    },
+    "related_image_id": null,
+    "message": "Suspected misplaced box: 'person' label overlaps detector box (99% confidence) by only 15% IoU.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000400.jpg",
+    "type": "missing_annotation",
+    "source": "ai",
+    "severity": "high",
+    "priority_score": 0.9765,
+    "confidence": 0.9765,
+    "class_name": "boat",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.009713440479529689,
+      "y1": 0.11336188316345215,
+      "x2": 0.9833512739701704,
+      "y2": 0.8467243194580079
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected missing annotation: detector sees 'boat' (98% confidence) with no nearby human label.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000415.jpg",
+    "type": "missing_annotation",
+    "source": "ai",
+    "severity": "high",
+    "priority_score": 0.9995,
+    "confidence": 0.9995,
+    "class_name": "person",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.0005718471280047488,
+      "y1": 0.39937386512756345,
+      "x2": 0.3435075807704235,
+      "y2": 0.8744916915893555
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected missing annotation: detector sees 'person' (100% confidence) with no nearby human label.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000436.jpg",
+    "type": "missing_annotation",
+    "source": "ai",
+    "severity": "high",
+    "priority_score": 0.9998,
+    "confidence": 0.9998,
+    "class_name": "person",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.027823028296441607,
+      "y1": 0.013332642614841461,
+      "x2": 0.9895742804998536,
+      "y2": 0.9840243339538575
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected missing annotation: detector sees 'person' (100% confidence) with no nearby human label.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000436.jpg",
+    "type": "missing_annotation",
+    "source": "ai",
+    "severity": "high",
+    "priority_score": 0.8845,
+    "confidence": 0.8845,
+    "class_name": "bottle",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.36113990944498314,
+      "y1": 0.8383319854736329,
+      "x2": 0.48974805916779496,
+      "y2": 0.9956602096557617
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected missing annotation: detector sees 'bottle' (88% confidence) with no nearby human label.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000446.jpg",
+    "type": "missing_annotation",
+    "source": "ai",
+    "severity": "high",
+    "priority_score": 0.9433,
+    "confidence": 0.9433,
+    "class_name": "vase",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.6736466725667317,
+      "y1": 0.31783959865570066,
+      "x2": 0.790437126159668,
+      "y2": 0.5746796131134033
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected missing annotation: detector sees 'vase' (94% confidence) with no nearby human label.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000446.jpg",
+    "type": "missing_annotation",
+    "source": "ai",
+    "severity": "high",
+    "priority_score": 0.8522,
+    "confidence": 0.8522,
+    "class_name": "potted plant",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.8858042399088542,
+      "y1": 0.28470191955566404,
+      "x2": 0.9991384506225586,
+      "y2": 0.4254895210266113
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected missing annotation: detector sees 'potted plant' (85% confidence) with no nearby human label.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000446.jpg",
+    "type": "missing_annotation",
+    "source": "ai",
+    "severity": "high",
+    "priority_score": 0.8343,
+    "confidence": 0.8343,
+    "class_name": "vase",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.7427695592244467,
+      "y1": 0.6186206817626954,
+      "x2": 0.8659490585327149,
+      "y2": 0.7314606189727784
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected missing annotation: detector sees 'vase' (83% confidence) with no nearby human label.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000446.jpg",
+    "type": "missing_annotation",
+    "source": "ai",
+    "severity": "medium",
+    "priority_score": 0.7149,
+    "confidence": 0.7149,
+    "class_name": "sports ball",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.05474927028020223,
+      "y1": 0.4400472640991211,
+      "x2": 0.12673446337382,
+      "y2": 0.4960439205169678
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected missing annotation: detector sees 'sports ball' (71% confidence) with no nearby human label.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000450.jpg",
+    "type": "missing_annotation",
+    "source": "ai",
+    "severity": "high",
+    "priority_score": 0.9371,
+    "confidence": 0.9371,
+    "class_name": "cup",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.8775159835815429,
+      "y1": 0.006235294540723165,
+      "x2": 1.0,
+      "y2": 0.4064227422078451
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected missing annotation: detector sees 'cup' (94% confidence) with no nearby human label.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000486.jpg",
+    "type": "missing_annotation",
+    "source": "ai",
+    "severity": "high",
+    "priority_score": 0.9122,
+    "confidence": 0.9122,
+    "class_name": "tv",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.2915353775024414,
+      "y1": 0.0944583544407293,
+      "x2": 0.35799369812011717,
+      "y2": 0.20030466119913642
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected missing annotation: detector sees 'tv' (91% confidence) with no nearby human label.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000486.jpg",
+    "type": "missing_annotation",
+    "source": "ai",
+    "severity": "medium",
+    "priority_score": 0.7875,
+    "confidence": 0.7875,
+    "class_name": "microwave",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.04820504486560821,
+      "y1": 0.48476754753595214,
+      "x2": 0.24052305221557618,
+      "y2": 0.5871163218585334
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected missing annotation: detector sees 'microwave' (79% confidence) with no nearby human label.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000531.jpg",
+    "type": "missing_annotation",
+    "source": "ai",
+    "severity": "high",
+    "priority_score": 0.9739,
+    "confidence": 0.9739,
+    "class_name": "person",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.21615974903106688,
+      "y1": 0.8323391596476237,
+      "x2": 0.3200268507003784,
+      "y2": 0.9966969172159831
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected missing annotation: detector sees 'person' (97% confidence) with no nearby human label.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000544.jpg",
+    "type": "bad_box_position",
+    "source": "ai",
+    "severity": "low",
+    "priority_score": 0.4369,
+    "confidence": 0.7281,
+    "class_name": "person",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.85126565,
+      "y1": 0.49590185,
+      "x2": 0.88523435,
+      "y2": 0.5450821499999999
+    },
+    "suggested_bbox": {
+      "x1": 0.877070140838623,
+      "y1": 0.48627194978593385,
+      "x2": 0.9162961959838867,
+      "y2": 0.5434826888859412
+    },
+    "related_image_id": null,
+    "message": "Suspected misplaced box: 'person' label overlaps detector box (73% confidence) by only 11% IoU.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000560.jpg",
+    "type": "missing_annotation",
+    "source": "ai",
+    "severity": "medium",
+    "priority_score": 0.798,
+    "confidence": 0.798,
+    "class_name": "vase",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.40619546641474186,
+      "y1": 0.713562500782502,
+      "x2": 0.46971521792204485,
+      "y2": 0.8494983575282953
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected missing annotation: detector sees 'vase' (80% confidence) with no nearby human label.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000562.jpg",
+    "type": "wrong_class",
+    "source": "ai",
+    "severity": "medium",
+    "priority_score": 0.7961,
+    "confidence": 0.8846,
+    "class_name": "toothbrush",
+    "suggested_class": "carrot",
+    "bbox": {
+      "x1": 0.33030750000000003,
+      "y1": 0.2497505,
+      "x2": 0.5161465000000001,
+      "y2": 0.43520349999999997
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected wrong class: label says 'toothbrush', but detector sees 'carrot' (88% confidence, IoU 0.64).",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000564.jpg",
+    "type": "missing_annotation",
+    "source": "ai",
+    "severity": "high",
+    "priority_score": 0.9379,
+    "confidence": 0.9379,
+    "class_name": "person",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.8725217965932993,
+      "y1": 0.32645790576934813,
+      "x2": 1.0,
+      "y2": 0.4548959732055664
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected missing annotation: detector sees 'person' (94% confidence) with no nearby human label.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000564.jpg",
+    "type": "missing_annotation",
+    "source": "ai",
+    "severity": "high",
+    "priority_score": 0.932,
+    "confidence": 0.932,
+    "class_name": "chair",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.07850170135498047,
+      "y1": 0.48548617362976076,
+      "x2": 0.17587127685546874,
+      "y2": 0.5474534511566163
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected missing annotation: detector sees 'chair' (93% confidence) with no nearby human label.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000564.jpg",
+    "type": "missing_annotation",
+    "source": "ai",
+    "severity": "high",
+    "priority_score": 0.9304,
+    "confidence": 0.9304,
+    "class_name": "chair",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.6906679006723258,
+      "y1": 0.48005285263061526,
+      "x2": 0.8023416372445914,
+      "y2": 0.5459147453308105
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected missing annotation: detector sees 'chair' (93% confidence) with no nearby human label.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000564.jpg",
+    "type": "missing_annotation",
+    "source": "ai",
+    "severity": "high",
+    "priority_score": 0.9292,
+    "confidence": 0.9292,
+    "class_name": "chair",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.7357262831467849,
+      "y1": 0.43274755477905275,
+      "x2": 0.8435592064490685,
+      "y2": 0.4731597900390625
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected missing annotation: detector sees 'chair' (93% confidence) with no nearby human label.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000564.jpg",
+    "type": "missing_annotation",
+    "source": "ai",
+    "severity": "high",
+    "priority_score": 0.9111,
+    "confidence": 0.9111,
+    "class_name": "chair",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.7362242478590745,
+      "y1": 0.406981372833252,
+      "x2": 0.8445293133075421,
+      "y2": 0.4501518726348877
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected missing annotation: detector sees 'chair' (91% confidence) with no nearby human label.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000564.jpg",
+    "type": "missing_annotation",
+    "source": "ai",
+    "severity": "high",
+    "priority_score": 0.8991,
+    "confidence": 0.8991,
+    "class_name": "chair",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.3686720041128305,
+      "y1": 0.401032543182373,
+      "x2": 0.4649143805870643,
+      "y2": 0.4451445579528809
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected missing annotation: detector sees 'chair' (90% confidence) with no nearby human label.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000564.jpg",
+    "type": "missing_annotation",
+    "source": "ai",
+    "severity": "high",
+    "priority_score": 0.8798,
+    "confidence": 0.8798,
+    "class_name": "chair",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.14465213188758264,
+      "y1": 0.4367048740386963,
+      "x2": 0.23964293553278995,
+      "y2": 0.4766664505004883
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected missing annotation: detector sees 'chair' (88% confidence) with no nearby human label.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000564.jpg",
+    "type": "bad_box_position",
+    "source": "ai",
+    "severity": "low",
+    "priority_score": 0.4379,
+    "confidence": 0.7299,
+    "class_name": "chair",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.17074974999999998,
+      "y1": 0.40057795,
+      "x2": 0.26778825,
+      "y2": 0.44090605
+    },
+    "suggested_bbox": {
+      "x1": 0.1776414284339318,
+      "y1": 0.4168221950531006,
+      "x2": 0.2585216228778546,
+      "y2": 0.46285104751586914
+    },
+    "related_image_id": null,
+    "message": "Suspected misplaced box: 'chair' label overlaps detector box (73% confidence) by only 34% IoU.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000584.jpg",
+    "type": "missing_annotation",
+    "source": "ai",
+    "severity": "high",
+    "priority_score": 0.9117,
+    "confidence": 0.9117,
+    "class_name": "broccoli",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.43598055839538574,
+      "y1": 0.19449083570023656,
+      "x2": 0.6328065872192383,
+      "y2": 0.4147535870332673
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected missing annotation: detector sees 'broccoli' (91% confidence) with no nearby human label.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000584.jpg",
+    "type": "missing_annotation",
+    "source": "ai",
+    "severity": "high",
+    "priority_score": 0.8655,
+    "confidence": 0.8655,
+    "class_name": "carrot",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.6235922336578369,
+      "y1": 0.49883764562472493,
+      "x2": 0.7174958705902099,
+      "y2": 0.6432050964642019
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected missing annotation: detector sees 'carrot' (87% confidence) with no nearby human label.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000590.jpg",
+    "type": "wrong_class",
+    "source": "ai",
+    "severity": "medium",
+    "priority_score": 0.7046,
+    "confidence": 0.7829,
+    "class_name": "bowl",
+    "suggested_class": "sink",
+    "bbox": {
+      "x1": 0.17848400000000003,
+      "y1": 0.5859800000000001,
+      "x2": 0.40555,
+      "y2": 0.64118
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected wrong class: label says 'bowl', but detector sees 'sink' (78% confidence, IoU 0.84).",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000605.jpg",
+    "type": "missing_annotation",
+    "source": "ai",
+    "severity": "medium",
+    "priority_score": 0.7436,
+    "confidence": 0.7436,
+    "class_name": "cake",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.00425657220184803,
+      "y1": 0.28401772181193036,
+      "x2": 0.19714155197143554,
+      "y2": 0.6605062484741211
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected missing annotation: detector sees 'cake' (74% confidence) with no nearby human label.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000634.jpg",
+    "type": "missing_annotation",
+    "source": "ai",
+    "severity": "high",
+    "priority_score": 0.9722,
+    "confidence": 0.9722,
+    "class_name": "person",
+    "suggested_class": null,
+    "bbox": {
+      "x1": 0.815520025248829,
+      "y1": 0.0,
+      "x2": 0.9977782917246047,
+      "y2": 0.18487484455108644
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected missing annotation: detector sees 'person' (97% confidence) with no nearby human label.",
+    "review_status": "pending"
+  },
+  {
+    "issue_id": "",
+    "image_id": "images/train2017/000000000643.jpg",
+    "type": "wrong_class",
+    "source": "ai",
+    "severity": "medium",
+    "priority_score": 0.6825,
+    "confidence": 0.7583,
+    "class_name": "bottle",
+    "suggested_class": "vase",
+    "bbox": {
+      "x1": 0.41174,
+      "y1": 0.1272805,
+      "x2": 0.46609999999999996,
+      "y2": 0.3036535
+    },
+    "suggested_bbox": null,
+    "related_image_id": null,
+    "message": "Suspected wrong class: label says 'bottle', but detector sees 'vase' (76% confidence, IoU 0.87).",
+    "review_status": "pending"
+  }
+]

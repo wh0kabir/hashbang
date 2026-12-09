@@ -11,7 +11,20 @@ Owned files:
 
 ---
 
-## 2. Model Selection & Inference (`ai_engine/detector.py`)
+## 2. CPU Installation & Tested Environment
+Tested on Python `3.12.10` (Windows AMD64, CPU-only). Pinned tested versions are recorded in `evidence/requirements-tested.txt` (shared `requirements.txt` is unchanged).
+
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate  (Linux/macOS: source .venv/bin/activate)
+pip install -r requirements.txt
+# Optional explicit CPU-only PyTorch wheels if needed:
+# pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+```
+
+---
+
+## 3. Model Selection & Inference (`ai_engine/detector.py`)
 - **Default model:** `torchvision.models.detection.fasterrcnn_mobilenet_v3_large_fpn` with `FasterRCNN_MobileNet_V3_Large_FPN_Weights.DEFAULT` (`COCO_V1`). Chosen because it is ~75 MB, free, open-source, and runs at ~1.0s/image on CPU without requiring a GPU.
 - **Optional alternative:** `fasterrcnn_resnet50_fpn` (`FasterRCNN_ResNet50_FPN_Weights.DEFAULT`) is supported via `model_name="fasterrcnn_resnet50_fpn"` for higher accuracy when compute allows.
 - **Device selection:** `select_device()` automatically picks `cuda`, then `mps`, then `cpu`.
@@ -66,8 +79,9 @@ Severity thresholds:
 ## 7. Prediction Caching
 `ObjectDetector` caches raw detections (`>= store_threshold = 0.3`) as JSON under `.cache/predictions/` keyed by SHA-256 of:
 `(image_sha256, model_name, weights_name, store_threshold)`.
-- Changing image bytes or model/weights invalidates the key automatically.
-- Corrupt cache files are ignored and recomputed.
+- Cache writes use temporary files + `os.replace()` for atomic persistence.
+- Cache reads validate metadata (`model_name`, `weights_name`, `store_threshold`), finite confidence in `[0, 1]`, finite valid `BBox` coordinates (`is_valid()`), and legitimate model categories. Invalid cache entries trigger safe regeneration for that image only.
+- Corrupt/unreadable images raise `CorruptImageError` (logged and skipped by `verify_images`), while systemic model/PyTorch errors (`RuntimeError`, etc.) propagate immediately with diagnostic context.
 - Caching at `0.3` independently of `flag_threshold` allows instant threshold sweeps (`0.5, 0.6, 0.7, 0.8`) without re-running model inference.
 
 ---
@@ -85,7 +99,7 @@ Measured on AMD Ryzen 7 7730U (CPU-only, `torch 2.15.0+cpu`, `torchvision 0.29.2
 ---
 
 ## 9. Benchmark Methodology (`benchmarks/evaluate.py`) & Limitations
-- **Matching:** Deterministic one-to-one greedy matching requiring identical `type` and `image_id` (plus `IoU >= 0.3` for box issues, checking both `bbox` and `suggested_bbox` for `BAD_BOX_POSITION`; and matching either image of the pair for duplicate issues).
+- **Matching:** Deterministic maximum-cardinality one-to-one bipartite matching (Kuhn's algorithm with deterministic priority/IoU tie-breaking) requiring identical `type` and `image_id` (plus `IoU >= 0.3` for box issues, and exact normalized pair matching for duplicates — or fallback match on either image when a side omits the partner — never unrestricted substring matching).
 - **Precision caveat:** Precision against injected errors is a **lower bound**, because COCO128 contains natural annotation mistakes; unmatched flags are not automatically false positives.
 - **COCO overlap caveat:** Because the detector is pretrained on COCO and COCO128 is derived from COCO, recall on COCO128 is optimistic compared to an unseen domain.
 - **Round 2 roadmap:** Evaluate on an unseen dataset, support COCO JSON format, offer one-click human-approved box/class fixes, and measure downstream model training accuracy before vs. after dataset cleaning.

@@ -1,0 +1,13 @@
+# Tested on Python 3.12.10 (Windows AMD64)
+torch==2.15.0
+torchvision==0.29.2
+pydantic==2.14.4
+numpy==2.5.5
+pillow==13.0.0
+opencv-python-headless==5.1.0.95
+pandas==3.1.2
+imagehash==4.3.2
+pytest==9.2.0
+pyyaml==6.0.4
+streamlit==1.68.0
+plotly==7.2.0
