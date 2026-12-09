@@ -1,0 +1,52 @@
+// API client for server/app.py. In dev, Vite proxies /api -> http://localhost:8000.
+// Set VITE_MOCK=1 to run with NO server at all: reports come from /mock_report.json,
+// review decisions live in memory only, images fall back to a placeholder.
+import type { AuditReport, DatasetListItem, Job, ReportListItem, ReviewStatus } from "./types";
+
+const MOCK = import.meta.env.VITE_MOCK === "1";
+
+async function j<T>(url: string, init?: RequestInit): Promise<T> {
+  const r = await fetch(url, init);
+  if (!r.ok) throw new Error(`${r.status} ${await r.text()}`);
+  return r.json() as Promise<T>;
+}
+
+export async function listReports(): Promise<ReportListItem[]> {
+  if (MOCK) {
+    const r = await getReport("mock");
+    return [{ id: "mock", name: r.dataset.name, created_at: r.created_at, total_images: r.summary.total_images,
+      flagged_images: r.summary.flagged_images, total_issues: r.summary.total_issues,
+      quality_score: r.summary.quality_score, is_mock: true }];
+  }
+  return j("/api/reports");
+}
+
+export async function getReport(id: string): Promise<AuditReport> {
+  return MOCK ? j("/mock_report.json") : j(`/api/reports/${id}`);
+}
+
+export async function setReview(reportId: string, issueId: string, status: ReviewStatus): Promise<void> {
+  if (MOCK) return;
+  await j(`/api/reports/${reportId}/issues/${issueId}`, {
+    method: "PATCH", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ review_status: status }),
+  });
+}
+
+export const imageUrl = (reportId: string, path: string) =>
+  `/api/reports/${reportId}/image?path=${encodeURIComponent(path)}`;
+
+export const exportUrl = (reportId: string, kind: "json" | "csv") => `/api/reports/${reportId}/export.${kind}`;
+
+export const listDatasets = (): Promise<DatasetListItem[]> => (MOCK ? Promise.resolve([]) : j("/api/datasets"));
+
+export const startAudit = (dataset_path: string, use_ai = true): Promise<{ job_id: string }> =>
+  j("/api/audit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ dataset_path, use_ai }) });
+
+export function uploadAudit(file: File, use_ai = true): Promise<{ job_id: string }> {
+  const fd = new FormData();
+  fd.append("file", file);
+  return j(`/api/audit/upload?use_ai=${use_ai}`, { method: "POST", body: fd });
+}
+
+export const getJob = (id: string): Promise<Job> => j(`/api/jobs/${id}`);

@@ -1,0 +1,130 @@
+# DataLens AI
+
+**Better Data. Better Models.**
+
+DataLens AI audits computer-vision training datasets (YOLO format) for labelling mistakes. It combines simple rule checks with a pretrained object detector, ranks every *suspected* issue by priority, and gives a human reviewer a fast web workspace to approve or reject each one. We measure its accuracy against mistakes we planted ourselves.
+
+Built for **NovaStark Hacks 2026** (Round 1).
+
+## Quickstart
+
+Needs Python 3.10+ (3.12 recommended). No GPU needed.
+
+```bash
+git clone <this-repo-url> datalens-ai
+cd datalens-ai
+python -m venv .venv
+source .venv/bin/activate              # Windows: .venv\Scripts\activate
+pip install -r requirements.txt        # includes PyTorch, the biggest download
+python scripts/fetch_sample.py         # downloads the 128-image sample dataset (~7 MB)
+
+python -m backend.pipeline datasets/coco128 --out runs/coco128      # full audit (rules + AI)
+python -m backend.pipeline datasets/coco128 --out runs/fast --no-ai # rules only, < 1 second
+
+uvicorn server.app:app --port 8000     # then open http://localhost:8000
+```
+
+The web UI is pre-built in `frontend/dist`, so only Python is needed to run it. To work on the UI: `cd frontend && npm install && npm run dev` (Node 20+, opens on port 5173 and talks to the server on 8000).
+
+Run the tests with `pytest`.
+
+## What it detects
+
+| Check | How | Source | Default severity |
+|---|---|---|---|
+| Missing label | detector is >= 70% confident about an object that no label overlaps (IoU < 0.1) | AI | by confidence |
+| Wrong class | a confident detection overlaps a label well (IoU >= 0.5) but names a different class | AI | by confidence |
+| Badly placed box | same-class detection nearby, but the boxes only overlap 0.1-0.5 IoU | AI | by confidence |
+| Exact duplicate | identical file bytes (MD5 fingerprint) | rules | medium |
+| Near-duplicate | perceptual hash (pHash, 64 bits) differs by <= 5 bits | rules | medium (<= 2 bits) / low |
+| Invalid box | box outside the image by more than 0.1%, or zero/negative size | rules | high |
+| Tiny box | box under 4 pixels wide or tall | rules | low |
+| Malformed label line | wrong number of values, non-numeric, unknown class id | rules (loader) | high |
+| Broken image | file cannot be decoded | rules (loader) | high |
+| Empty label | image has no boxes at all | rules | low |
+
+Every issue gets a priority score from 0 to 1. Rule issues: high 0.9, medium 0.5, low 0.2. AI issues: detector confidence x weight (missing 1.0, wrong class 0.9, misplaced 0.6). The review queue is sorted by this score.
+
+**Quality score** = 100 x (1 - images with at least one issue / total images).
+
+## Architecture
+
+```
+dataset folder (YOLO)  or  uploaded ZIP (backend/upload.py, zip-slip safe)
+        |
+        v
+backend/dataset.py   load_yolo_dataset   -> images, labels, load-time issues (malformed / corrupt)
+        |
+        +--> backend/rules.py      run_rule_checks  -> duplicates, near-duplicates, invalid, empty
+        +--> ai_engine/verify.py   verify_images    -> missing, wrong class, misplaced (pretrained detector)
+        |
+        v
+backend/pipeline.py  run_audit   -> numbered, ranked issues + summary -> audit_report.json
+        |
+        v
+server/app.py (FastAPI)  -> reports, images, review decisions, CSV/JSON export, audit jobs
+        |
+        v
+frontend/ (React + TypeScript)  -> dashboard, overview, review workspace, reports
+```
+
+All modules exchange data through one contract, `shared/schema.py` (Pydantic models), so they could be built in parallel and tested independently.
+
+## Measured results
+
+> TODO (filled after the final benchmark run): paste `benchmarks/results.md` here.
+
+How we measure: `benchmarks/inject_errors.py` copies coco128 and plants 58 known mistakes with a fixed seed (12 missing labels, 12 wrong classes, 12 misplaced boxes, 6 exact duplicates, 6 near-duplicates, 4 broken images, 6 invalid boxes), writing `benchmarks/ground_truth.json`. We audit the broken copy and `benchmarks/evaluate.py` compares the flags with the ground truth (precision, recall, F1 per type, time per image).
+
+```bash
+python benchmarks/inject_errors.py
+python -m backend.pipeline datasets/coco128_injected --out runs/injected
+python benchmarks/evaluate.py
+```
+
+**Honest limits**
+- The detector is pretrained on COCO, and coco128 images come from COCO, so the detector has probably seen them. Recall on this benchmark is therefore optimistic. Next step: evaluate on a dataset the model has never seen.
+- coco128 has its own natural labelling mistakes, so a flag that is not in our ground truth may still be a real problem. Our precision figure is a lower bound.
+- The AI checks only cover the 80 object classes the detector knows.
+- We have not yet shown that cleaning a dataset with DataLens improves a trained model. That is planned for Round 2.
+- Flags are *suspected* issues for human review, not confirmed errors.
+
+## Project layout
+
+```
+shared/       schema.py (the data contract), COCO class names
+backend/      dataset.py (loader), rules.py (rule checks), pipeline.py (CLI + run_audit), upload.py
+ai_engine/    detector.py, verify.py
+server/       app.py (FastAPI)
+frontend/     React + TypeScript app (dist/ = built version)
+benchmarks/   inject_errors.py, evaluate.py, README.md (ground-truth format)
+scripts/      fetch_sample.py, make_fixture.py
+tests/        pytest suite
+docs/         module explanations, plan, checklist
+```
+
+## Third-party components
+
+| Component | Use | Licence |
+|---|---|---|
+| PyTorch / TorchVision | pretrained Faster R-CNN detector (COCO weights) | BSD-3-Clause |
+| FastAPI, Uvicorn | web server | MIT, BSD-3-Clause |
+| Pydantic | data contract and validation | MIT |
+| Pillow | image decoding | MIT-CMU (HPND) |
+| ImageHash | perceptual hashing | BSD-2-Clause |
+| NumPy, Pandas, OpenCV (headless), PyYAML, pytest | utilities | BSD / Apache-2.0 / MIT |
+| React, Vite, Tailwind CSS, Recharts, lucide-react | web UI | MIT / ISC |
+| coco128 sample dataset | demo and benchmark data, downloaded by `scripts/fetch_sample.py`, **not** stored in this repo | distributed by Ultralytics (GPL-3.0 per its README); COCO annotations CC BY 4.0; images under Flickr terms |
+
+## Team and development
+
+Built by a three-person team during the hackathon:
+- **Role A**: web frontend
+- **Role B**: dataset loader, rule checks, pipeline, benchmark data, documentation
+- **Role C**: AI engine, evaluation, integration
+
+AI coding assistants (Claude and AI chat tools) were used during development. Every module is owned and understood by a team member; see `docs/modules/`.
+
+## Licence
+
+MIT (see `LICENSE`).

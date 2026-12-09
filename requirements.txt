@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+python-multipart
+httpx
+pandas
+numpy
+pillow
+imagehash
+opencv-python-headless
+pyyaml
+pydantic>=2
+pytest
+torch
+torchvision
