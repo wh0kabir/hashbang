@@ -11,7 +11,7 @@ Built for **NovaStark Hacks 2026** (Round 1).
 Needs Python 3.10+ (3.12 recommended). No GPU needed.
 
 ```bash
-git clone <this-repo-url> datalens-ai
+git clone https://github.com/wh0kabir/hashbang.git datalens-ai
 cd datalens-ai
 python -m venv .venv
 source .venv/bin/activate              # Windows: .venv\Scripts\activate
@@ -19,7 +19,7 @@ pip install -r requirements.txt        # includes PyTorch, the biggest download
 python scripts/fetch_sample.py         # downloads the 128-image sample dataset (~7 MB)
 
 python -m backend.pipeline datasets/coco128 --out runs/coco128      # full audit (rules + AI)
-python -m backend.pipeline datasets/coco128 --out runs/fast --no-ai # rules only, < 1 second
+python -m backend.pipeline datasets/coco128 --out runs/fast --no-ai # rules only, a few seconds
 
 uvicorn server.app:app --port 8000     # then open http://localhost:8000
 ```
@@ -27,6 +27,10 @@ uvicorn server.app:app --port 8000     # then open http://localhost:8000
 The web UI is pre-built in `frontend/dist`, so only Python is needed to run it. To work on the UI: `cd frontend && npm install && npm run dev` (Node 20+, opens on port 5173 and talks to the server on 8000).
 
 Run the tests with `pytest`.
+
+**Just want to see it?** Skip the audit commands: start the server and open http://localhost:8000. A precomputed real audit of coco128 (`demo/audit_report.json`) loads automatically, with AI-found missing labels, wrong classes and misplaced boxes in the Review tab.
+
+> **About the photos in the demo:** the 128 coco128 sample photos bundled in `frontend/public/coco128/` are there only to illustrate the review workspace (so boxes can be drawn on a real picture without downloading anything). They are not our data and not part of the product; for your own dataset the server shows your own images.
 
 ## What it detects
 
@@ -72,7 +76,22 @@ All modules exchange data through one contract, `shared/schema.py` (Pydantic mod
 
 ## Measured results
 
-> TODO (filled after the final benchmark run): paste `benchmarks/results.md` here.
+Real run on `coco128_injected` (128 coco128 images + 12 planted copies, 58 planted mistakes, CPU, `fasterrcnn_mobilenet_v3_large_fpn`, flag threshold 0.7). Full table and threshold sweep: [`benchmarks/results.md`](benchmarks/results.md).
+
+| Issue type | Planted | Found | Recall | Precision (lower bound) |
+|---|---:|---:|---:|---:|
+| Broken image | 4 | 4 | 100% | 100% |
+| Exact duplicate | 6 | 6 | 100% | 100% |
+| Near-duplicate | 6 | 6 | 100% | 100% |
+| Invalid box | 6 | 6 | 100% | 66.7% |
+| Wrong class | 12 | 9 | 75.0% | 52.9% |
+| Badly placed box | 12 | 9 | 75.0% | 28.1% |
+| Missing label | 12 | 3 | 25.0% | 6.2% |
+| **Overall** | **58** | **43** | **74.1%** | **34.1%** |
+
+Speed: 24.1 s for the whole 140-image audit (0.17 s/image end to end; detector 0.058 s/image).
+
+Missing-label recall is the weak spot: we delete a random box, often a small or heavily overlapped object the detector does not find confidently. "Precision" is a lower bound because many unmatched flags point at real mistakes already in coco128 (see limits below).
 
 How we measure: `benchmarks/inject_errors.py` copies coco128 and plants 58 known mistakes with a fixed seed (12 missing labels, 12 wrong classes, 12 misplaced boxes, 6 exact duplicates, 6 near-duplicates, 4 broken images, 6 invalid boxes), writing `benchmarks/ground_truth.json`. We audit the broken copy and `benchmarks/evaluate.py` compares the flags with the ground truth (precision, recall, F1 per type, time per image).
 
@@ -114,14 +133,14 @@ docs/         module explanations, plan, checklist
 | ImageHash | perceptual hashing | BSD-2-Clause |
 | NumPy, Pandas, OpenCV (headless), PyYAML, pytest | utilities | BSD / Apache-2.0 / MIT |
 | React, Vite, Tailwind CSS, Recharts, lucide-react | web UI | MIT / ISC |
-| coco128 sample dataset | demo and benchmark data, downloaded by `scripts/fetch_sample.py`, **not** stored in this repo | distributed by Ultralytics (GPL-3.0 per its README); COCO annotations CC BY 4.0; images under Flickr terms |
+| coco128 sample dataset | demo and benchmark data, downloaded by `scripts/fetch_sample.py`; a copy of its 128 photos (no labels) is bundled in `frontend/public/coco128/` for illustration only | distributed by Ultralytics (GPL-3.0 per its README); COCO annotations CC BY 4.0; images under Flickr terms |
 
 ## Team and development
 
 Built by a three-person team during the hackathon:
 - **Role A**: web frontend
-- **Role B**: dataset loader, rule checks, pipeline, benchmark data, documentation
-- **Role C**: AI engine, evaluation, integration
+- **Role B**: rule checks, ZIP upload, benchmark data, documentation
+- **Role C**: dataset loader, AI engine, pipeline, evaluation, server, integration
 
 AI coding assistants (Claude and AI chat tools) were used during development. Every module is owned and understood by a team member; see `docs/modules/`.
 

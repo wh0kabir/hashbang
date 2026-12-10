@@ -38,6 +38,7 @@ DATASETS = ROOT / "datasets"
 DEMO_REPORT = ROOT / "demo" / "audit_report.json"
 MOCK_REPORT = ROOT / "shared" / "sample_audit_report.json"
 DIST = ROOT / "frontend" / "dist"
+BUNDLED_SAMPLES = ROOT / "frontend" / "public" / "coco128"  # 128 coco128 photos for the demo
 ID_RE = re.compile(r"^[A-Za-z0-9_-][A-Za-z0-9_.-]*$")  # no leading dot: blocks "." and ".."
 
 app = FastAPI(title="DataLens AI")
@@ -139,11 +140,13 @@ def set_review(report_id: str, issue_id: str, body: ReviewBody):
 @app.get("/api/reports/{report_id}/image")
 def get_image(report_id: str, path: str):
     report = _load(report_id)
-    root = (ROOT / report.dataset.root).resolve()
-    f = (root / path).resolve()
-    if root not in f.parents or not f.is_file():
-        raise HTTPException(404, "image not found")
-    return FileResponse(f)
+    # 1st choice: the report's own dataset. Fallback: the coco128 sample photos bundled with the
+    # frontend, so the demo shows pictures even before `python scripts/fetch_sample.py` is run.
+    for root in ((ROOT / report.dataset.root).resolve(), BUNDLED_SAMPLES.resolve()):
+        f = (root / path).resolve()
+        if root in f.parents and f.is_file():
+            return FileResponse(f)
+    raise HTTPException(404, "image not found")
 
 
 @app.get("/api/reports/{report_id}/export.json")
