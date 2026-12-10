@@ -18,8 +18,8 @@ python scripts/fetch_sample.py
 ```
 
 ## 4. Current Report ID & Status
-- **Currently available report ID:** `"mock"` (`shared/sample_audit_report.json`), which already points to `"root": "datasets/coco128"` so real COCO128 images are served via `/api/reports/mock/image`.
-- **Blocked for real integrated `audit_report.json`:** `POST /api/audit` currently returns `status: "error"` (`ModuleNotFoundError: No module named 'backend'`) because `backend/dataset.py`, `backend/rules.py`, and `backend/pipeline.py` have not yet been pushed to `main` by Role B. Once Role B pushes `backend/`, `POST /api/audit` will generate real `runs/<dataset>-<timestamp>/audit_report.json` reports automatically.
+- **Precomputed real demo report ID:** `"demo"` (`demo/audit_report.json`), generated from real `coco128` (`128` images, `84` issues: `78` AI + `6` rules, `1,162` stored predictions).
+- **Live audit execution:** `POST /api/audit` (`{"dataset_path": "datasets/coco128", "use_ai": true}`) is now fully operational and generates `runs/<dataset>-<timestamp>/audit_report.json` reports automatically.
 
 ## 5. Verified API Endpoints (`server/app.py` & `frontend/src/api.ts`)
 All endpoints below were verified live against `uvicorn server.app:app --port 8000`:
@@ -52,6 +52,6 @@ export const imageUrl = (reportId: string, path: string) =>
 ```
 Overlay normalized `[0, 1]` `BBox` coordinates (`x1, y1, x2, y2`) using an SVG overlay sized to the rendered image.
 
-## 8. Remaining Integration Blockers
-- Role B (`backend/dataset.py`, `backend/rules.py`, `backend/pipeline.py`, `benchmarks/inject_errors.py`) is not yet pushed to `origin/main`.
-- Role A's Dashboard & Reports pages are not yet pushed to `origin/main` or a frontend branch.
+## 8. Remaining Integration Status
+- `backend/` (`dataset.py`, `rules.py`, `pipeline.py`) and `frontend/` pages are now merged into `feature/ai-engine`.
+- Benchmark evaluation (`benchmarks/evaluate.py` on `benchmarks/inject_errors.py`) is the next step after Phase 4.
