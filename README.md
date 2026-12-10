@@ -135,14 +135,9 @@ docs/         module explanations, plan, checklist
 | React, Vite, Tailwind CSS, Recharts, lucide-react | web UI | MIT / ISC |
 | coco128 sample dataset | demo and benchmark data, downloaded by `scripts/fetch_sample.py`; a copy of its 128 photos (no labels) is bundled in `frontend/public/coco128/` for illustration only | distributed by Ultralytics (GPL-3.0 per its README); COCO annotations CC BY 4.0; images under Flickr terms |
 
-## Team and development
+## Development
 
-Built by a three-person team during the hackathon:
-- **Role A**: web frontend
-- **Role B**: rule checks, ZIP upload, benchmark data, documentation
-- **Role C**: dataset loader, AI engine, pipeline, evaluation, server, integration
-
-AI coding assistants (Claude and AI chat tools) were used during development. Every module is owned and understood by a team member; see `docs/modules/`.
+AI coding assistants (Claude and AI chat tools) were used during development. Every module is explained in plain English in `docs/modules/`.
 
 ## Licence
 
