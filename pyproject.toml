@@ -1,0 +1,18 @@
+# Used by Vercel to deploy the web app (UI + saved demo reports + review workflow).
+# PyTorch is deliberately NOT listed: it is far over Vercel's function size limit.
+# For the full app with AI checks, run locally: pip install -r requirements.txt
+[project]
+name = "datalens-ai"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi",
+    "python-multipart",
+    "pydantic>=2",
+    "pyyaml",
+    "pillow",
+    "imagehash",
+]
+
+[tool.vercel]
+entrypoint = "server.app:app"

@@ -16,6 +16,7 @@ from __future__ import annotations
 import csv
 import io
 import json
+import os
 import re
 import shutil
 import tempfile
@@ -34,7 +35,8 @@ from pydantic import BaseModel
 from shared.schema import AuditReport, ReviewStatus, load_report, save_report
 
 ROOT = Path(__file__).resolve().parent.parent
-RUNS = ROOT / "runs"
+# Vercel's project folder is read-only; only /tmp is writable there (and it is not permanent).
+RUNS = Path("/tmp/datalens-runs") if os.environ.get("VERCEL") else ROOT / "runs"
 DATASETS = ROOT / "datasets"
 DEMO_REPORT = ROOT / "demo" / "audit_report.json"
 DEMO_INJECTED = ROOT / "demo" / "injected_report.json"  # real audit of the 58-planted-error benchmark copy

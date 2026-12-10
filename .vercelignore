@@ -1,0 +1,10 @@
+.venv
+datasets
+runs
+.cache
+frontend/node_modules
+frontend/src
+tests
+evidence
+docs
+requirements.txt
