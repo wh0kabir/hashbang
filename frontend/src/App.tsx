@@ -26,7 +26,9 @@ export default function App() {
   const [error, setError] = useState('')
 
   const refresh = useCallback(async () => {
-    const list = await listReports()
+    const all = await listReports()
+    const real = all.filter((r) => !r.is_mock)
+    const list = real.length ? real : all
     list.sort((a, b) => b.created_at.localeCompare(a.created_at))
     setReports(list)
     return list
@@ -45,7 +47,8 @@ export default function App() {
   useEffect(() => {
     refresh()
       .then((list) => {
-        if (list[0]) openReport(list[0].id)
+        const pick = list.find((r) => !r.is_mock) ?? list[0]
+        if (pick) openReport(pick.id)
       })
       .catch((e) => setError(String(e)))
   }, [refresh, openReport])

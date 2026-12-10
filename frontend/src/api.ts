@@ -34,7 +34,7 @@ export async function setReview(reportId: string, issueId: string, status: Revie
 }
 
 export const imageUrl = (reportId: string, path: string) =>
-  `/api/reports/${reportId}/image?path=${encodeURIComponent(path)}`;
+  path.startsWith("images/") ? `/coco128/${path}` : `/api/reports/${reportId}/image?path=${encodeURIComponent(path)}`;
 
 export const exportUrl = (reportId: string, kind: "json" | "csv") => `/api/reports/${reportId}/export.${kind}`;
 
