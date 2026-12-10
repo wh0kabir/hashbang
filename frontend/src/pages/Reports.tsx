@@ -1,6 +1,15 @@
 import { exportUrl } from '../api'
 import type { AuditReport } from '../types'
 
+function Card({ label, value, cls }: { label: string; value: number; cls?: string }) {
+  return (
+    <div className="rounded-lg border border-zinc-800 bg-zinc-900/50 p-4">
+      <div className="text-sm text-zinc-400">{label}</div>
+      <div className={`mt-1 text-3xl font-semibold ${cls ?? ''}`}>{value}</div>
+    </div>
+  )
+}
+
 export default function Reports({ report, reportId }: { report: AuditReport; reportId: string }) {
   const total = report.issues.length
   const count = (s: string) => report.issues.filter((i) => i.review_status === s).length
@@ -8,13 +17,6 @@ export default function Reports({ report, reportId }: { report: AuditReport; rep
   const rejected = count('rejected')
   const pending = count('pending')
   const reviewedPct = total ? Math.round(((approved + rejected) / total) * 100) : 0
-
-  const Card = ({ label, value, cls }: { label: string; value: number; cls?: string }) => (
-    <div className="rounded-lg border border-zinc-800 bg-zinc-900/50 p-4">
-      <div className="text-sm text-zinc-400">{label}</div>
-      <div className={`mt-1 text-3xl font-semibold ${cls ?? ''}`}>{value}</div>
-    </div>
-  )
 
   return (
     <div className="max-w-3xl space-y-6">

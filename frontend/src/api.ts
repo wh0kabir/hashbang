@@ -33,8 +33,11 @@ export async function setReview(reportId: string, issueId: string, status: Revie
   });
 }
 
+// Real reports always go through the server, which reads the file from that report's own dataset
+// (so injected/uploaded datasets show their own pictures). The bundled /coco128 copy is for
+// VITE_MOCK=1 only.
 export const imageUrl = (reportId: string, path: string) =>
-  path.startsWith("images/") ? `/coco128/${path}` : `/api/reports/${reportId}/image?path=${encodeURIComponent(path)}`;
+  MOCK ? `/coco128/${path}` : `/api/reports/${encodeURIComponent(reportId)}/image?path=${encodeURIComponent(path)}`;
 
 export const exportUrl = (reportId: string, kind: "json" | "csv") => `/api/reports/${reportId}/export.${kind}`;
 

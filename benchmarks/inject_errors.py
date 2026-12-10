@@ -19,6 +19,7 @@ import shutil
 import sys
 from pathlib import Path
 
+import yaml
 from PIL import Image, ImageEnhance
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -82,7 +83,8 @@ def main() -> None:
         shutil.rmtree(dst)
     shutil.copytree(src, dst)
     imgs, lbls = dst / "images" / SPLIT, dst / "labels" / SPLIT
-    n_classes = 80
+    names = (yaml.safe_load((src / "data.yaml").read_text(encoding="utf-8")) or {}).get("names", [])
+    n_classes = len(names) or 80  # coco128 has 80; read it so other datasets never get an out-of-range id
 
     rng = random.Random(a.seed)
     stems = sorted(p.stem for p in imgs.glob("*.jpg"))
@@ -95,6 +97,7 @@ def main() -> None:
             if s not in used and cond(s):
                 used.add(s)
                 return s
+        print("  warning: ran out of suitable images; planting fewer errors than requested")
         return None
 
     def iid(stem: str) -> str:
@@ -105,6 +108,8 @@ def main() -> None:
     # --- 1. missing annotation: delete one box from an image with >= 2 boxes
     for _ in range(a.missing):
         s = pick(lambda s: nlines(s) >= 2)
+        if s is None:
+            break
         lines = read_lines(lbls / f"{s}.txt")
         k = rng.randrange(len(lines))
         removed = lines.pop(k)
@@ -115,6 +120,8 @@ def main() -> None:
     # --- 2. wrong class: change one box's class id
     for _ in range(a.wrong_class):
         s = pick(lambda s: nlines(s) >= 1)
+        if s is None:
+            break
         lines = read_lines(lbls / f"{s}.txt")
         k = rng.randrange(len(lines))
         parts = lines[k].split()
@@ -148,6 +155,8 @@ def main() -> None:
     # --- 4. exact duplicate: copy image + label under a new name
     for _ in range(a.duplicate):
         s = pick()
+        if s is None:
+            break
         new = f"dup_{s}"
         shutil.copy(imgs / f"{s}.jpg", imgs / f"{new}.jpg")
         if (lbls / f"{s}.txt").exists():
@@ -158,6 +167,8 @@ def main() -> None:
     # --- 5. near duplicate: re-save at lower quality, slightly brighter
     for _ in range(a.near_duplicate):
         s = pick()
+        if s is None:
+            break
         new = f"near_{s}"
         with Image.open(imgs / f"{s}.jpg") as im:
             im = ImageEnhance.Brightness(im.convert("RGB")).enhance(1.08)
@@ -171,6 +182,8 @@ def main() -> None:
     # --- 6. corrupt image: cut the file short
     for _ in range(a.corrupt):
         s = pick()
+        if s is None:
+            break
         f = imgs / f"{s}.jpg"
         data = f.read_bytes()
         f.write_bytes(data[: len(data) // 3])
@@ -179,6 +192,8 @@ def main() -> None:
     # --- 7. invalid annotation: append a box that leaves the image
     for _ in range(a.invalid):
         s = pick()
+        if s is None:
+            break
         lines = read_lines(lbls / f"{s}.txt")
         cid = rng.randrange(n_classes)
         cx, w = rng.uniform(0.6, 0.9), rng.uniform(0.8, 1.4)

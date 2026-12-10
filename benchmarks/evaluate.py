@@ -12,6 +12,7 @@ import argparse
 import json
 import math
 import re
+import sys
 import time
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
@@ -19,8 +20,9 @@ from typing import Any, Optional
 
 from PIL import Image, ImageDraw
 
-from ai_engine.verify import VerifyConfig, verify_images
-from shared.schema import AuditReport, BBox, Issue, IssueType, Source, load_report
+# allow `python benchmarks/evaluate.py` (as in the README) as well as `python -m benchmarks.evaluate`
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from shared.schema import AuditReport, BBox, Issue, IssueType, Source, load_report  # noqa: E402
 
 BOX_ISSUE_TYPES = {
     IssueType.MISSING_ANNOTATION.value,
@@ -358,6 +360,9 @@ def run_threshold_sweep(
     iou_threshold: float = 0.3,
 ) -> list[dict[str, Any]]:
     """Sweep AI flag_threshold values reusing cached detector predictions."""
+    # lazy import: plain evaluation must work without torch installed; only the sweep needs it
+    from ai_engine.verify import VerifyConfig, verify_images
+
     validate_ground_truth(ground_truth)
     root = Path(dataset_root) if dataset_root is not None else Path(report.dataset.root)
     non_ai_issues = [iss for iss in report.issues if iss.source != Source.AI]
@@ -404,7 +409,7 @@ def render_bar_chart_png(per_type: dict[str, dict[str, Any]], out_path: str | Pa
     img = Image.new("RGB", (width, height), bg)
     draw = ImageDraw.Draw(img)
 
-    draw.text((40, 22), "DataLens AI — Benchmark Recall & Precision (Lower Bound) by Issue Type", fill=fg)
+    draw.text((40, 22), "DataLens AI - Benchmark Recall & Precision (Lower Bound) by Issue Type", fill=fg)
     draw.rectangle([40, 52, 56, 66], fill=rec_color)
     draw.text((64, 52), "Recall", fill=fg)
     draw.rectangle([140, 52, 156, 66], fill=prec_color)
@@ -587,8 +592,8 @@ def evaluate_report(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Evaluate DataLens AI AuditReport against ground truth.")
-    parser.add_argument("--report", required=True, help="Path to audit_report.json")
-    parser.add_argument("--ground-truth", required=True, help="Path to ground_truth.json")
+    parser.add_argument("--report", default="runs/injected/audit_report.json", help="Path to audit_report.json")
+    parser.add_argument("--ground-truth", default="benchmarks/ground_truth.json", help="Path to ground_truth.json")
     parser.add_argument("--dataset", default=None, help="Dataset root for threshold sweep (optional)")
     parser.add_argument("--out-json", default="benchmarks/results.json")
     parser.add_argument("--out-md", default="benchmarks/results.md")

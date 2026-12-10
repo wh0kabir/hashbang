@@ -55,12 +55,15 @@ export default function App() {
 
   const setStatus = (issueId: string, status: ReviewStatus) => {
     if (!report || !reportId) return
-    setReport({
-      ...report,
-      issues: report.issues.map((i) =>
-        i.issue_id === issueId ? { ...i, review_status: status } : i,
-      ),
-    })
+    // functional update: fast key presses (A/R/J) must not overwrite each other with a stale report
+    setReport((cur) =>
+      cur && {
+        ...cur,
+        issues: cur.issues.map((i) =>
+          i.issue_id === issueId ? { ...i, review_status: status } : i,
+        ),
+      },
+    )
     setReview(reportId, issueId, status).catch((e) => setError(String(e)))
   }
 

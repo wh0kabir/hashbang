@@ -4,6 +4,7 @@ CONTRACT - do not change the signature without telling the team.
 """
 from __future__ import annotations
 
+import math
 from collections import Counter
 from pathlib import Path
 
@@ -92,12 +93,22 @@ def load_yolo_dataset(root: str | Path) -> tuple[DatasetInfo, list[ImageRecord],
                                               f"expected 5 values, found {len(parts)}.", n))
                     continue
                 try:
-                    cid = int(float(parts[0]))
+                    cid_f = float(parts[0])
                     cx, cy, w, h = (float(x) for x in parts[1:])
                 except ValueError:
                     issues.append(_rule_issue(image_id, IssueType.INVALID_ANNOTATION,
                                               "contains a non-numeric value.", n))
                     continue
+                # float() accepts "nan"/"inf"; NaN fails every comparison, so later checks would miss it
+                if not all(math.isfinite(v) for v in (cid_f, cx, cy, w, h)):
+                    issues.append(_rule_issue(image_id, IssueType.INVALID_ANNOTATION,
+                                              "contains nan or inf.", n))
+                    continue
+                if not cid_f.is_integer():
+                    issues.append(_rule_issue(image_id, IssueType.INVALID_ANNOTATION,
+                                              f"class id {parts[0]} is not a whole number.", n))
+                    continue
+                cid = int(cid_f)
                 if not 0 <= cid < len(names):
                     issues.append(_rule_issue(image_id, IssueType.INVALID_ANNOTATION,
                                               f"class id {cid} is not in data.yaml (0-{len(names) - 1}).", n))

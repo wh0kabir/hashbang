@@ -38,7 +38,7 @@ DATASETS = ROOT / "datasets"
 DEMO_REPORT = ROOT / "demo" / "audit_report.json"
 MOCK_REPORT = ROOT / "shared" / "sample_audit_report.json"
 DIST = ROOT / "frontend" / "dist"
-ID_RE = re.compile(r"^[A-Za-z0-9_.-]+$")
+ID_RE = re.compile(r"^[A-Za-z0-9_-][A-Za-z0-9_.-]*$")  # no leading dot: blocks "." and ".."
 
 app = FastAPI(title="DataLens AI")
 app.add_middleware(
@@ -221,7 +221,8 @@ def start_audit(body: AuditBody):
 
 
 @app.post("/api/audit/upload")
-async def upload_and_audit(file: UploadFile = File(...), use_ai: bool = True):
+def upload_and_audit(file: UploadFile = File(...), use_ai: bool = True):
+    # plain def (not async): copying/extracting is blocking work, FastAPI runs it in a thread pool
     try:
         from backend.upload import extract_zip_safely
     except ImportError:
@@ -233,7 +234,10 @@ async def upload_and_audit(file: UploadFile = File(...), use_ai: bool = True):
     try:
         root = extract_zip_safely(Path(tmp.name), dest)
     except Exception as e:
+        shutil.rmtree(dest, ignore_errors=True)
         raise HTTPException(400, f"invalid ZIP: {e}")
+    finally:
+        Path(tmp.name).unlink(missing_ok=True)  # the uploaded copy is no longer needed
     return _start(Path(root), use_ai)
 
 
