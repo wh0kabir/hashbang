@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { imageUrl } from '../api'
-import type { AuditReport, BBox, ReviewStatus } from '../types'
+import { ISSUE_INFO, SAMPLE_PHOTO_NOTE, issueLabel } from '../labels'
+import type { AuditReport, BBox, IssueType, ReviewStatus } from '../types'
 
 const sevStyle: Record<string, string> = {
   high: 'bg-red-500/15 text-red-400',
@@ -36,10 +37,19 @@ interface Props {
 }
 
 export default function Review({ report, reportId, setStatus }: Props) {
+  const [typeFilter, setTypeFilter] = useState<string>('all')
   const sorted = useMemo(
-    () => [...report.issues].sort((a, b) => b.priority_score - a.priority_score),
-    [report.issues],
+    () =>
+      report.issues
+        .filter((i) => typeFilter === 'all' || i.type === typeFilter)
+        .sort((a, b) => b.priority_score - a.priority_score),
+    [report.issues, typeFilter],
   )
+  const typeCounts = useMemo(() => {
+    const c: Record<string, number> = {}
+    for (const i of report.issues) c[i.type] = (c[i.type] ?? 0) + 1
+    return c
+  }, [report.issues])
   const [selectedId, setSelectedId] = useState<string | undefined>(sorted[0]?.issue_id)
   const [failed, setFailed] = useState<Record<string, boolean>>({})
 
@@ -65,6 +75,21 @@ export default function Review({ report, reportId, setStatus }: Props) {
     return () => window.removeEventListener('keydown', onKey)
   })
 
+  const filterBar = (
+    <select
+      value={typeFilter}
+      onChange={(e) => setTypeFilter(e.target.value)}
+      className="w-full border-b border-zinc-800 bg-zinc-900 p-2 text-sm"
+    >
+      <option value="all">All issue types ({report.issues.length})</option>
+      {Object.entries(typeCounts).map(([t, n]) => (
+        <option key={t} value={t}>
+          {issueLabel(t)} ({n})
+        </option>
+      ))}
+    </select>
+  )
+
   if (!issue) return <div className="text-zinc-400">No issues to review.</div>
 
   const related = issue.related_image_id
@@ -75,6 +100,7 @@ export default function Review({ report, reportId, setStatus }: Props) {
     <div className="grid h-[calc(100vh-6.5rem)] grid-cols-[320px_1fr_320px] gap-4">
       {/* Left: ranked list */}
       <div className="overflow-auto rounded-lg border border-zinc-800 bg-zinc-900/50">
+        <div className="sticky top-0 z-10">{filterBar}</div>
         {sorted.map((i) => (
           <button
             key={i.issue_id}
@@ -89,7 +115,10 @@ export default function Review({ report, reportId, setStatus }: Props) {
                 {i.severity}
               </span>
             </div>
-            <div className="mt-1 text-xs text-zinc-400">{i.type.replace(/_/g, ' ')}</div>
+            <div className="mt-1 text-xs text-zinc-300">
+              {issueLabel(i.type)}
+              {i.class_name && <span className="text-zinc-500"> · {i.class_name}</span>}
+            </div>
             <div className={`mt-1 text-xs ${statusStyle[i.review_status]}`}>
               {i.review_status} · priority {i.priority_score.toFixed(2)}
             </div>
@@ -125,6 +154,7 @@ export default function Review({ report, reportId, setStatus }: Props) {
                 {image.predictions.map((p, n) => (
                   <BoxRect key={`p${n}`} box={p.bbox} color="#f97316" dashed />
                 ))}
+                {issue.suggested_bbox && <BoxRect box={issue.suggested_bbox} color="#a855f7" dashed />}
                 {issue.bbox && <BoxRect box={issue.bbox} color="#ef4444" />}
               </svg>
             </div>
@@ -132,8 +162,10 @@ export default function Review({ report, reportId, setStatus }: Props) {
               <span className="text-green-400">Green: human label</span>
               <span className="text-orange-400">Orange: AI detection</span>
               <span className="text-red-400">Red: the problem</span>
+              {issue.suggested_bbox && <span className="text-purple-400">Purple: suggested box</span>}
             </div>
             <div className="mt-1 text-xs text-zinc-500">{image.path}</div>
+            <div className="mt-2 max-w-xl text-center text-xs text-amber-300/80">{SAMPLE_PHOTO_NOTE}</div>
           </>
         ) : (
           <div className="text-zinc-500">Image record not found.</div>
@@ -144,7 +176,12 @@ export default function Review({ report, reportId, setStatus }: Props) {
       <div className="flex flex-col gap-4 overflow-auto rounded-lg border border-zinc-800 bg-zinc-900/50 p-4">
         <div>
           <div className="text-xs text-zinc-400">Suspected issue</div>
-          <div className="text-lg font-semibold">{issue.type.replace(/_/g, ' ')}</div>
+          <div className="text-lg font-semibold">{issueLabel(issue.type)}</div>
+          <div className="text-xs text-zinc-500">
+            {ISSUE_INFO[issue.type as IssueType]?.source === 'AI' ? 'Found by the AI detector' : 'Found by a rule check'}
+            {' - '}
+            {ISSUE_INFO[issue.type as IssueType]?.what}
+          </div>
         </div>
         <p className="text-sm text-zinc-300">{issue.message}</p>
         <div className="text-sm text-zinc-400">
@@ -198,7 +235,7 @@ export default function Review({ report, reportId, setStatus }: Props) {
           >
             Reset
           </button>
-          <div className="text-center text-xs text-zinc-500">J next · K previous</div>
+          <div className="text-center text-xs text-zinc-500">Keys: A approve · R reject · J next · K previous</div>
         </div>
       </div>
     </div>

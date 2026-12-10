@@ -2,6 +2,7 @@ import {
   Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from 'recharts'
 import type { AuditReport } from '../types'
+import { issueLabel } from '../labels'
 
 type Row = { name: string; value: number; fill?: string }
 
@@ -18,9 +19,9 @@ const tooltipStyle = {
   color: '#fafafa',
 }
 
-const toRows = (obj: Record<string, number>, colors?: Record<string, string>): Row[] =>
+const toRows = (obj: Record<string, number>, colors?: Record<string, string>, label = (k: string) => k.replace(/_/g, ' ')): Row[] =>
   Object.entries(obj ?? {}).map(([key, value]) => ({
-    name: key.replace(/_/g, ' '),
+    name: label(key),
     value,
     fill: colors?.[key],
   }))
@@ -68,13 +69,13 @@ export default function Overview({ report }: { report: AuditReport }) {
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Photos" value={s.total_images} />
-        <StatCard label="Flagged photos" value={s.flagged_images} />
+        <StatCard label="Photos with a suspected issue" value={s.flagged_images} />
         <StatCard label="Suspected issues" value={s.total_issues} />
         <StatCard label="Quality score" value={`${s.quality_score}%`} />
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-        <ChartCard title="Issues by type" rows={toRows(s.issues_by_type)} />
+        <ChartCard title="Suspected issues by type" rows={toRows(s.issues_by_type, undefined, issueLabel)} />
         <ChartCard title="Issues by severity" rows={toRows(s.issues_by_severity, sevColor)} />
         <ChartCard title="Labels per class (top 15)" rows={classRows} />
       </div>

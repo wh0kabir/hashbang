@@ -8,6 +8,7 @@ the built React app from frontend/dist, so judges only need Python.
 
 Report ids:  "mock" = shared/sample_audit_report.json (fake numbers!),
              "demo" = demo/audit_report.json (precomputed real run),
+             "demo-injected" = demo/injected_report.json (real run on the planted-error benchmark),
              anything else = runs/<id>/audit_report.json
 """
 from __future__ import annotations
@@ -36,6 +37,7 @@ ROOT = Path(__file__).resolve().parent.parent
 RUNS = ROOT / "runs"
 DATASETS = ROOT / "datasets"
 DEMO_REPORT = ROOT / "demo" / "audit_report.json"
+DEMO_INJECTED = ROOT / "demo" / "injected_report.json"  # real audit of the 58-planted-error benchmark copy
 MOCK_REPORT = ROOT / "shared" / "sample_audit_report.json"
 DIST = ROOT / "frontend" / "dist"
 BUNDLED_SAMPLES = ROOT / "frontend" / "public" / "coco128"  # 128 coco128 photos for the demo
@@ -58,6 +60,8 @@ def _report_path(report_id: str) -> Path:
         return MOCK_REPORT
     if report_id == "demo":
         return DEMO_REPORT
+    if report_id == "demo-injected":
+        return DEMO_INJECTED
     return RUNS / report_id / "audit_report.json"
 
 
@@ -96,7 +100,7 @@ def health():
 @app.get("/api/reports")
 def list_reports():
     out = []
-    candidates = [("mock", MOCK_REPORT), ("demo", DEMO_REPORT)]
+    candidates = [("mock", MOCK_REPORT), ("demo", DEMO_REPORT), ("demo-injected", DEMO_INJECTED)]
     if RUNS.exists():
         candidates += [(d.name, d / "audit_report.json") for d in sorted(RUNS.iterdir()) if d.is_dir()]
     for rid, path in candidates:

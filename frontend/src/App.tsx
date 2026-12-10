@@ -72,7 +72,10 @@ export default function App() {
   return (
     <div className="flex h-screen bg-zinc-950 text-zinc-100">
       <aside className="flex w-56 shrink-0 flex-col gap-1 border-r border-zinc-800 p-4">
-        <div className="mb-6 text-lg font-semibold">DataLens AI</div>
+        <div className="mb-6">
+          <div className="text-lg font-semibold">DataLens AI</div>
+          <div className="text-xs text-zinc-500">Better Data. Better Models.</div>
+        </div>
         {nav.map(({ to, label, icon: Icon }) => (
           <NavLink
             key={to}
@@ -92,7 +95,9 @@ export default function App() {
       <div className="flex flex-1 flex-col overflow-hidden">
         <header className="flex h-14 items-center justify-between border-b border-zinc-800 px-6">
           <span className="text-sm text-zinc-400">
-            {report ? report.dataset.name : 'No report loaded'}
+            {report
+              ? `Open report: ${report.dataset.name} · ${report.summary.total_issues} suspected issues · ${report.issues.filter((i) => i.review_status !== 'pending').length} reviewed`
+              : 'No report loaded'}
           </span>
           {isMock && (
             <span className="rounded bg-amber-500/15 px-2 py-1 text-xs font-medium text-amber-400">
@@ -114,6 +119,7 @@ export default function App() {
                 <Dashboard
                   reports={reports}
                   activeId={reportId}
+                  report={report}
                   openReport={openReport}
                   refresh={refresh}
                 />
@@ -125,6 +131,7 @@ export default function App() {
                 <Dashboard
                   reports={reports}
                   activeId={reportId}
+                  report={report}
                   openReport={openReport}
                   refresh={refresh}
                 />
