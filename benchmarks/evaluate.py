@@ -385,7 +385,7 @@ def run_threshold_sweep(
                 "precision_lower_bound": ov["precision_lower_bound"],
                 "recall": ov["recall"],
                 "f1": ov["f1"],
-                "cached_retrieval_seconds": sweep_sec,
+                "threshold_verification_seconds": sweep_sec,
             }
         )
     return rows
@@ -484,9 +484,9 @@ def format_results_markdown(results: dict[str, Any]) -> str:
         lines.extend(
             [
                 "",
-                "## Confidence Threshold Sweep (Cached Prediction Retrieval)",
+                "## Confidence Threshold Sweep",
                 "",
-                "| `flag_threshold` | Injected | Detected | Matched | Precision (Lower Bound) | Recall | F1 | Cached Retrieval (s) |",
+                "| `flag_threshold` | Injected | Detected | Matched | Precision (Lower Bound) | Recall | F1 | Threshold Verification (s) |",
                 "|---:|---:|---:|---:|---:|---:|---:|---:|",
             ]
         )
@@ -494,7 +494,7 @@ def format_results_markdown(results: dict[str, Any]) -> str:
             lines.append(
                 f"| {row['flag_threshold']:.1f} | {row['injected']} | {row['detected']} | "
                 f"{row['matched']} | {row['precision_lower_bound']:.1%} | {row['recall']:.1%} | "
-                f"{row['f1']:.1%} | {row['cached_retrieval_seconds']:.3f} |"
+                f"{row['f1']:.1%} | {row['threshold_verification_seconds']:.3f} |"
             )
         lines.append(
             "\n*Note: Any default threshold selected from this table is tuned on this injected benchmark, "

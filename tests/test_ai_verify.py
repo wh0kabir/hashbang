@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from ai_engine.detector import CorruptImageError
 from ai_engine.verify import VerifyConfig, verify_images
 from shared.schema import (
     Annotation,
@@ -30,7 +31,7 @@ class FakeDetector:
     def detect(self, image_path: str | Path, *, class_names=None, min_confidence=0.3):
         name = Path(image_path).name
         if name == "corrupt.jpg":
-            raise OSError("cannot identify image file")
+            raise CorruptImageError("cannot identify image file")
         items = self.mapping.get(name, [])
         allowed = set(class_names) if class_names is not None else None
         return [
@@ -269,3 +270,19 @@ def test_all_corrupt_images_reports_none_seconds_per_image():
     assert issues == []
     assert len(skipped) == 2
     assert info.seconds_per_image is None
+
+
+def test_generic_model_oserror_propagates_and_is_not_treated_as_corrupt():
+    import pytest
+
+    class WeightsMissingDetector:
+        model_name = "broken_weights"
+        weights_name = "NONE"
+        device = "cpu"
+
+        def detect(self, image_path, *, class_names=None, min_confidence=0.3):
+            raise OSError("WinError 126: model DLL or weights file missing")
+
+    rec = _img("a.jpg")
+    with pytest.raises(RuntimeError, match="AI inference failed"):
+        verify_images(".", [rec], CLASSES, detector=WeightsMissingDetector())

@@ -282,7 +282,7 @@ def verify_images(
                 min_confidence=cfg.store_threshold,
             )
             processed += 1
-        except (CorruptImageError, UnidentifiedImageError, FileNotFoundError, OSError) as exc:
+        except (CorruptImageError, UnidentifiedImageError, FileNotFoundError) as exc:
             reason = f"corrupt or unreadable image ({exc})"
             logger.warning("Skipping %s: %s", image.image_id, reason)
             if skipped_images is not None:

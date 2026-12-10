@@ -252,3 +252,20 @@ def test_malformed_ground_truth_raises_value_error():
         compute_metrics([], [{"image_id": "images/1.jpg", "type": "not_a_real_type"}])
     with pytest.raises(ValueError, match="malformed 'box'"):
         compute_metrics([], [{"image_id": "images/1.jpg", "type": "missing_annotation", "box": [0.1, 0.2]}])
+
+
+def test_threshold_sweep_markdown_uses_threshold_verification_seconds():
+    from benchmarks.evaluate import format_results_markdown
+
+    md = format_results_markdown(
+        {
+            "overall": {"injected": 1, "matched": 1, "detected": 1, "unmatched_flags": 0, "missed": 0, "recall": 1.0, "precision_lower_bound": 1.0, "f1": 1.0},
+            "timing": {"total_audit_seconds": 1.0, "total_audit_seconds_per_image": 0.5, "ai_seconds_per_processed_image": 0.4},
+            "per_type": {},
+            "threshold_sweep": [
+                {"flag_threshold": 0.7, "injected": 1, "detected": 1, "matched": 1, "precision_lower_bound": 1.0, "recall": 1.0, "f1": 1.0, "threshold_verification_seconds": 0.123}
+            ],
+        }
+    )
+    assert "Threshold Verification (s)" in md
+    assert "cached_retrieval_seconds" not in md
