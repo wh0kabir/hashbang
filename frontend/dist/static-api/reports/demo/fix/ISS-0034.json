@@ -1,0 +1,1 @@
+{"issue_id":"ISS-0034","fixable":true,"action":"change_class","fix_status":"none","original":{"class_name":"laptop","line_no":11,"bbox":{"x1":0.27665955000000003,"y1":0.73259425,"x2":0.36426045,"y2":0.76278175}},"suggested":{"class_name":"book","bbox":{"x1":0.27665955000000003,"y1":0.73259425,"x2":0.36426045,"y2":0.76278175}},"reason_if_not_fixable":null}

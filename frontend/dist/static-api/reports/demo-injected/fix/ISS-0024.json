@@ -1,0 +1,1 @@
+{"issue_id":"ISS-0024","fixable":true,"action":"change_class","fix_status":"none","original":{"class_name":"surfboard","line_no":1,"bbox":{"x1":0.654141,"y1":0.277752,"x2":0.911453,"y2":1.0}},"suggested":{"class_name":"fork","bbox":{"x1":0.654141,"y1":0.277752,"x2":0.911453,"y2":1.0}},"reason_if_not_fixable":null}

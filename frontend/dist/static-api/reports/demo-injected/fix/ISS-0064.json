@@ -1,0 +1,1 @@
+{"issue_id":"ISS-0064","fixable":true,"action":"change_class","fix_status":"none","original":{"class_name":"sandwich","line_no":3,"bbox":{"x1":0.12273399999999998,"y1":0.09091700000000003,"x2":0.459734,"y2":0.880521}},"suggested":{"class_name":"hot dog","bbox":{"x1":0.12273399999999998,"y1":0.09091700000000003,"x2":0.459734,"y2":0.880521}},"reason_if_not_fixable":null}

@@ -1,0 +1,1 @@
+{"issue_id":"ISS-0074","fixable":true,"action":"move_box","fix_status":"none","original":{"class_name":"vase","line_no":7,"bbox":{"x1":0.364969,"y1":0.1320785,"x2":0.399069,"y2":0.1854735}},"suggested":{"class_name":"vase","bbox":{"x1":0.33504936695098875,"y1":0.10030629289503913,"x2":0.3885026216506958,"y2":0.18146976916993893}},"reason_if_not_fixable":null}

@@ -1,0 +1,1 @@
+{"issue_id":"ISS-0050","fixable":true,"action":"move_box","fix_status":"none","original":{"class_name":"traffic light","line_no":26,"bbox":{"x1":0.1405158,"y1":0.3707706,"x2":0.1640002,"y2":0.4012914}},"suggested":{"class_name":"traffic light","bbox":{"x1":0.1344483256340027,"y1":0.37061456044514973,"x2":0.1664747714996338,"y2":0.46699021657307943}},"reason_if_not_fixable":null}

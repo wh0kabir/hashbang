@@ -1,0 +1,1 @@
+{"issue_id":"ISS-0063","fixable":true,"action":"change_class","fix_status":"none","original":{"class_name":"bottle","line_no":20,"bbox":{"x1":0.41174,"y1":0.1272805,"x2":0.46609999999999996,"y2":0.3036535}},"suggested":{"class_name":"vase","bbox":{"x1":0.41174,"y1":0.1272805,"x2":0.46609999999999996,"y2":0.3036535}},"reason_if_not_fixable":null}

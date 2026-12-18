@@ -1,0 +1,1 @@
+{"issue_id":"ISS-0027","fixable":true,"action":"change_class","fix_status":"none","original":{"class_name":"person","line_no":2,"bbox":{"x1":0.37118799999999996,"y1":0.3640420000000001,"x2":0.631188,"y2":0.820234}},"suggested":{"class_name":"vase","bbox":{"x1":0.37118799999999996,"y1":0.3640420000000001,"x2":0.631188,"y2":0.820234}},"reason_if_not_fixable":null}

@@ -1,0 +1,1 @@
+{"issue_id":"ISS-0067","fixable":true,"action":"move_box","fix_status":"none","original":{"class_name":"airplane","line_no":1,"bbox":{"x1":0.699238,"y1":0.2789295,"x2":0.799742,"y2":0.38160049999999995}},"suggested":{"class_name":"airplane","bbox":{"x1":0.6123731136322021,"y1":0.2544260278212286,"x2":0.7459756374359131,"y2":0.3888116009467471}},"reason_if_not_fixable":null}

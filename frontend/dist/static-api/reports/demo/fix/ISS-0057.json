@@ -1,0 +1,1 @@
+{"issue_id":"ISS-0057","fixable":true,"action":"move_box","fix_status":"none","original":{"class_name":"chair","line_no":2,"bbox":{"x1":0.381188,"y1":0.286687,"x2":0.5121720000000001,"y2":0.533979}},"suggested":{"class_name":"chair","bbox":{"x1":0.38237411975860597,"y1":0.2778065999348958,"x2":0.4722921848297119,"y2":0.38826300303141276}},"reason_if_not_fixable":null}

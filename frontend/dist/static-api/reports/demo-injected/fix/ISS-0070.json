@@ -1,0 +1,1 @@
+{"issue_id":"ISS-0070","fixable":true,"action":"move_box","fix_status":"none","original":{"class_name":"donut","line_no":8,"bbox":{"x1":0.7173590000000001,"y1":0.30910499999999996,"x2":0.929843,"y2":0.545539}},"suggested":{"class_name":"donut","bbox":{"x1":0.7394148826599121,"y1":0.21017362276713053,"x2":0.9232540130615234,"y2":0.4264552116394043}},"reason_if_not_fixable":null}

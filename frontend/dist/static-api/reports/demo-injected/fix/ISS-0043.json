@@ -1,0 +1,1 @@
+{"issue_id":"ISS-0043","fixable":true,"action":"change_class","fix_status":"none","original":{"class_name":"bird","line_no":1,"bbox":{"x1":0.43164635,"y1":0.37221905,"x2":0.53047965,"y2":0.44989095}},"suggested":{"class_name":"sports ball","bbox":{"x1":0.43164635,"y1":0.37221905,"x2":0.53047965,"y2":0.44989095}},"reason_if_not_fixable":null}

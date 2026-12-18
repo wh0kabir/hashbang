@@ -1,0 +1,1 @@
+{"issue_id":"ISS-0027","fixable":true,"action":"change_class","fix_status":"none","original":{"class_name":"fork","line_no":3,"bbox":{"x1":0.46084349999999996,"y1":0.7664375,"x2":0.7572345,"y2":1.0000005}},"suggested":{"class_name":"pizza","bbox":{"x1":0.46084349999999996,"y1":0.7664375,"x2":0.7572345,"y2":1.0000005}},"reason_if_not_fixable":null}
