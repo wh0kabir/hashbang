@@ -18,7 +18,7 @@ python scripts/fetch_sample.py
 ```
 
 ## 4. Current Report ID & Status
-- **Precomputed real demo report ID:** `"demo"` (`demo/audit_report.json`), generated from real `coco128` (`128` images, `84` issues: `78` AI + `6` rules, `1,162` stored predictions).
+- **Precomputed real demo report ID:** `"demo"` (`demo/audit_report.json`), generated from real `coco128` (`128` images, `73` issues: `67` AI + `6` rules, `1,162` stored predictions; regenerated 19 Dec 2026).
 - **Live audit execution:** `POST /api/audit` (`{"dataset_path": "datasets/coco128", "use_ai": true}`) is now fully operational and generates `runs/<dataset>-<timestamp>/audit_report.json` reports automatically.
 
 ## 5. Verified API Endpoints (`server/app.py` & `frontend/src/api.ts`)

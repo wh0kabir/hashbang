@@ -89,7 +89,7 @@ Real run on `coco128_injected` (128 coco128 images + 12 planted copies, 58 plant
 | Missing label | 12 | 5 | 41.7% | 13.5% |
 | **Overall** | **58** | **46** | **79.3%** | **39.3%** |
 
-Round 2 comparison against commit `057bf0e` with the same cached predictions and threshold: matches rose from 43 to 46, flags fell from 126 to 117, and F1 rose from 46.7% to 52.6%. The verifier now uses the rule engine's edge tolerance and checks loose overlap within each class. Strong cross-class overlaps still qualify for wrong-class review. The rerun took 6.82 seconds with cached predictions. Saved Round 1 demo reports may still show the original counts.
+Round 2 comparison against commit `057bf0e` with the same cached predictions and threshold: matches rose from 43 to 46, flags fell from 126 to 117, and F1 rose from 46.7% to 52.6%. The verifier now uses the rule engine's edge tolerance and checks loose overlap within each class. Strong cross-class overlaps still qualify for wrong-class review. The rerun took 6.82 seconds with cached predictions. The saved demo reports in `demo/` were regenerated with this engine on 19 Dec 2026 (coco128: 73 issues; coco128_injected: 117 issues).
 
 Missing-label recall remains the weakest category. The 71 unmatched flags may include natural dataset issues and false alarms. Precision is measured against planted errors only.
 

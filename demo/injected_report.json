@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "created_at": "2026-12-10T17:35:53+00:00",
+  "created_at": "2026-12-18T21:36:03+00:00",
   "dataset": {
     "name": "coco128_injected",
     "root": "datasets/coco128_injected",
@@ -169,16 +169,16 @@
     "weights": "COCO_V1",
     "device": "cpu",
     "flag_threshold": 0.7,
-    "seconds_per_image": 0.0459
+    "seconds_per_image": 0.0305
   },
   "summary": {
     "total_images": 140,
     "flagged_images": 75,
-    "total_issues": 126,
+    "total_issues": 117,
     "issues_by_type": {
-      "missing_annotation": 48,
+      "missing_annotation": 37,
       "bad_box_position": 32,
-      "wrong_class": 17,
+      "wrong_class": 19,
       "invalid_annotation": 9,
       "duplicate_image": 6,
       "near_duplicate_image": 6,
@@ -186,12 +186,12 @@
       "empty_label": 4
     },
     "issues_by_severity": {
-      "high": 54,
-      "medium": 41,
+      "high": 44,
+      "medium": 42,
       "low": 31
     },
     "quality_score": 46.4,
-    "processing_seconds": 18.71
+    "processing_seconds": 16.45
   },
   "images": [
     {
@@ -24917,48 +24917,6 @@
   "issues": [
     {
       "issue_id": "ISS-0001",
-      "image_id": "images/train2017/near_000000000436.jpg",
-      "type": "missing_annotation",
-      "source": "ai",
-      "severity": "high",
-      "priority_score": 0.9999,
-      "confidence": 0.9999,
-      "class_name": "person",
-      "suggested_class": null,
-      "bbox": {
-        "x1": 0.019509239554126034,
-        "y1": 0.012176793068647385,
-        "x2": 1.0,
-        "y2": 0.9845758438110351
-      },
-      "suggested_bbox": null,
-      "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'person' (100% confidence) with no nearby human label.",
-      "review_status": "pending"
-    },
-    {
-      "issue_id": "ISS-0002",
-      "image_id": "images/train2017/000000000436.jpg",
-      "type": "missing_annotation",
-      "source": "ai",
-      "severity": "high",
-      "priority_score": 0.9998,
-      "confidence": 0.9998,
-      "class_name": "person",
-      "suggested_class": null,
-      "bbox": {
-        "x1": 0.027823028296441607,
-        "y1": 0.013332642614841461,
-        "x2": 0.9895742804998536,
-        "y2": 0.9840243339538575
-      },
-      "suggested_bbox": null,
-      "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'person' (100% confidence) with no nearby human label.",
-      "review_status": "pending"
-    },
-    {
-      "issue_id": "ISS-0003",
       "image_id": "images/train2017/000000000071.jpg",
       "type": "missing_annotation",
       "source": "ai",
@@ -24975,95 +24933,42 @@
       },
       "suggested_bbox": null,
       "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'train' (100% confidence) with no nearby human label.",
-      "review_status": "pending"
+      "message": "Suspected missing annotation: detector sees 'train' (100% confidence) with no nearby same-class label.",
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "add_label",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0004",
-      "image_id": "images/train2017/000000000154.jpg",
+      "issue_id": "ISS-0002",
+      "image_id": "images/train2017/000000000086.jpg",
       "type": "missing_annotation",
       "source": "ai",
       "severity": "high",
-      "priority_score": 0.9996,
-      "confidence": 0.9996,
-      "class_name": "zebra",
-      "suggested_class": null,
-      "bbox": {
-        "x1": 0.04602985248074319,
-        "y1": 0.49124879837036134,
-        "x2": 0.8285722576203893,
-        "y2": 0.9925707817077637
-      },
-      "suggested_bbox": null,
-      "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'zebra' (100% confidence) with no nearby human label.",
-      "review_status": "pending"
-    },
-    {
-      "issue_id": "ISS-0005",
-      "image_id": "images/train2017/000000000415.jpg",
-      "type": "missing_annotation",
-      "source": "ai",
-      "severity": "high",
-      "priority_score": 0.9995,
-      "confidence": 0.9995,
+      "priority_score": 0.9913,
+      "confidence": 0.9913,
       "class_name": "person",
       "suggested_class": null,
       "bbox": {
-        "x1": 0.0005718471280047488,
-        "y1": 0.39937386512756345,
-        "x2": 0.3435075807704235,
-        "y2": 0.8744916915893555
+        "x1": 0.29259538650512695,
+        "y1": 0.23692679405212402,
+        "x2": 0.5463523864746094,
+        "y2": 0.8676207542419434
       },
       "suggested_bbox": null,
       "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'person' (100% confidence) with no nearby human label.",
-      "review_status": "pending"
+      "message": "Suspected missing annotation: detector sees 'person' (99% confidence) with no nearby same-class label.",
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "add_label",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0006",
-      "image_id": "images/train2017/000000000400.jpg",
-      "type": "missing_annotation",
-      "source": "ai",
-      "severity": "high",
-      "priority_score": 0.9765,
-      "confidence": 0.9765,
-      "class_name": "boat",
-      "suggested_class": null,
-      "bbox": {
-        "x1": 0.009713440479529689,
-        "y1": 0.11336188316345215,
-        "x2": 0.9833512739701704,
-        "y2": 0.8467243194580079
-      },
-      "suggested_bbox": null,
-      "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'boat' (98% confidence) with no nearby human label.",
-      "review_status": "pending"
-    },
-    {
-      "issue_id": "ISS-0007",
-      "image_id": "images/train2017/dup_000000000400.jpg",
-      "type": "missing_annotation",
-      "source": "ai",
-      "severity": "high",
-      "priority_score": 0.9765,
-      "confidence": 0.9765,
-      "class_name": "boat",
-      "suggested_class": null,
-      "bbox": {
-        "x1": 0.009713440479529689,
-        "y1": 0.11336188316345215,
-        "x2": 0.9833512739701704,
-        "y2": 0.8467243194580079
-      },
-      "suggested_bbox": null,
-      "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'boat' (98% confidence) with no nearby human label.",
-      "review_status": "pending"
-    },
-    {
-      "issue_id": "ISS-0008",
+      "issue_id": "ISS-0003",
       "image_id": "images/train2017/000000000531.jpg",
       "type": "missing_annotation",
       "source": "ai",
@@ -25080,53 +24985,16 @@
       },
       "suggested_bbox": null,
       "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'person' (97% confidence) with no nearby human label.",
-      "review_status": "pending"
+      "message": "Suspected missing annotation: detector sees 'person' (97% confidence) with no nearby same-class label.",
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "add_label",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0009",
-      "image_id": "images/train2017/000000000133.jpg",
-      "type": "missing_annotation",
-      "source": "ai",
-      "severity": "high",
-      "priority_score": 0.9731,
-      "confidence": 0.9731,
-      "class_name": "bed",
-      "suggested_class": null,
-      "bbox": {
-        "x1": 0.008462243527173997,
-        "y1": 0.047229615847269694,
-        "x2": 0.9284048080444336,
-        "y2": 0.9064069747924804
-      },
-      "suggested_bbox": null,
-      "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'bed' (97% confidence) with no nearby human label.",
-      "review_status": "pending"
-    },
-    {
-      "issue_id": "ISS-0010",
-      "image_id": "images/train2017/000000000634.jpg",
-      "type": "missing_annotation",
-      "source": "ai",
-      "severity": "high",
-      "priority_score": 0.9722,
-      "confidence": 0.9722,
-      "class_name": "person",
-      "suggested_class": null,
-      "bbox": {
-        "x1": 0.815520025248829,
-        "y1": 0.0,
-        "x2": 0.9977782917246047,
-        "y2": 0.18487484455108644
-      },
-      "suggested_bbox": null,
-      "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'person' (97% confidence) with no nearby human label.",
-      "review_status": "pending"
-    },
-    {
-      "issue_id": "ISS-0011",
+      "issue_id": "ISS-0004",
       "image_id": "images/train2017/000000000560.jpg",
       "type": "missing_annotation",
       "source": "ai",
@@ -25143,32 +25011,42 @@
       },
       "suggested_bbox": null,
       "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'sink' (96% confidence) with no nearby human label.",
-      "review_status": "pending"
+      "message": "Suspected missing annotation: detector sees 'sink' (96% confidence) with no nearby same-class label.",
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "add_label",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0012",
-      "image_id": "images/train2017/000000000089.jpg",
+      "issue_id": "ISS-0005",
+      "image_id": "images/train2017/000000000360.jpg",
       "type": "missing_annotation",
       "source": "ai",
       "severity": "high",
-      "priority_score": 0.9499,
-      "confidence": 0.9499,
-      "class_name": "microwave",
+      "priority_score": 0.9581,
+      "confidence": 0.9581,
+      "class_name": "person",
       "suggested_class": null,
       "bbox": {
-        "x1": 0.003249628096818924,
-        "y1": 0.07950166066487631,
-        "x2": 0.18179547786712646,
-        "y2": 0.38644634882609047
+        "x1": 0.4827874145507812,
+        "y1": 0.36028251139322914,
+        "x2": 0.6344129638671875,
+        "y2": 0.5394762369791667
       },
       "suggested_bbox": null,
       "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'microwave' (95% confidence) with no nearby human label.",
-      "review_status": "pending"
+      "message": "Suspected missing annotation: detector sees 'person' (96% confidence) with no nearby same-class label.",
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "add_label",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0013",
+      "issue_id": "ISS-0006",
       "image_id": "images/train2017/000000000446.jpg",
       "type": "missing_annotation",
       "source": "ai",
@@ -25185,53 +25063,16 @@
       },
       "suggested_bbox": null,
       "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'vase' (94% confidence) with no nearby human label.",
-      "review_status": "pending"
+      "message": "Suspected missing annotation: detector sees 'vase' (94% confidence) with no nearby same-class label.",
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "add_label",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0014",
-      "image_id": "images/train2017/000000000564.jpg",
-      "type": "missing_annotation",
-      "source": "ai",
-      "severity": "high",
-      "priority_score": 0.9379,
-      "confidence": 0.9379,
-      "class_name": "person",
-      "suggested_class": null,
-      "bbox": {
-        "x1": 0.8725217965932993,
-        "y1": 0.32645790576934813,
-        "x2": 1.0,
-        "y2": 0.4548959732055664
-      },
-      "suggested_bbox": null,
-      "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'person' (94% confidence) with no nearby human label.",
-      "review_status": "pending"
-    },
-    {
-      "issue_id": "ISS-0015",
-      "image_id": "images/train2017/000000000450.jpg",
-      "type": "missing_annotation",
-      "source": "ai",
-      "severity": "high",
-      "priority_score": 0.9371,
-      "confidence": 0.9371,
-      "class_name": "cup",
-      "suggested_class": null,
-      "bbox": {
-        "x1": 0.8775159835815429,
-        "y1": 0.006235294540723165,
-        "x2": 1.0,
-        "y2": 0.4064227422078451
-      },
-      "suggested_bbox": null,
-      "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'cup' (94% confidence) with no nearby human label.",
-      "review_status": "pending"
-    },
-    {
-      "issue_id": "ISS-0016",
+      "issue_id": "ISS-0007",
       "image_id": "images/train2017/000000000564.jpg",
       "type": "missing_annotation",
       "source": "ai",
@@ -25248,11 +25089,16 @@
       },
       "suggested_bbox": null,
       "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'chair' (93% confidence) with no nearby human label.",
-      "review_status": "pending"
+      "message": "Suspected missing annotation: detector sees 'chair' (93% confidence) with no nearby same-class label.",
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "add_label",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0017",
+      "issue_id": "ISS-0008",
       "image_id": "images/train2017/000000000564.jpg",
       "type": "missing_annotation",
       "source": "ai",
@@ -25269,11 +25115,16 @@
       },
       "suggested_bbox": null,
       "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'chair' (93% confidence) with no nearby human label.",
-      "review_status": "pending"
+      "message": "Suspected missing annotation: detector sees 'chair' (93% confidence) with no nearby same-class label.",
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "add_label",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0018",
+      "issue_id": "ISS-0009",
       "image_id": "images/train2017/000000000564.jpg",
       "type": "missing_annotation",
       "source": "ai",
@@ -25290,11 +25141,16 @@
       },
       "suggested_bbox": null,
       "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'chair' (93% confidence) with no nearby human label.",
-      "review_status": "pending"
+      "message": "Suspected missing annotation: detector sees 'chair' (93% confidence) with no nearby same-class label.",
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "add_label",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0019",
+      "issue_id": "ISS-0010",
       "image_id": "images/train2017/000000000486.jpg",
       "type": "missing_annotation",
       "source": "ai",
@@ -25311,11 +25167,16 @@
       },
       "suggested_bbox": null,
       "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'tv' (91% confidence) with no nearby human label.",
-      "review_status": "pending"
+      "message": "Suspected missing annotation: detector sees 'tv' (91% confidence) with no nearby same-class label.",
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "add_label",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0020",
+      "issue_id": "ISS-0011",
       "image_id": "images/train2017/000000000584.jpg",
       "type": "missing_annotation",
       "source": "ai",
@@ -25332,11 +25193,16 @@
       },
       "suggested_bbox": null,
       "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'broccoli' (91% confidence) with no nearby human label.",
-      "review_status": "pending"
+      "message": "Suspected missing annotation: detector sees 'broccoli' (91% confidence) with no nearby same-class label.",
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "add_label",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0021",
+      "issue_id": "ISS-0012",
       "image_id": "images/train2017/000000000564.jpg",
       "type": "missing_annotation",
       "source": "ai",
@@ -25353,53 +25219,16 @@
       },
       "suggested_bbox": null,
       "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'chair' (91% confidence) with no nearby human label.",
-      "review_status": "pending"
+      "message": "Suspected missing annotation: detector sees 'chair' (91% confidence) with no nearby same-class label.",
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "add_label",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0022",
-      "image_id": "images/train2017/000000000241.jpg",
-      "type": "missing_annotation",
-      "source": "ai",
-      "severity": "high",
-      "priority_score": 0.9068,
-      "confidence": 0.9068,
-      "class_name": "cup",
-      "suggested_class": null,
-      "bbox": {
-        "x1": 0.001269335796435674,
-        "y1": 0.9340397834777832,
-        "x2": 0.09036448001861572,
-        "y2": 1.0
-      },
-      "suggested_bbox": null,
-      "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'cup' (91% confidence) with no nearby human label.",
-      "review_status": "pending"
-    },
-    {
-      "issue_id": "ISS-0023",
-      "image_id": "images/train2017/000000000384.jpg",
-      "type": "missing_annotation",
-      "source": "ai",
-      "severity": "high",
-      "priority_score": 0.9051,
-      "confidence": 0.9051,
-      "class_name": "couch",
-      "suggested_class": null,
-      "bbox": {
-        "x1": 0.004137134605459033,
-        "y1": 0.6551314353942871,
-        "x2": 0.40334511658535943,
-        "y2": 0.9656327247619629
-      },
-      "suggested_bbox": null,
-      "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'couch' (91% confidence) with no nearby human label.",
-      "review_status": "pending"
-    },
-    {
-      "issue_id": "ISS-0024",
+      "issue_id": "ISS-0013",
       "image_id": "images/train2017/000000000113.jpg",
       "type": "corrupt_image",
       "source": "rules",
@@ -25412,10 +25241,15 @@
       "suggested_bbox": null,
       "related_image_id": null,
       "message": "Image file cannot be opened (OSError).",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "quarantine_image",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": null
     },
     {
-      "issue_id": "ISS-0025",
+      "issue_id": "ISS-0014",
       "image_id": "images/train2017/000000000127.jpg",
       "type": "invalid_annotation",
       "source": "rules",
@@ -25433,10 +25267,15 @@
       "suggested_bbox": null,
       "related_image_id": null,
       "message": "'cake' box (line 18) extends outside the image (right edge).",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "quarantine_image",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": null
     },
     {
-      "issue_id": "ISS-0026",
+      "issue_id": "ISS-0015",
       "image_id": "images/train2017/000000000241.jpg",
       "type": "invalid_annotation",
       "source": "rules",
@@ -25454,10 +25293,15 @@
       "suggested_bbox": null,
       "related_image_id": null,
       "message": "'keyboard' box (line 15) extends outside the image (right edge).",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "quarantine_image",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": null
     },
     {
-      "issue_id": "ISS-0027",
+      "issue_id": "ISS-0016",
       "image_id": "images/train2017/000000000315.jpg",
       "type": "corrupt_image",
       "source": "rules",
@@ -25470,10 +25314,15 @@
       "suggested_bbox": null,
       "related_image_id": null,
       "message": "Image file cannot be opened (OSError).",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "quarantine_image",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": null
     },
     {
-      "issue_id": "ISS-0028",
+      "issue_id": "ISS-0017",
       "image_id": "images/train2017/000000000387.jpg",
       "type": "invalid_annotation",
       "source": "rules",
@@ -25491,10 +25340,15 @@
       "suggested_bbox": null,
       "related_image_id": null,
       "message": "'stop sign' box (line 4) extends outside the image (right edge).",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "quarantine_image",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": null
     },
     {
-      "issue_id": "ISS-0029",
+      "issue_id": "ISS-0018",
       "image_id": "images/train2017/000000000395.jpg",
       "type": "corrupt_image",
       "source": "rules",
@@ -25507,10 +25361,15 @@
       "suggested_bbox": null,
       "related_image_id": null,
       "message": "Image file cannot be opened (OSError).",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "quarantine_image",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": null
     },
     {
-      "issue_id": "ISS-0030",
+      "issue_id": "ISS-0019",
       "image_id": "images/train2017/000000000531.jpg",
       "type": "invalid_annotation",
       "source": "rules",
@@ -25528,10 +25387,15 @@
       "suggested_bbox": null,
       "related_image_id": null,
       "message": "'potted plant' box (line 16) extends outside the image (right edge).",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "quarantine_image",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": null
     },
     {
-      "issue_id": "ISS-0031",
+      "issue_id": "ISS-0020",
       "image_id": "images/train2017/000000000540.jpg",
       "type": "corrupt_image",
       "source": "rules",
@@ -25544,10 +25408,15 @@
       "suggested_bbox": null,
       "related_image_id": null,
       "message": "Image file cannot be opened (OSError).",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "quarantine_image",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": null
     },
     {
-      "issue_id": "ISS-0032",
+      "issue_id": "ISS-0021",
       "image_id": "images/train2017/000000000569.jpg",
       "type": "invalid_annotation",
       "source": "rules",
@@ -25565,10 +25434,15 @@
       "suggested_bbox": null,
       "related_image_id": null,
       "message": "'microwave' box (line 6) extends outside the image (right edge).",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "quarantine_image",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": null
     },
     {
-      "issue_id": "ISS-0033",
+      "issue_id": "ISS-0022",
       "image_id": "images/train2017/000000000626.jpg",
       "type": "invalid_annotation",
       "source": "rules",
@@ -25586,10 +25460,41 @@
       "suggested_bbox": null,
       "related_image_id": null,
       "message": "'vase' box (line 3) extends outside the image (right edge).",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "quarantine_image",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": null
     },
     {
-      "issue_id": "ISS-0034",
+      "issue_id": "ISS-0023",
+      "image_id": "images/train2017/000000000415.jpg",
+      "type": "wrong_class",
+      "source": "ai",
+      "severity": "high",
+      "priority_score": 0.8995,
+      "confidence": 0.9995,
+      "class_name": "bear",
+      "suggested_class": "person",
+      "bbox": {
+        "x1": -5.000000000143778e-7,
+        "y1": 0.40225049999999996,
+        "x2": 0.3425065,
+        "y2": 0.8735315
+      },
+      "suggested_bbox": null,
+      "related_image_id": null,
+      "message": "Suspected wrong class: label says 'bear', but detector sees 'person' (100% confidence, IoU 0.99).",
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "change_class",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
+    },
+    {
+      "issue_id": "ISS-0024",
       "image_id": "images/train2017/000000000092.jpg",
       "type": "wrong_class",
       "source": "ai",
@@ -25607,10 +25512,15 @@
       "suggested_bbox": null,
       "related_image_id": null,
       "message": "Suspected wrong class: label says 'surfboard', but detector sees 'fork' (100% confidence, IoU 0.92).",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "change_class",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0035",
+      "issue_id": "ISS-0025",
       "image_id": "images/train2017/000000000154.jpg",
       "type": "wrong_class",
       "source": "ai",
@@ -25628,10 +25538,15 @@
       "suggested_bbox": null,
       "related_image_id": null,
       "message": "Suspected wrong class: label says 'microwave', but detector sees 'zebra' (100% confidence, IoU 0.97).",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "change_class",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0036",
+      "issue_id": "ISS-0026",
       "image_id": "images/train2017/000000000564.jpg",
       "type": "missing_annotation",
       "source": "ai",
@@ -25648,11 +25563,16 @@
       },
       "suggested_bbox": null,
       "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'chair' (90% confidence) with no nearby human label.",
-      "review_status": "pending"
+      "message": "Suspected missing annotation: detector sees 'chair' (90% confidence) with no nearby same-class label.",
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "add_label",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0037",
+      "issue_id": "ISS-0027",
       "image_id": "images/train2017/000000000030.jpg",
       "type": "wrong_class",
       "source": "ai",
@@ -25670,31 +25590,15 @@
       "suggested_bbox": null,
       "related_image_id": null,
       "message": "Suspected wrong class: label says 'person', but detector sees 'vase' (99% confidence, IoU 0.84).",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "change_class",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0038",
-      "image_id": "images/train2017/000000000257.jpg",
-      "type": "missing_annotation",
-      "source": "ai",
-      "severity": "high",
-      "priority_score": 0.8909,
-      "confidence": 0.8909,
-      "class_name": "car",
-      "suggested_class": null,
-      "bbox": {
-        "x1": 0.8119224548339844,
-        "y1": 0.7386183420817057,
-        "x2": 0.9961015701293945,
-        "y2": 0.9918874104817709
-      },
-      "suggested_bbox": null,
-      "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'car' (89% confidence) with no nearby human label.",
-      "review_status": "pending"
-    },
-    {
-      "issue_id": "ISS-0039",
+      "issue_id": "ISS-0028",
       "image_id": "images/train2017/000000000620.jpg",
       "type": "wrong_class",
       "source": "ai",
@@ -25712,31 +25616,15 @@
       "suggested_bbox": null,
       "related_image_id": null,
       "message": "Suspected wrong class: label says 'teddy bear', but detector sees 'pizza' (99% confidence, IoU 0.80).",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "change_class",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0040",
-      "image_id": "images/train2017/000000000196.jpg",
-      "type": "missing_annotation",
-      "source": "ai",
-      "severity": "high",
-      "priority_score": 0.8871,
-      "confidence": 0.8871,
-      "class_name": "dining table",
-      "suggested_class": null,
-      "bbox": {
-        "x1": 0.0,
-        "y1": 0.09522106647491455,
-        "x2": 0.9955376625061035,
-        "y2": 1.0
-      },
-      "suggested_bbox": null,
-      "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'dining table' (89% confidence) with no nearby human label.",
-      "review_status": "pending"
-    },
-    {
-      "issue_id": "ISS-0041",
+      "issue_id": "ISS-0029",
       "image_id": "images/train2017/000000000436.jpg",
       "type": "missing_annotation",
       "source": "ai",
@@ -25753,11 +25641,16 @@
       },
       "suggested_bbox": null,
       "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'bottle' (88% confidence) with no nearby human label.",
-      "review_status": "pending"
+      "message": "Suspected missing annotation: detector sees 'bottle' (88% confidence) with no nearby same-class label.",
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "add_label",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0042",
+      "issue_id": "ISS-0030",
       "image_id": "images/train2017/000000000308.jpg",
       "type": "missing_annotation",
       "source": "ai",
@@ -25774,11 +25667,16 @@
       },
       "suggested_bbox": null,
       "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'potted plant' (88% confidence) with no nearby human label.",
-      "review_status": "pending"
+      "message": "Suspected missing annotation: detector sees 'potted plant' (88% confidence) with no nearby same-class label.",
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "add_label",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0043",
+      "issue_id": "ISS-0031",
       "image_id": "images/train2017/000000000564.jpg",
       "type": "missing_annotation",
       "source": "ai",
@@ -25795,11 +25693,16 @@
       },
       "suggested_bbox": null,
       "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'chair' (88% confidence) with no nearby human label.",
-      "review_status": "pending"
+      "message": "Suspected missing annotation: detector sees 'chair' (88% confidence) with no nearby same-class label.",
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "add_label",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0044",
+      "issue_id": "ISS-0032",
       "image_id": "images/train2017/000000000634.jpg",
       "type": "wrong_class",
       "source": "ai",
@@ -25817,10 +25720,15 @@
       "suggested_bbox": null,
       "related_image_id": null,
       "message": "Suspected wrong class: label says 'oven', but detector sees 'person' (97% confidence, IoU 0.86).",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "change_class",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0045",
+      "issue_id": "ISS-0033",
       "image_id": "images/train2017/000000000332.jpg",
       "type": "wrong_class",
       "source": "ai",
@@ -25838,10 +25746,15 @@
       "suggested_bbox": null,
       "related_image_id": null,
       "message": "Suspected wrong class: label says 'cup', but detector sees 'bowl' (96% confidence, IoU 0.88).",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "change_class",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0046",
+      "issue_id": "ISS-0034",
       "image_id": "images/train2017/000000000584.jpg",
       "type": "missing_annotation",
       "source": "ai",
@@ -25858,11 +25771,42 @@
       },
       "suggested_bbox": null,
       "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'carrot' (87% confidence) with no nearby human label.",
-      "review_status": "pending"
+      "message": "Suspected missing annotation: detector sees 'carrot' (87% confidence) with no nearby same-class label.",
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "add_label",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0047",
+      "issue_id": "ISS-0035",
+      "image_id": "images/train2017/000000000620.jpg",
+      "type": "missing_annotation",
+      "source": "ai",
+      "severity": "high",
+      "priority_score": 0.8611,
+      "confidence": 0.8611,
+      "class_name": "oven",
+      "suggested_class": null,
+      "bbox": {
+        "x1": 0.06140045324961344,
+        "y1": 0.08456578254699706,
+        "x2": 0.8378361384073894,
+        "y2": 0.8368528366088868
+      },
+      "suggested_bbox": null,
+      "related_image_id": null,
+      "message": "Suspected missing annotation: detector sees 'oven' (86% confidence) with no nearby same-class label.",
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "add_label",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
+    },
+    {
+      "issue_id": "ISS-0036",
       "image_id": "images/train2017/000000000529.jpg",
       "type": "wrong_class",
       "source": "ai",
@@ -25880,31 +25824,41 @@
       "suggested_bbox": null,
       "related_image_id": null,
       "message": "Suspected wrong class: label says 'spoon', but detector sees 'person' (95% confidence, IoU 0.88).",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "change_class",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0048",
-      "image_id": "images/train2017/000000000446.jpg",
+      "issue_id": "ISS-0037",
+      "image_id": "images/train2017/000000000257.jpg",
       "type": "missing_annotation",
       "source": "ai",
       "severity": "high",
-      "priority_score": 0.8522,
-      "confidence": 0.8522,
-      "class_name": "potted plant",
+      "priority_score": 0.8569,
+      "confidence": 0.8569,
+      "class_name": "motorcycle",
       "suggested_class": null,
       "bbox": {
-        "x1": 0.8858042399088542,
-        "y1": 0.28470191955566404,
-        "x2": 0.9991384506225586,
-        "y2": 0.4254895210266113
+        "x1": 0.1623974084854126,
+        "y1": 0.8646149317423503,
+        "x2": 0.26789255142211915,
+        "y2": 1.0
       },
       "suggested_bbox": null,
       "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'potted plant' (85% confidence) with no nearby human label.",
-      "review_status": "pending"
+      "message": "Suspected missing annotation: detector sees 'motorcycle' (86% confidence) with no nearby same-class label.",
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "add_label",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0049",
+      "issue_id": "ISS-0038",
       "image_id": "images/train2017/000000000446.jpg",
       "type": "missing_annotation",
       "source": "ai",
@@ -25921,11 +25875,42 @@
       },
       "suggested_bbox": null,
       "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'vase' (83% confidence) with no nearby human label.",
-      "review_status": "pending"
+      "message": "Suspected missing annotation: detector sees 'vase' (83% confidence) with no nearby same-class label.",
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "add_label",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0050",
+      "issue_id": "ISS-0039",
+      "image_id": "images/train2017/000000000092.jpg",
+      "type": "missing_annotation",
+      "source": "ai",
+      "severity": "high",
+      "priority_score": 0.8156,
+      "confidence": 0.8156,
+      "class_name": "dining table",
+      "suggested_class": null,
+      "bbox": {
+        "x1": 0.040248483419418335,
+        "y1": 0.0,
+        "x2": 0.9852326393127442,
+        "y2": 1.0
+      },
+      "suggested_bbox": null,
+      "related_image_id": null,
+      "message": "Suspected missing annotation: detector sees 'dining table' (82% confidence) with no nearby same-class label.",
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "add_label",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
+    },
+    {
+      "issue_id": "ISS-0040",
       "image_id": "images/train2017/000000000308.jpg",
       "type": "missing_annotation",
       "source": "ai",
@@ -25942,11 +25927,16 @@
       },
       "suggested_bbox": null,
       "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'umbrella' (81% confidence) with no nearby human label.",
-      "review_status": "pending"
+      "message": "Suspected missing annotation: detector sees 'umbrella' (81% confidence) with no nearby same-class label.",
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "add_label",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0051",
+      "issue_id": "ISS-0041",
       "image_id": "images/train2017/000000000349.jpg",
       "type": "missing_annotation",
       "source": "ai",
@@ -25963,32 +25953,16 @@
       },
       "suggested_bbox": null,
       "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'fire hydrant' (81% confidence) with no nearby human label.",
-      "review_status": "pending"
+      "message": "Suspected missing annotation: detector sees 'fire hydrant' (81% confidence) with no nearby same-class label.",
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "add_label",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0052",
-      "image_id": "images/train2017/000000000332.jpg",
-      "type": "missing_annotation",
-      "source": "ai",
-      "severity": "high",
-      "priority_score": 0.8093,
-      "confidence": 0.8093,
-      "class_name": "cup",
-      "suggested_class": null,
-      "bbox": {
-        "x1": 0.9175335884094238,
-        "y1": 0.0,
-        "x2": 0.9991385459899902,
-        "y2": 0.36031697591145834
-      },
-      "suggested_bbox": null,
-      "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'cup' (81% confidence) with no nearby human label.",
-      "review_status": "pending"
-    },
-    {
-      "issue_id": "ISS-0053",
+      "issue_id": "ISS-0042",
       "image_id": "images/train2017/000000000196.jpg",
       "type": "missing_annotation",
       "source": "ai",
@@ -26005,11 +25979,16 @@
       },
       "suggested_bbox": null,
       "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'bowl' (80% confidence) with no nearby human label.",
-      "review_status": "pending"
+      "message": "Suspected missing annotation: detector sees 'bowl' (80% confidence) with no nearby same-class label.",
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "add_label",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0054",
+      "issue_id": "ISS-0043",
       "image_id": "images/train2017/000000000368.jpg",
       "type": "wrong_class",
       "source": "ai",
@@ -26027,10 +26006,41 @@
       "suggested_bbox": null,
       "related_image_id": null,
       "message": "Suspected wrong class: label says 'bird', but detector sees 'sports ball' (89% confidence, IoU 0.84).",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "change_class",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0055",
+      "issue_id": "ISS-0044",
+      "image_id": "images/train2017/000000000257.jpg",
+      "type": "wrong_class",
+      "source": "ai",
+      "severity": "high",
+      "priority_score": 0.8018,
+      "confidence": 0.8909,
+      "class_name": "truck",
+      "suggested_class": "car",
+      "bbox": {
+        "x1": 0.8124375,
+        "y1": 0.674604,
+        "x2": 1.0000005,
+        "y2": 1.0
+      },
+      "suggested_bbox": null,
+      "related_image_id": null,
+      "message": "Suspected wrong class: label says 'truck', but detector sees 'car' (89% confidence, IoU 0.76).",
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "change_class",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
+    },
+    {
+      "issue_id": "ISS-0045",
       "image_id": "images/train2017/000000000560.jpg",
       "type": "missing_annotation",
       "source": "ai",
@@ -26047,11 +26057,16 @@
       },
       "suggested_bbox": null,
       "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'vase' (80% confidence) with no nearby human label.",
-      "review_status": "pending"
+      "message": "Suspected missing annotation: detector sees 'vase' (80% confidence) with no nearby same-class label.",
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "add_label",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "review"
     },
     {
-      "issue_id": "ISS-0056",
+      "issue_id": "ISS-0046",
       "image_id": "images/train2017/000000000562.jpg",
       "type": "wrong_class",
       "source": "ai",
@@ -26069,31 +26084,15 @@
       "suggested_bbox": null,
       "related_image_id": null,
       "message": "Suspected wrong class: label says 'toothbrush', but detector sees 'carrot' (88% confidence, IoU 0.64).",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "change_class",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0057",
-      "image_id": "images/train2017/000000000071.jpg",
-      "type": "missing_annotation",
-      "source": "ai",
-      "severity": "medium",
-      "priority_score": 0.7938,
-      "confidence": 0.7938,
-      "class_name": "car",
-      "suggested_class": null,
-      "bbox": {
-        "x1": 0.964057731628418,
-        "y1": 0.555206298828125,
-        "x2": 1.0,
-        "y2": 0.584126718727076
-      },
-      "suggested_bbox": null,
-      "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'car' (79% confidence) with no nearby human label.",
-      "review_status": "pending"
-    },
-    {
-      "issue_id": "ISS-0058",
+      "issue_id": "ISS-0047",
       "image_id": "images/train2017/000000000486.jpg",
       "type": "missing_annotation",
       "source": "ai",
@@ -26110,11 +26109,16 @@
       },
       "suggested_bbox": null,
       "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'microwave' (79% confidence) with no nearby human label.",
-      "review_status": "pending"
+      "message": "Suspected missing annotation: detector sees 'microwave' (79% confidence) with no nearby same-class label.",
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "add_label",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "review"
     },
     {
-      "issue_id": "ISS-0059",
+      "issue_id": "ISS-0048",
       "image_id": "images/train2017/000000000109.jpg",
       "type": "missing_annotation",
       "source": "ai",
@@ -26131,11 +26135,16 @@
       },
       "suggested_bbox": null,
       "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'boat' (78% confidence) with no nearby human label.",
-      "review_status": "pending"
+      "message": "Suspected missing annotation: detector sees 'boat' (78% confidence) with no nearby same-class label.",
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "add_label",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "review"
     },
     {
-      "issue_id": "ISS-0060",
+      "issue_id": "ISS-0049",
       "image_id": "images/train2017/near_000000000436.jpg",
       "type": "missing_annotation",
       "source": "ai",
@@ -26152,11 +26161,16 @@
       },
       "suggested_bbox": null,
       "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'bottle' (78% confidence) with no nearby human label.",
-      "review_status": "pending"
+      "message": "Suspected missing annotation: detector sees 'bottle' (78% confidence) with no nearby same-class label.",
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "add_label",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "review"
     },
     {
-      "issue_id": "ISS-0061",
+      "issue_id": "ISS-0050",
       "image_id": "images/train2017/000000000049.jpg",
       "type": "missing_annotation",
       "source": "ai",
@@ -26173,11 +26187,16 @@
       },
       "suggested_bbox": null,
       "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'person' (77% confidence) with no nearby human label.",
-      "review_status": "pending"
+      "message": "Suspected missing annotation: detector sees 'person' (77% confidence) with no nearby same-class label.",
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "add_label",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "review"
     },
     {
-      "issue_id": "ISS-0062",
+      "issue_id": "ISS-0051",
       "image_id": "images/train2017/000000000308.jpg",
       "type": "missing_annotation",
       "source": "ai",
@@ -26194,11 +26213,16 @@
       },
       "suggested_bbox": null,
       "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'umbrella' (77% confidence) with no nearby human label.",
-      "review_status": "pending"
+      "message": "Suspected missing annotation: detector sees 'umbrella' (77% confidence) with no nearby same-class label.",
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "add_label",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "review"
     },
     {
-      "issue_id": "ISS-0063",
+      "issue_id": "ISS-0052",
       "image_id": "images/train2017/000000000194.jpg",
       "type": "missing_annotation",
       "source": "ai",
@@ -26215,11 +26239,16 @@
       },
       "suggested_bbox": null,
       "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'broccoli' (75% confidence) with no nearby human label.",
-      "review_status": "pending"
+      "message": "Suspected missing annotation: detector sees 'broccoli' (75% confidence) with no nearby same-class label.",
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "add_label",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "review"
     },
     {
-      "issue_id": "ISS-0064",
+      "issue_id": "ISS-0053",
       "image_id": "images/train2017/000000000605.jpg",
       "type": "missing_annotation",
       "source": "ai",
@@ -26236,11 +26265,16 @@
       },
       "suggested_bbox": null,
       "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'cake' (74% confidence) with no nearby human label.",
-      "review_status": "pending"
+      "message": "Suspected missing annotation: detector sees 'cake' (74% confidence) with no nearby same-class label.",
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "add_label",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "review"
     },
     {
-      "issue_id": "ISS-0065",
+      "issue_id": "ISS-0054",
       "image_id": "images/train2017/000000000164.jpg",
       "type": "missing_annotation",
       "source": "ai",
@@ -26257,11 +26291,68 @@
       },
       "suggested_bbox": null,
       "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'microwave' (74% confidence) with no nearby human label.",
-      "review_status": "pending"
+      "message": "Suspected missing annotation: detector sees 'microwave' (74% confidence) with no nearby same-class label.",
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "add_label",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "review"
     },
     {
-      "issue_id": "ISS-0066",
+      "issue_id": "ISS-0055",
+      "image_id": "images/train2017/000000000308.jpg",
+      "type": "missing_annotation",
+      "source": "ai",
+      "severity": "medium",
+      "priority_score": 0.735,
+      "confidence": 0.735,
+      "class_name": "dining table",
+      "suggested_class": null,
+      "bbox": {
+        "x1": 0.34363858699798583,
+        "y1": 0.5193073469708224,
+        "x2": 0.7332497119903565,
+        "y2": 0.9512104876164539
+      },
+      "suggested_bbox": null,
+      "related_image_id": null,
+      "message": "Suspected missing annotation: detector sees 'dining table' (73% confidence) with no nearby same-class label.",
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "add_label",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "review"
+    },
+    {
+      "issue_id": "ISS-0056",
+      "image_id": "images/train2017/000000000064.jpg",
+      "type": "missing_annotation",
+      "source": "ai",
+      "severity": "medium",
+      "priority_score": 0.718,
+      "confidence": 0.718,
+      "class_name": "car",
+      "suggested_class": null,
+      "bbox": {
+        "x1": 0.10500694115956624,
+        "y1": 0.5535720825195313,
+        "x2": 0.26018875439961753,
+        "y2": 0.6150932312011719
+      },
+      "suggested_bbox": null,
+      "related_image_id": null,
+      "message": "Suspected missing annotation: detector sees 'car' (72% confidence) with no nearby same-class label.",
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "add_label",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "review"
+    },
+    {
+      "issue_id": "ISS-0057",
       "image_id": "images/train2017/000000000446.jpg",
       "type": "missing_annotation",
       "source": "ai",
@@ -26278,11 +26369,16 @@
       },
       "suggested_bbox": null,
       "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'sports ball' (71% confidence) with no nearby human label.",
-      "review_status": "pending"
+      "message": "Suspected missing annotation: detector sees 'sports ball' (71% confidence) with no nearby same-class label.",
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "add_label",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "review"
     },
     {
-      "issue_id": "ISS-0067",
+      "issue_id": "ISS-0058",
       "image_id": "images/train2017/000000000384.jpg",
       "type": "wrong_class",
       "source": "ai",
@@ -26300,10 +26396,15 @@
       "suggested_bbox": null,
       "related_image_id": null,
       "message": "Suspected wrong class: label says 'laptop', but detector sees 'book' (79% confidence, IoU 0.72).",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "change_class",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "review"
     },
     {
-      "issue_id": "ISS-0068",
+      "issue_id": "ISS-0059",
       "image_id": "images/train2017/000000000590.jpg",
       "type": "wrong_class",
       "source": "ai",
@@ -26321,10 +26422,15 @@
       "suggested_bbox": null,
       "related_image_id": null,
       "message": "Suspected wrong class: label says 'bowl', but detector sees 'sink' (78% confidence, IoU 0.84).",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "change_class",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "review"
     },
     {
-      "issue_id": "ISS-0069",
+      "issue_id": "ISS-0060",
       "image_id": "images/train2017/000000000164.jpg",
       "type": "missing_annotation",
       "source": "ai",
@@ -26341,11 +26447,16 @@
       },
       "suggested_bbox": null,
       "related_image_id": null,
-      "message": "Suspected missing annotation: detector sees 'bottle' (70% confidence) with no nearby human label.",
-      "review_status": "pending"
+      "message": "Suspected missing annotation: detector sees 'bottle' (70% confidence) with no nearby same-class label.",
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "add_label",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "review"
     },
     {
-      "issue_id": "ISS-0070",
+      "issue_id": "ISS-0061",
       "image_id": "images/train2017/000000000257.jpg",
       "type": "wrong_class",
       "source": "ai",
@@ -26363,10 +26474,15 @@
       "suggested_bbox": null,
       "related_image_id": null,
       "message": "Suspected wrong class: label says 'truck', but detector sees 'bus' (76% confidence, IoU 0.83).",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "change_class",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "review"
     },
     {
-      "issue_id": "ISS-0071",
+      "issue_id": "ISS-0062",
       "image_id": "images/train2017/000000000443.jpg",
       "type": "wrong_class",
       "source": "ai",
@@ -26384,10 +26500,15 @@
       "suggested_bbox": null,
       "related_image_id": null,
       "message": "Suspected wrong class: label says 'remote', but detector sees 'person' (76% confidence, IoU 0.96).",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "change_class",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "review"
     },
     {
-      "issue_id": "ISS-0072",
+      "issue_id": "ISS-0063",
       "image_id": "images/train2017/000000000643.jpg",
       "type": "wrong_class",
       "source": "ai",
@@ -26405,10 +26526,15 @@
       "suggested_bbox": null,
       "related_image_id": null,
       "message": "Suspected wrong class: label says 'bottle', but detector sees 'vase' (76% confidence, IoU 0.87).",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "change_class",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "review"
     },
     {
-      "issue_id": "ISS-0073",
+      "issue_id": "ISS-0064",
       "image_id": "images/train2017/000000000321.jpg",
       "type": "wrong_class",
       "source": "ai",
@@ -26426,10 +26552,15 @@
       "suggested_bbox": null,
       "related_image_id": null,
       "message": "Suspected wrong class: label says 'sandwich', but detector sees 'hot dog' (73% confidence, IoU 0.95).",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "change_class",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "review"
     },
     {
-      "issue_id": "ISS-0074",
+      "issue_id": "ISS-0065",
       "image_id": "images/train2017/000000000309.jpg",
       "type": "wrong_class",
       "source": "ai",
@@ -26447,10 +26578,15 @@
       "suggested_bbox": null,
       "related_image_id": null,
       "message": "Suspected wrong class: label says 'sink', but detector sees 'sheep' (72% confidence, IoU 0.91).",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "change_class",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "review"
     },
     {
-      "issue_id": "ISS-0075",
+      "issue_id": "ISS-0066",
       "image_id": "images/train2017/000000000094.jpg",
       "type": "wrong_class",
       "source": "ai",
@@ -26468,10 +26604,15 @@
       "suggested_bbox": null,
       "related_image_id": null,
       "message": "Suspected wrong class: label says 'truck', but detector sees 'car' (72% confidence, IoU 0.78).",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "change_class",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "review"
     },
     {
-      "issue_id": "ISS-0076",
+      "issue_id": "ISS-0067",
       "image_id": "images/train2017/000000000472.jpg",
       "type": "bad_box_position",
       "source": "ai",
@@ -26494,10 +26635,15 @@
       },
       "related_image_id": null,
       "message": "Suspected misplaced box: 'airplane' label overlaps detector box (100% confidence) by only 20% IoU.",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "move_box",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0077",
+      "issue_id": "ISS-0068",
       "image_id": "images/train2017/000000000025.jpg",
       "type": "bad_box_position",
       "source": "ai",
@@ -26520,10 +26666,15 @@
       },
       "related_image_id": null,
       "message": "Suspected misplaced box: 'giraffe' label overlaps detector box (100% confidence) by only 42% IoU.",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "move_box",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0078",
+      "issue_id": "ISS-0069",
       "image_id": "images/train2017/000000000542.jpg",
       "type": "bad_box_position",
       "source": "ai",
@@ -26546,10 +26697,15 @@
       },
       "related_image_id": null,
       "message": "Suspected misplaced box: 'person' label overlaps detector box (99% confidence) by only 18% IoU.",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "move_box",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0079",
+      "issue_id": "ISS-0070",
       "image_id": "images/train2017/000000000438.jpg",
       "type": "bad_box_position",
       "source": "ai",
@@ -26572,10 +26728,15 @@
       },
       "related_image_id": null,
       "message": "Suspected misplaced box: 'donut' label overlaps detector box (99% confidence) by only 32% IoU.",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "move_box",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0080",
+      "issue_id": "ISS-0071",
       "image_id": "images/train2017/000000000389.jpg",
       "type": "bad_box_position",
       "source": "ai",
@@ -26598,10 +26759,15 @@
       },
       "related_image_id": null,
       "message": "Suspected misplaced box: 'person' label overlaps detector box (93% confidence) by only 47% IoU.",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "move_box",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0081",
+      "issue_id": "ISS-0072",
       "image_id": "images/train2017/000000000089.jpg",
       "type": "bad_box_position",
       "source": "ai",
@@ -26624,10 +26790,15 @@
       },
       "related_image_id": null,
       "message": "Suspected misplaced box: 'knife' label overlaps detector box (93% confidence) by only 32% IoU.",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "move_box",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0082",
+      "issue_id": "ISS-0073",
       "image_id": "images/train2017/000000000149.jpg",
       "type": "bad_box_position",
       "source": "ai",
@@ -26650,10 +26821,15 @@
       },
       "related_image_id": null,
       "message": "Suspected misplaced box: 'kite' label overlaps detector box (92% confidence) by only 45% IoU.",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "move_box",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0083",
+      "issue_id": "ISS-0074",
       "image_id": "images/train2017/000000000138.jpg",
       "type": "bad_box_position",
       "source": "ai",
@@ -26676,10 +26852,15 @@
       },
       "related_image_id": null,
       "message": "Suspected misplaced box: 'vase' label overlaps detector box (92% confidence) by only 23% IoU.",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "move_box",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0084",
+      "issue_id": "ISS-0075",
       "image_id": "images/train2017/000000000389.jpg",
       "type": "bad_box_position",
       "source": "ai",
@@ -26702,10 +26883,15 @@
       },
       "related_image_id": null,
       "message": "Suspected misplaced box: 'person' label overlaps detector box (91% confidence) by only 42% IoU.",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "move_box",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0085",
+      "issue_id": "ISS-0076",
       "image_id": "images/train2017/000000000049.jpg",
       "type": "bad_box_position",
       "source": "ai",
@@ -26728,10 +26914,15 @@
       },
       "related_image_id": null,
       "message": "Suspected misplaced box: 'person' label overlaps detector box (90% confidence) by only 43% IoU.",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "move_box",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0086",
+      "issue_id": "ISS-0077",
       "image_id": "images/train2017/000000000074.jpg",
       "type": "bad_box_position",
       "source": "ai",
@@ -26754,10 +26945,15 @@
       },
       "related_image_id": null,
       "message": "Suspected misplaced box: 'person' label overlaps detector box (88% confidence) by only 41% IoU.",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "move_box",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0087",
+      "issue_id": "ISS-0078",
       "image_id": "images/train2017/000000000257.jpg",
       "type": "bad_box_position",
       "source": "ai",
@@ -26780,10 +26976,15 @@
       },
       "related_image_id": null,
       "message": "Suspected misplaced box: 'traffic light' label overlaps detector box (88% confidence) by only 23% IoU.",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "move_box",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0088",
+      "issue_id": "ISS-0079",
       "image_id": "images/train2017/000000000071.jpg",
       "type": "bad_box_position",
       "source": "ai",
@@ -26806,10 +27007,15 @@
       },
       "related_image_id": null,
       "message": "Suspected misplaced box: 'car' label overlaps detector box (88% confidence) by only 45% IoU.",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "move_box",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0089",
+      "issue_id": "ISS-0080",
       "image_id": "images/train2017/000000000404.jpg",
       "type": "bad_box_position",
       "source": "ai",
@@ -26832,10 +27038,15 @@
       },
       "related_image_id": null,
       "message": "Suspected misplaced box: 'boat' label overlaps detector box (87% confidence) by only 11% IoU.",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "move_box",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0090",
+      "issue_id": "ISS-0081",
       "image_id": "images/train2017/000000000164.jpg",
       "type": "bad_box_position",
       "source": "ai",
@@ -26858,10 +27069,15 @@
       },
       "related_image_id": null,
       "message": "Suspected misplaced box: 'wine glass' label overlaps detector box (85% confidence) by only 25% IoU.",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "move_box",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0091",
+      "issue_id": "ISS-0082",
       "image_id": "images/train2017/000000000049.jpg",
       "type": "bad_box_position",
       "source": "ai",
@@ -26884,10 +27100,15 @@
       },
       "related_image_id": null,
       "message": "Suspected misplaced box: 'person' label overlaps detector box (85% confidence) by only 48% IoU.",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "move_box",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0092",
+      "issue_id": "ISS-0083",
       "image_id": "images/train2017/000000000520.jpg",
       "type": "bad_box_position",
       "source": "ai",
@@ -26910,10 +27131,15 @@
       },
       "related_image_id": null,
       "message": "Suspected misplaced box: 'bird' label overlaps detector box (84% confidence) by only 13% IoU.",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "move_box",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0093",
+      "issue_id": "ISS-0084",
       "image_id": "images/train2017/000000000308.jpg",
       "type": "bad_box_position",
       "source": "ai",
@@ -26936,10 +27162,15 @@
       },
       "related_image_id": null,
       "message": "Suspected misplaced box: 'person' label overlaps detector box (84% confidence) by only 44% IoU.",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "move_box",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0094",
+      "issue_id": "ISS-0085",
       "image_id": "images/train2017/dup_000000000165.jpg",
       "type": "duplicate_image",
       "source": "rules",
@@ -26952,10 +27183,15 @@
       "suggested_bbox": null,
       "related_image_id": "images/train2017/000000000165.jpg",
       "message": "Identical file to 000000000165.jpg.",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": false,
+      "fix_action": null,
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": null
     },
     {
-      "issue_id": "ISS-0095",
+      "issue_id": "ISS-0086",
       "image_id": "images/train2017/dup_000000000201.jpg",
       "type": "duplicate_image",
       "source": "rules",
@@ -26968,10 +27204,15 @@
       "suggested_bbox": null,
       "related_image_id": "images/train2017/000000000201.jpg",
       "message": "Identical file to 000000000201.jpg.",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": false,
+      "fix_action": null,
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": null
     },
     {
-      "issue_id": "ISS-0096",
+      "issue_id": "ISS-0087",
       "image_id": "images/train2017/dup_000000000312.jpg",
       "type": "duplicate_image",
       "source": "rules",
@@ -26984,10 +27225,15 @@
       "suggested_bbox": null,
       "related_image_id": "images/train2017/000000000312.jpg",
       "message": "Identical file to 000000000312.jpg.",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": false,
+      "fix_action": null,
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": null
     },
     {
-      "issue_id": "ISS-0097",
+      "issue_id": "ISS-0088",
       "image_id": "images/train2017/dup_000000000359.jpg",
       "type": "duplicate_image",
       "source": "rules",
@@ -27000,10 +27246,15 @@
       "suggested_bbox": null,
       "related_image_id": "images/train2017/000000000359.jpg",
       "message": "Identical file to 000000000359.jpg.",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": false,
+      "fix_action": null,
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": null
     },
     {
-      "issue_id": "ISS-0098",
+      "issue_id": "ISS-0089",
       "image_id": "images/train2017/dup_000000000400.jpg",
       "type": "duplicate_image",
       "source": "rules",
@@ -27016,10 +27267,15 @@
       "suggested_bbox": null,
       "related_image_id": "images/train2017/000000000400.jpg",
       "message": "Identical file to 000000000400.jpg.",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": false,
+      "fix_action": null,
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": null
     },
     {
-      "issue_id": "ISS-0099",
+      "issue_id": "ISS-0090",
       "image_id": "images/train2017/dup_000000000508.jpg",
       "type": "duplicate_image",
       "source": "rules",
@@ -27032,10 +27288,15 @@
       "suggested_bbox": null,
       "related_image_id": "images/train2017/000000000508.jpg",
       "message": "Identical file to 000000000508.jpg.",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": false,
+      "fix_action": null,
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": null
     },
     {
-      "issue_id": "ISS-0100",
+      "issue_id": "ISS-0091",
       "image_id": "images/train2017/near_000000000247.jpg",
       "type": "near_duplicate_image",
       "source": "rules",
@@ -27048,10 +27309,15 @@
       "suggested_bbox": null,
       "related_image_id": "images/train2017/000000000247.jpg",
       "message": "Looks almost identical to 000000000247.jpg (perceptual-hash distance 2 of 64).",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": false,
+      "fix_action": null,
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": null
     },
     {
-      "issue_id": "ISS-0101",
+      "issue_id": "ISS-0092",
       "image_id": "images/train2017/near_000000000250.jpg",
       "type": "near_duplicate_image",
       "source": "rules",
@@ -27064,10 +27330,15 @@
       "suggested_bbox": null,
       "related_image_id": "images/train2017/000000000250.jpg",
       "message": "Looks almost identical to 000000000250.jpg (perceptual-hash distance 0 of 64).",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": false,
+      "fix_action": null,
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": null
     },
     {
-      "issue_id": "ISS-0102",
+      "issue_id": "ISS-0093",
       "image_id": "images/train2017/near_000000000328.jpg",
       "type": "near_duplicate_image",
       "source": "rules",
@@ -27080,10 +27351,15 @@
       "suggested_bbox": null,
       "related_image_id": "images/train2017/000000000328.jpg",
       "message": "Looks almost identical to 000000000328.jpg (perceptual-hash distance 2 of 64).",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": false,
+      "fix_action": null,
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": null
     },
     {
-      "issue_id": "ISS-0103",
+      "issue_id": "ISS-0094",
       "image_id": "images/train2017/near_000000000436.jpg",
       "type": "near_duplicate_image",
       "source": "rules",
@@ -27096,10 +27372,15 @@
       "suggested_bbox": null,
       "related_image_id": "images/train2017/000000000436.jpg",
       "message": "Looks almost identical to 000000000436.jpg (perceptual-hash distance 0 of 64).",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": false,
+      "fix_action": null,
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": null
     },
     {
-      "issue_id": "ISS-0104",
+      "issue_id": "ISS-0095",
       "image_id": "images/train2017/near_000000000471.jpg",
       "type": "near_duplicate_image",
       "source": "rules",
@@ -27112,10 +27393,15 @@
       "suggested_bbox": null,
       "related_image_id": "images/train2017/000000000471.jpg",
       "message": "Looks almost identical to 000000000471.jpg (perceptual-hash distance 2 of 64).",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": false,
+      "fix_action": null,
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": null
     },
     {
-      "issue_id": "ISS-0105",
+      "issue_id": "ISS-0096",
       "image_id": "images/train2017/near_000000000589.jpg",
       "type": "near_duplicate_image",
       "source": "rules",
@@ -27128,10 +27414,15 @@
       "suggested_bbox": null,
       "related_image_id": "images/train2017/000000000589.jpg",
       "message": "Looks almost identical to 000000000589.jpg (perceptual-hash distance 0 of 64).",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": false,
+      "fix_action": null,
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": null
     },
     {
-      "issue_id": "ISS-0106",
+      "issue_id": "ISS-0097",
       "image_id": "images/train2017/000000000164.jpg",
       "type": "bad_box_position",
       "source": "ai",
@@ -27154,10 +27445,15 @@
       },
       "related_image_id": null,
       "message": "Suspected misplaced box: 'wine glass' label overlaps detector box (82% confidence) by only 49% IoU.",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "move_box",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0107",
+      "issue_id": "ISS-0098",
       "image_id": "images/train2017/000000000208.jpg",
       "type": "bad_box_position",
       "source": "ai",
@@ -27180,10 +27476,15 @@
       },
       "related_image_id": null,
       "message": "Suspected misplaced box: 'sink' label overlaps detector box (82% confidence) by only 40% IoU.",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "move_box",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0108",
+      "issue_id": "ISS-0099",
       "image_id": "images/train2017/000000000164.jpg",
       "type": "bad_box_position",
       "source": "ai",
@@ -27206,10 +27507,15 @@
       },
       "related_image_id": null,
       "message": "Suspected misplaced box: 'dining table' label overlaps detector box (81% confidence) by only 38% IoU.",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "move_box",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "high"
     },
     {
-      "issue_id": "ISS-0109",
+      "issue_id": "ISS-0100",
       "image_id": "images/train2017/000000000110.jpg",
       "type": "bad_box_position",
       "source": "ai",
@@ -27232,10 +27538,15 @@
       },
       "related_image_id": null,
       "message": "Suspected misplaced box: 'chair' label overlaps detector box (80% confidence) by only 28% IoU.",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "move_box",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "review"
     },
     {
-      "issue_id": "ISS-0110",
+      "issue_id": "ISS-0101",
       "image_id": "images/train2017/000000000049.jpg",
       "type": "bad_box_position",
       "source": "ai",
@@ -27258,10 +27569,15 @@
       },
       "related_image_id": null,
       "message": "Suspected misplaced box: 'person' label overlaps detector box (80% confidence) by only 43% IoU.",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "move_box",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "review"
     },
     {
-      "issue_id": "ISS-0111",
+      "issue_id": "ISS-0102",
       "image_id": "images/train2017/000000000074.jpg",
       "type": "bad_box_position",
       "source": "ai",
@@ -27284,10 +27600,15 @@
       },
       "related_image_id": null,
       "message": "Suspected misplaced box: 'person' label overlaps detector box (78% confidence) by only 34% IoU.",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "move_box",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "review"
     },
     {
-      "issue_id": "ISS-0112",
+      "issue_id": "ISS-0103",
       "image_id": "images/train2017/000000000061.jpg",
       "type": "bad_box_position",
       "source": "ai",
@@ -27310,10 +27631,15 @@
       },
       "related_image_id": null,
       "message": "Suspected misplaced box: 'person' label overlaps detector box (78% confidence) by only 13% IoU.",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "move_box",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "review"
     },
     {
-      "issue_id": "ISS-0113",
+      "issue_id": "ISS-0104",
       "image_id": "images/train2017/000000000074.jpg",
       "type": "bad_box_position",
       "source": "ai",
@@ -27336,10 +27662,15 @@
       },
       "related_image_id": null,
       "message": "Suspected misplaced box: 'person' label overlaps detector box (77% confidence) by only 40% IoU.",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "move_box",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "review"
     },
     {
-      "issue_id": "ISS-0114",
+      "issue_id": "ISS-0105",
       "image_id": "images/train2017/000000000196.jpg",
       "type": "bad_box_position",
       "source": "ai",
@@ -27362,10 +27693,15 @@
       },
       "related_image_id": null,
       "message": "Suspected misplaced box: 'carrot' label overlaps detector box (75% confidence) by only 35% IoU.",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "move_box",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "review"
     },
     {
-      "issue_id": "ISS-0115",
+      "issue_id": "ISS-0106",
       "image_id": "images/train2017/000000000257.jpg",
       "type": "bad_box_position",
       "source": "ai",
@@ -27388,10 +27724,15 @@
       },
       "related_image_id": null,
       "message": "Suspected misplaced box: 'traffic light' label overlaps detector box (73% confidence) by only 46% IoU.",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "move_box",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "review"
     },
     {
-      "issue_id": "ISS-0116",
+      "issue_id": "ISS-0107",
       "image_id": "images/train2017/000000000564.jpg",
       "type": "bad_box_position",
       "source": "ai",
@@ -27414,10 +27755,15 @@
       },
       "related_image_id": null,
       "message": "Suspected misplaced box: 'chair' label overlaps detector box (73% confidence) by only 34% IoU.",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "move_box",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "review"
     },
     {
-      "issue_id": "ISS-0117",
+      "issue_id": "ISS-0108",
       "image_id": "images/train2017/000000000544.jpg",
       "type": "bad_box_position",
       "source": "ai",
@@ -27440,10 +27786,15 @@
       },
       "related_image_id": null,
       "message": "Suspected misplaced box: 'person' label overlaps detector box (73% confidence) by only 11% IoU.",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "move_box",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "review"
     },
     {
-      "issue_id": "ISS-0118",
+      "issue_id": "ISS-0109",
       "image_id": "images/train2017/000000000196.jpg",
       "type": "bad_box_position",
       "source": "ai",
@@ -27466,10 +27817,15 @@
       },
       "related_image_id": null,
       "message": "Suspected misplaced box: 'carrot' label overlaps detector box (73% confidence) by only 25% IoU.",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "move_box",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "review"
     },
     {
-      "issue_id": "ISS-0119",
+      "issue_id": "ISS-0110",
       "image_id": "images/train2017/000000000257.jpg",
       "type": "bad_box_position",
       "source": "ai",
@@ -27492,10 +27848,15 @@
       },
       "related_image_id": null,
       "message": "Suspected misplaced box: 'person' label overlaps detector box (72% confidence) by only 30% IoU.",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "move_box",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": "review"
     },
     {
-      "issue_id": "ISS-0120",
+      "issue_id": "ISS-0111",
       "image_id": "images/train2017/000000000250.jpg",
       "type": "empty_label",
       "source": "rules",
@@ -27508,10 +27869,15 @@
       "suggested_bbox": null,
       "related_image_id": null,
       "message": "Image has no annotations. Fine if it is truly empty, otherwise labels are missing.",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": false,
+      "fix_action": null,
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": null
     },
     {
-      "issue_id": "ISS-0121",
+      "issue_id": "ISS-0112",
       "image_id": "images/train2017/000000000486.jpg",
       "type": "invalid_annotation",
       "source": "rules",
@@ -27529,10 +27895,15 @@
       "suggested_bbox": null,
       "related_image_id": null,
       "message": "'knife' box (line 7) is only 3.9 x 16.5 pixels.",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "quarantine_image",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": null
     },
     {
-      "issue_id": "ISS-0122",
+      "issue_id": "ISS-0113",
       "image_id": "images/train2017/000000000508.jpg",
       "type": "empty_label",
       "source": "rules",
@@ -27545,10 +27916,15 @@
       "suggested_bbox": null,
       "related_image_id": null,
       "message": "Image has no annotations. Fine if it is truly empty, otherwise labels are missing.",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": false,
+      "fix_action": null,
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": null
     },
     {
-      "issue_id": "ISS-0123",
+      "issue_id": "ISS-0114",
       "image_id": "images/train2017/000000000531.jpg",
       "type": "invalid_annotation",
       "source": "rules",
@@ -27566,10 +27942,15 @@
       "suggested_bbox": null,
       "related_image_id": null,
       "message": "'sports ball' box (line 6) is only 1.9 x 2.8 pixels.",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "quarantine_image",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": null
     },
     {
-      "issue_id": "ISS-0124",
+      "issue_id": "ISS-0115",
       "image_id": "images/train2017/000000000542.jpg",
       "type": "invalid_annotation",
       "source": "rules",
@@ -27587,10 +27968,15 @@
       "suggested_bbox": null,
       "related_image_id": null,
       "message": "'tie' box (line 14) is only 1.2 x 10.1 pixels.",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": true,
+      "fix_action": "quarantine_image",
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": null
     },
     {
-      "issue_id": "ISS-0125",
+      "issue_id": "ISS-0116",
       "image_id": "images/train2017/dup_000000000508.jpg",
       "type": "empty_label",
       "source": "rules",
@@ -27603,10 +27989,15 @@
       "suggested_bbox": null,
       "related_image_id": null,
       "message": "Image has no annotations. Fine if it is truly empty, otherwise labels are missing.",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": false,
+      "fix_action": null,
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": null
     },
     {
-      "issue_id": "ISS-0126",
+      "issue_id": "ISS-0117",
       "image_id": "images/train2017/near_000000000250.jpg",
       "type": "empty_label",
       "source": "rules",
@@ -27619,7 +28010,20 @@
       "suggested_bbox": null,
       "related_image_id": null,
       "message": "Image has no annotations. Fine if it is truly empty, otherwise labels are missing.",
-      "review_status": "pending"
+      "review_status": "pending",
+      "fixable": false,
+      "fix_action": null,
+      "fix_status": "none",
+      "rule_applied": null,
+      "confidence_tier": null
     }
-  ]
+  ],
+  "profile": {
+    "name": "Default",
+    "allowed_classes": null,
+    "min_box_pixels": 4,
+    "empty_label_policy": "flag",
+    "ai_confidence": 0.7
+  },
+  "parent_report_id": null
 }
