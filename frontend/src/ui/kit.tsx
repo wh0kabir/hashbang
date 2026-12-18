@@ -100,7 +100,7 @@ export type Tone =
 const toneBg: Record<Tone, string> = {
   pending: 'bg-st-pending/20',
   approved: 'bg-st-approved/20',
-  corrected: 'bg-st-corrected/45',
+  corrected: 'bg-st-corrected/45 dark:bg-st-corrected/20',
   quarantined: 'bg-st-quarantined/20',
   neutral: 'bg-st-neutral/20',
   teal: 'bg-st-teal/15',
@@ -259,6 +259,12 @@ export function EmptyState({
   )
 }
 
+// Server errors can arrive as whole HTML pages; show a short plain-text version.
+const tidy = (d: string) => {
+  const t = d.replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
+  return t.length > 220 ? `${t.slice(0, 220)}…` : t
+}
+
 export function ErrorState({ title, detail, hint }: { title: string; detail?: string; hint: ReactNode }) {
   return (
     <div role="alert" className="flex gap-3 rounded-[20px] border border-sev-high/40 bg-sev-high/10 p-4">
@@ -266,7 +272,7 @@ export function ErrorState({ title, detail, hint }: { title: string; detail?: st
       <div className="text-sm">
         <div className="font-semibold">{title}</div>
         <div className="text-ink-muted">{hint}</div>
-        {detail && <div className="mt-1 font-mono text-xs break-all text-ink-muted">{detail}</div>}
+        {detail && <div className="mt-1 font-mono text-xs break-all text-ink-muted">{tidy(detail)}</div>}
       </div>
     </div>
   )
