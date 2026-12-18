@@ -1,1 +1,181 @@
-@import "tailwindcss";
+@import '@fontsource-variable/manrope';
+@import 'tailwindcss';
+
+/* Dark mode is a class on <html>, set before first paint by the inline script in index.html. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Design tokens (the only colours components may use) ---------- */
+:root {
+  --canvas: #efefea;
+  --card: #ffffff;
+  --card-alt: #f6f6f2;
+  --ink: #111111;
+  --ink-muted: #6b6b66;
+  --line: #e2e2dc;
+  --hero: #111111; /* near-black hero card */
+  --hero-ink: #f3f3ef;
+  --hero-muted: #a3a39d;
+
+  --lime: #c8f25a; /* fills only, always with dark text */
+  --on-lime: #111111;
+  --blue: #3546f5;
+  --violet: #8b5cf6;
+
+  /* status: same meaning on chips, gallery tabs, charts, badges */
+  --st-pending: #f5a524;
+  --st-approved: #8b5cf6;
+  --st-corrected: #c8f25a;
+  --st-quarantined: #f2645a;
+  --st-neutral: #a3a39d;
+  --st-teal: #14b8a6;
+
+  /* severity */
+  --sev-high: #f2645a;
+  --sev-medium: #f5a524;
+  --sev-low: #a3a39d;
+
+  --danger-ink: #b42318; /* error text on light cards (AA) */
+  --hatch: rgba(17, 17, 17, 0.16);
+  --shadow: 0 1px 2px rgba(17, 17, 17, 0.04), 0 8px 24px rgba(17, 17, 17, 0.04);
+  color-scheme: light;
+}
+
+.dark {
+  --canvas: #0e0e0f;
+  --card: #18181a;
+  --card-alt: #1f1f22;
+  --ink: #f3f3ef;
+  --ink-muted: #9a9a94;
+  --line: #2a2a2e;
+  --hero: #000000;
+  --hero-ink: #f3f3ef;
+  --hero-muted: #9a9a94;
+
+  --blue: #6e7bff; /* lifted so bars keep 3:1 against dark cards */
+  --st-neutral: #6b6b66;
+  --sev-low: #6b6b66;
+  --danger-ink: #ff8a80;
+  --hatch: rgba(243, 243, 239, 0.14);
+  --shadow: none;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: var(--canvas);
+  --color-card: var(--card);
+  --color-card-alt: var(--card-alt);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-hero: var(--hero);
+  --color-hero-ink: var(--hero-ink);
+  --color-hero-muted: var(--hero-muted);
+  --color-lime: var(--lime);
+  --color-on-lime: var(--on-lime);
+  --color-blue: var(--blue);
+  --color-violet: var(--violet);
+  --color-st-pending: var(--st-pending);
+  --color-st-approved: var(--st-approved);
+  --color-st-corrected: var(--st-corrected);
+  --color-st-quarantined: var(--st-quarantined);
+  --color-st-neutral: var(--st-neutral);
+  --color-st-teal: var(--st-teal);
+  --color-sev-high: var(--sev-high);
+  --color-sev-medium: var(--sev-medium);
+  --color-sev-low: var(--sev-low);
+  --color-danger-ink: var(--danger-ink);
+
+  --radius-card: 24px;
+  --shadow-card: var(--shadow);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Large light display numbers */
+.num-display {
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Diagonal hatch for "remaining / not yet done" */
+.hatch {
+  background-image: repeating-linear-gradient(135deg, var(--hatch) 0 1.5px, transparent 1.5px 7px);
+}
+
+/* Skeleton */
+.skeleton {
+  background: var(--card-alt);
+  border-radius: 12px;
+  animation: dl-pulse 1.4s ease-in-out infinite;
+}
+@keyframes dl-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+input[type='checkbox'],
+input[type='range'] {
+  accent-color: var(--ink);
+}
+
+/* ---------- Print (Acceptance report) ---------- */
+@media print {
+  :root,
+  .dark {
+    --canvas: #ffffff;
+    --card: #ffffff;
+    --card-alt: #ffffff;
+    --ink: #111111;
+    --ink-muted: #444444;
+    --line: #cccccc;
+    --shadow: none;
+    color-scheme: light;
+  }
+  .no-print {
+    display: none !important;
+  }
+  html,
+  body,
+  #root {
+    height: auto;
+    background: #fff;
+  }
+  .print-shell,
+  .print-shell > div,
+  .print-shell main {
+    display: block !important;
+    overflow: visible !important;
+    height: auto !important;
+    padding: 0 !important;
+  }
+  .print-avoid-break {
+    break-inside: avoid;
+  }
+}
