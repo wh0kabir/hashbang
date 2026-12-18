@@ -20,19 +20,22 @@ import os
 import re
 import shutil
 import tempfile
+import threading
 import time
 import uuid
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Optional
 
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi import FastAPI, File, HTTPException, Request, UploadFile
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from shared.schema import AuditReport, ReviewStatus, load_report, save_report
+from backend.fixes import annotate_static
+from shared.schema import AuditProfile, AuditReport, ReviewStatus, load_report, save_report
 
 ROOT = Path(__file__).resolve().parent.parent
 # Vercel's project folder is read-only; only /tmp is writable there (and it is not permanent).
@@ -54,10 +57,26 @@ app.add_middleware(
 )
 
 
+STATE_LOCK = threading.Lock()  # guards read-modify-write of runs/<id>/*.json
+
+
+def err(status: int, code: str, message: str) -> HTTPException:
+    """Every API error has the body {"detail": {"code": ..., "message": ...}} (docs/API_CONTRACT_V1.md)."""
+    return HTTPException(status, {"code": code, "message": message})
+
+
+@app.exception_handler(RequestValidationError)
+async def _bad_request(_req: Request, exc: RequestValidationError):
+    first = exc.errors()[0] if exc.errors() else {}
+    where = ".".join(str(x) for x in first.get("loc", ()) if x != "body")
+    msg = f"{where}: {first.get('msg', 'invalid value')}" if where else first.get("msg", "invalid request")
+    return JSONResponse({"detail": {"code": "bad_request", "message": msg}}, status_code=400)
+
+
 # ---------- helpers ----------
 def _report_path(report_id: str) -> Path:
     if not ID_RE.match(report_id):
-        raise HTTPException(400, "bad report id")
+        raise err(400, "bad_request", "bad report id")
     if report_id == "mock":
         return MOCK_REPORT
     if report_id == "demo":
@@ -71,25 +90,62 @@ def _reviews_path(report_id: str) -> Path:
     return RUNS / report_id / "reviews.json"
 
 
+def _fixes_path(report_id: str) -> Path:
+    return RUNS / report_id / "fixes.json"
+
+
+def _read_json(path: Path, default):
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
+
+
+def _write_json(path: Path, data) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data, indent=2), encoding="utf-8")
+    tmp.replace(path)  # atomic: a crash never leaves half a file
+
+
+def _changes(report_id: str) -> list[dict]:
+    """The correction log: every apply, with undone_at set once undone."""
+    return _read_json(_fixes_path(report_id), {"changes": []})["changes"]
+
+
+def _active_changes(report_id: str) -> list[dict]:
+    return [c for c in _changes(report_id) if c["undone_at"] is None]
+
+
 def _load(report_id: str) -> AuditReport:
+    """The stored report plus this machine's review decisions and applied fixes."""
     path = _report_path(report_id)
     if not path.exists():
-        raise HTTPException(404, f"report '{report_id}' not found")
+        raise err(404, "not_found", f"report '{report_id}' not found")
     report = load_report(path)
-    rp = _reviews_path(report_id)
-    if rp.exists():
-        reviews = json.loads(rp.read_text(encoding="utf-8"))
-        for issue in report.issues:
-            if issue.issue_id in reviews:
-                issue.review_status = ReviewStatus(reviews[issue.issue_id])
+    reviews = _read_json(_reviews_path(report_id), {})
+    applied = {c["issue_id"] for c in _active_changes(report_id)}
+    for issue in report.issues:
+        if issue.issue_id in reviews:
+            issue.review_status = ReviewStatus(reviews[issue.issue_id])
+        annotate_static(issue)  # older reports were saved before these fields existed
+        issue.fix_status = "applied" if issue.issue_id in applied else "none"
+    if report.profile is None:
+        report.profile = AuditProfile()
     return report
 
 
+def dataset_root(report: AuditReport) -> Optional[Path]:
+    """Where the report's photos live on this machine (None if nowhere)."""
+    for cand in (ROOT / report.dataset.root, DATASETS / report.dataset.name):
+        if cand.is_dir():
+            return cand.resolve()
+    return None
+
+
 def _resolve_dataset_dir(path: str) -> Path:
-    p = (ROOT / path).resolve()
+    rel = Path(path)
+    p = (DATASETS.joinpath(*rel.parts[1:]) if rel.parts[:1] == ("datasets",) else ROOT / rel).resolve()
     allowed = [DATASETS.resolve(), (RUNS / "uploads").resolve()]
     if not any(p == a or a in p.parents for a in allowed) or not p.is_dir():
-        raise HTTPException(400, "dataset_path must be a folder under datasets/")
+        raise err(400, "bad_request", "dataset_path must be a folder under datasets/")
     return p
 
 
@@ -134,12 +190,12 @@ class ReviewBody(BaseModel):
 def set_review(report_id: str, issue_id: str, body: ReviewBody):
     report = _load(report_id)
     if not any(i.issue_id == issue_id for i in report.issues):
-        raise HTTPException(404, "issue not found")
-    rp = _reviews_path(report_id)
-    rp.parent.mkdir(parents=True, exist_ok=True)
-    reviews = json.loads(rp.read_text(encoding="utf-8")) if rp.exists() else {}
-    reviews[issue_id] = body.review_status.value
-    rp.write_text(json.dumps(reviews, indent=2), encoding="utf-8")
+        raise err(404, "not_found", "issue not found")
+    with STATE_LOCK:
+        rp = _reviews_path(report_id)
+        reviews = _read_json(rp, {})
+        reviews[issue_id] = body.review_status.value
+        _write_json(rp, reviews)
     return {"issue_id": issue_id, "review_status": body.review_status.value}
 
 
@@ -148,11 +204,12 @@ def get_image(report_id: str, path: str):
     report = _load(report_id)
     # 1st choice: the report's own dataset. Fallback: the coco128 sample photos bundled with the
     # frontend, so the demo shows pictures even before `python scripts/fetch_sample.py` is run.
-    for root in ((ROOT / report.dataset.root).resolve(), BUNDLED_SAMPLES.resolve()):
+    roots = [r for r in (dataset_root(report), BUNDLED_SAMPLES.resolve()) if r is not None]
+    for root in roots:
         f = (root / path).resolve()
         if root in f.parents and f.is_file():
             return FileResponse(f)
-    raise HTTPException(404, "image not found")
+    raise err(404, "not_found", "image not found")
 
 
 @app.get("/api/reports/{report_id}/export.json")
@@ -183,16 +240,30 @@ def export_csv(report_id: str):
 def list_datasets():
     if not DATASETS.exists():
         return []
-    return [{"path": f"datasets/{d.name}", "name": d.name,
-             "num_images": sum(1 for _ in d.rglob("*.jpg")) + sum(1 for _ in d.rglob("*.png"))}
-            for d in sorted(DATASETS.iterdir()) if d.is_dir() and ((d / "images").exists() or (d / "data.yaml").exists())]
+    out = []
+    for d in sorted(DATASETS.iterdir()):
+        if not (d.is_dir() and ((d / "images").exists() or (d / "data.yaml").exists())):
+            continue
+        out.append({"path": f"datasets/{d.name}", "name": d.name,
+                    "num_images": sum(1 for _ in d.rglob("*.jpg")) + sum(1 for _ in d.rglob("*.png")),
+                    "class_names": _class_names_or_empty(d)})
+    return out
+
+
+def _class_names_or_empty(d: Path) -> list[str]:
+    try:
+        from backend.dataset import _class_names
+        return _class_names(d)
+    except Exception:  # no/broken data.yaml: the profile form just shows no class picker
+        return []
 
 
 JOBS: dict[str, dict] = {}
 _pool = ThreadPoolExecutor(max_workers=1)
 
 
-def _run_job(job_id: str, dataset_dir: Path, use_ai: bool) -> None:
+def _run_job(job_id: str, dataset_dir: Path, use_ai: bool, profile: Optional[AuditProfile] = None,
+             parent_id: Optional[str] = None) -> None:
     job = JOBS[job_id]
 
     def progress(frac: float, msg: str) -> None:
@@ -202,9 +273,14 @@ def _run_job(job_id: str, dataset_dir: Path, use_ai: bool) -> None:
         job.update(status="running", message="Starting")
         from backend.pipeline import run_audit  # lazy: server must start even before the pipeline exists
 
-        report = run_audit(dataset_dir, use_ai=use_ai, progress=progress)
+        report = run_audit(dataset_dir, use_ai=use_ai, progress=progress, profile=profile)
+        report.parent_report_id = parent_id
         rid = f"{dataset_dir.name}-{time.strftime('%Y%m%d-%H%M%S')}"
+        while (RUNS / rid).exists():  # two audits in the same second
+            rid += "b"
         save_report(report, RUNS / rid / "audit_report.json")
+        if parent_id:
+            _write_json(RUNS / parent_id / "reaudit.json", {"report_id": rid, "job_id": job_id})
         job.update(status="done", progress=1.0, report_id=rid, message="Done")
     except NotImplementedError:
         job.update(status="error", message="The audit pipeline is not implemented yet.")
@@ -215,18 +291,32 @@ def _run_job(job_id: str, dataset_dir: Path, use_ai: bool) -> None:
 class AuditBody(BaseModel):
     dataset_path: str
     use_ai: bool = True
+    profile: Optional[AuditProfile] = None  # omitted = default profile
 
 
-def _start(dataset_dir: Path, use_ai: bool) -> dict:
+def _start(dataset_dir: Path, use_ai: bool, profile: Optional[AuditProfile] = None,
+           parent_id: Optional[str] = None) -> dict:
     job_id = uuid.uuid4().hex[:10]
     JOBS[job_id] = {"job_id": job_id, "status": "queued", "progress": 0.0, "message": "Queued", "report_id": None}
-    _pool.submit(_run_job, job_id, dataset_dir, use_ai)
+    _pool.submit(_run_job, job_id, dataset_dir, use_ai, profile, parent_id)
     return {"job_id": job_id}
+
+
+def check_profile(profile: Optional[AuditProfile], class_names: list[str]) -> None:
+    if profile is None or profile.allowed_classes is None:
+        return
+    if not profile.allowed_classes:
+        raise err(400, "bad_request", "allowed_classes is empty: pick at least one class, or send null for all")
+    unknown = [c for c in profile.allowed_classes if c not in class_names]
+    if unknown:
+        raise err(400, "bad_request", f"allowed_classes not in this dataset: {', '.join(unknown[:5])}")
 
 
 @app.post("/api/audit")
 def start_audit(body: AuditBody):
-    return _start(_resolve_dataset_dir(body.dataset_path), body.use_ai)
+    d = _resolve_dataset_dir(body.dataset_path)
+    check_profile(body.profile, _class_names_or_empty(d))
+    return _start(d, body.use_ai, body.profile)
 
 
 @app.post("/api/audit/upload")
@@ -235,7 +325,7 @@ def upload_and_audit(file: UploadFile = File(...), use_ai: bool = True):
     try:
         from backend.upload import extract_zip_safely
     except ImportError:
-        raise HTTPException(501, "ZIP upload is not available yet")
+        raise err(501, "not_available", "ZIP upload is not available yet")
     dest = RUNS / "uploads" / uuid.uuid4().hex[:8]
     dest.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(suffix=".zip", delete=False) as tmp:
@@ -244,7 +334,7 @@ def upload_and_audit(file: UploadFile = File(...), use_ai: bool = True):
         root = extract_zip_safely(Path(tmp.name), dest)
     except Exception as e:
         shutil.rmtree(dest, ignore_errors=True)
-        raise HTTPException(400, f"invalid ZIP: {e}")
+        raise err(400, "bad_request", f"invalid ZIP: {e}")
     finally:
         Path(tmp.name).unlink(missing_ok=True)  # the uploaded copy is no longer needed
     return _start(Path(root), use_ai)
@@ -253,8 +343,14 @@ def upload_and_audit(file: UploadFile = File(...), use_ai: bool = True):
 @app.get("/api/jobs/{job_id}")
 def get_job(job_id: str):
     if job_id not in JOBS:
-        raise HTTPException(404, "job not found")
+        raise err(404, "not_found", "job not found")
     return JOBS[job_id]
+
+
+# ---------- Round 2 endpoints (fixes, gallery, export, re-audit) ----------
+from server import round2  # noqa: E402  (imported here: it uses the helpers above)
+
+app.include_router(round2.router)
 
 
 # ---------- serve the built React app (production / judges) ----------
