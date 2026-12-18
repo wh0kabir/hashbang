@@ -1,7 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Route, Routes } from 'react-router-dom'
 import {
-  BarChart3, Check, ChevronDown, ClipboardCheck, FileText, Images, LayoutDashboard, Moon, ScanSearch, Sun,
+  BarChart3,
+  Check,
+  ChevronDown,
+  ClipboardCheck,
+  FileText,
+  Images,
+  LayoutDashboard,
+  Moon,
+  ScanSearch,
+  Sun,
 } from 'lucide-react'
 import { getReport, listReports, setReview } from './api'
 import type { AuditReport, ReportListItem, ReviewStatus } from './types'
@@ -112,7 +121,9 @@ function ReportSwitcher({
         className="flex max-w-full items-center gap-3 rounded-full bg-card py-1.5 pr-3 pl-4 text-left shadow-card hover:bg-card-alt disabled:opacity-60"
       >
         <span className="min-w-0">
-          <span className="block truncate text-sm font-semibold">{report ? report.dataset.name : 'No report open'}</span>
+          <span className="block truncate text-sm font-semibold">
+            {report ? report.dataset.name : 'No report open'}
+          </span>
           {report && (
             <span className="block truncate text-xs text-ink-muted">
               {report.summary.total_issues} suspected issues · {reviewed} reviewed
@@ -195,13 +206,12 @@ export default function App() {
   const setStatus = (issueId: string, status: ReviewStatus) => {
     if (!report || !reportId) return
     // functional update: fast key presses (A/R/J) must not overwrite each other with a stale report
-    setReport((cur) =>
-      cur && {
-        ...cur,
-        issues: cur.issues.map((i) =>
-          i.issue_id === issueId ? { ...i, review_status: status } : i,
-        ),
-      },
+    setReport(
+      (cur) =>
+        cur && {
+          ...cur,
+          issues: cur.issues.map((i) => (i.issue_id === issueId ? { ...i, review_status: status } : i)),
+        },
     )
     setReview(reportId, issueId, status).catch((e) => setError(String(e)))
   }
@@ -294,21 +304,14 @@ export default function App() {
               <Route
                 path="/review"
                 element={
-                  report && reportId ? (
-                    <Review report={report} reportId={reportId} setStatus={setStatus} />
-                  ) : (
-                    noReport
-                  )
+                  report && reportId ? <Review report={report} reportId={reportId} setStatus={setStatus} /> : noReport
                 }
               />
               <Route
                 path="/gallery"
                 element={report && reportId ? <Gallery report={report} reportId={reportId} /> : noReport}
               />
-              <Route
-                path="/acceptance"
-                element={report && reportId ? <Acceptance reportId={reportId} /> : noReport}
-              />
+              <Route path="/acceptance" element={report && reportId ? <Acceptance reportId={reportId} /> : noReport} />
               <Route
                 path="/reports"
                 element={report && reportId ? <Reports report={report} reportId={reportId} /> : noReport}

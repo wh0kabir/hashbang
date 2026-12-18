@@ -188,8 +188,8 @@ export default function Dashboard({ reports, activeId, report, openReport, refre
         title="Dataset quality audit"
         description={
           <>
-            DataLens checks a YOLO dataset for labelling mistakes, ranks every <em>suspected</em> issue by
-            priority, and lets a person approve or reject each one.
+            DataLens checks a YOLO dataset for labelling mistakes, ranks every <em>suspected</em> issue by priority, and
+            lets a person approve or reject each one.
           </>
         }
         next={{ to: '/overview', label: 'Overview' }}
@@ -215,11 +215,15 @@ export default function Dashboard({ reports, activeId, report, openReport, refre
       ) : report && s ? (
         <section className="mb-10 grid gap-5 lg:grid-cols-12" aria-label="Report currently open">
           <Card tone="hero" className="flex flex-col p-8 lg:col-span-5">
-            <div className="text-xs font-semibold tracking-[0.08em] text-hero-muted uppercase">Report currently open</div>
+            <div className="text-xs font-semibold tracking-[0.08em] text-hero-muted uppercase">
+              Report currently open
+            </div>
             <div className="mt-1 text-lg font-semibold">{report.dataset.name}</div>
             <div className="text-sm text-hero-muted">
               {report.model ? 'Rules + AI checks' : 'Rule checks only'}
-              {report.created_at && report.created_at !== 'MOCK' && ` · ${report.created_at.replace('T', ' ').slice(0, 16)}`}
+              {report.created_at &&
+                report.created_at !== 'MOCK' &&
+                ` · ${report.created_at.replace('T', ' ').slice(0, 16)}`}
             </div>
             <div className="mt-8 text-sm text-hero-muted">Images with no issues flagged</div>
             <div className="num-display mt-2 text-[72px]">
@@ -244,14 +248,22 @@ export default function Dashboard({ reports, activeId, report, openReport, refre
 
           <div className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
             <Card>
-              <Stat label="Images checked" value={s.total_images} sub={`${report.dataset.num_annotations} labelled boxes`} />
+              <Stat
+                label="Images checked"
+                value={s.total_images}
+                sub={`${report.dataset.num_annotations} labelled boxes`}
+              />
             </Card>
             <Card>
               <Stat
                 label="Images with suspected issues"
                 value={s.flagged_images}
                 dot="pending"
-                sub={s.total_images ? `${Math.round((s.flagged_images / s.total_images) * 100)}% of images checked` : undefined}
+                sub={
+                  s.total_images
+                    ? `${Math.round((s.flagged_images / s.total_images) * 100)}% of images checked`
+                    : undefined
+                }
               />
             </Card>
             <Card>
@@ -469,7 +481,9 @@ export default function Dashboard({ reports, activeId, report, openReport, refre
                         <span className="text-xs font-medium text-ink-muted">(precomputed demo: real audit)</span>
                       )}
                       {r.id === 'demo-injected' && (
-                        <span className="text-xs font-medium text-ink-muted">(precomputed demo: 58 planted mistakes)</span>
+                        <span className="text-xs font-medium text-ink-muted">
+                          (precomputed demo: 58 planted mistakes)
+                        </span>
                       )}
                       {r.is_mock && <span className="text-xs font-semibold text-ink-muted">(mock)</span>}
                     </div>

@@ -31,11 +31,18 @@ function ChartCard({ title, rows, note, color }: { title: string; rows: Row[]; n
     <Card>
       <CardTitle aside={note && <span className="text-xs text-ink-muted">{note}</span>}>{title}</CardTitle>
       {rows.length === 0 ? (
-        <div className="rounded-[16px] bg-card-alt p-6 text-center text-sm text-ink-muted">Nothing to show for this report.</div>
+        <div className="rounded-[16px] bg-card-alt p-6 text-center text-sm text-ink-muted">
+          Nothing to show for this report.
+        </div>
       ) : (
         <div style={{ height }}>
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={rows} layout="vertical" margin={{ left: 0, right: 40, top: 4, bottom: 4 }} barCategoryGap={8}>
+            <BarChart
+              data={rows}
+              layout="vertical"
+              margin={{ left: 0, right: 40, top: 4, bottom: 4 }}
+              barCategoryGap={8}
+            >
               <CartesianGrid stroke={t.line} horizontal={false} />
               <XAxis
                 type="number"

@@ -89,6 +89,7 @@ export type Tone =
   | 'quarantined'
   | 'neutral'
   | 'teal'
+  | 'noflag'
   | 'high'
   | 'medium'
   | 'low'
@@ -103,6 +104,7 @@ const toneBg: Record<Tone, string> = {
   quarantined: 'bg-st-quarantined/20',
   neutral: 'bg-st-neutral/20',
   teal: 'bg-st-teal/15',
+  noflag: 'bg-st-neutral/20',
   high: 'bg-sev-high/20',
   medium: 'bg-sev-medium/20',
   low: 'bg-sev-low/20',
@@ -116,6 +118,7 @@ const toneDot: Record<Tone, string> = {
   quarantined: 'bg-st-quarantined',
   neutral: 'bg-st-neutral',
   teal: 'bg-st-teal',
+  noflag: 'bg-st-teal',
   high: 'bg-sev-high',
   medium: 'bg-sev-medium',
   low: 'bg-sev-low',
@@ -244,7 +247,11 @@ export function EmptyState({
 }) {
   return (
     <div className="flex flex-col items-center rounded-[24px] border border-dashed border-line bg-card/60 px-6 py-14 text-center">
-      {icon && <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-card-alt text-ink-muted">{icon}</div>}
+      {icon && (
+        <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-card-alt text-ink-muted">
+          {icon}
+        </div>
+      )}
       <div className="text-lg font-semibold">{title}</div>
       {children && <div className="mt-1 max-w-md text-ink-muted">{children}</div>}
       {action && <div className="mt-5">{action}</div>}

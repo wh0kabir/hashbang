@@ -6,8 +6,7 @@ import { ImageOff } from 'lucide-react'
 import { imageUrl } from '../api'
 import { cx } from './kit'
 
-export const demoImageUrl = (path: string) =>
-  `/demo-images/${path.split('/').map(encodeURIComponent).join('/')}`
+export const demoImageUrl = (path: string) => `/demo-images/${path.split('/').map(encodeURIComponent).join('/')}`
 
 interface Props {
   reportId: string
@@ -18,6 +17,7 @@ interface Props {
   frameClassName?: string // size of the "unavailable" frame
   overlay?: ReactNode // drawn on top only after the image has loaded
   lazy?: boolean
+  wrapClassName?: string
 }
 
 export default function DatasetImage({
@@ -29,6 +29,7 @@ export default function DatasetImage({
   frameClassName,
   overlay,
   lazy,
+  wrapClassName,
 }: Props) {
   const id = `${reportId}|${path}|${primarySrc ?? ''}`
   const [state, setState] = useState({ id, stage: 0, loaded: false })
@@ -53,7 +54,7 @@ export default function DatasetImage({
 
   const src = cur.stage === 0 ? primarySrc || imageUrl(reportId, path) : demoImageUrl(path)
   return (
-    <div className="relative inline-block max-w-full align-top">
+    <div className={wrapClassName ?? 'relative inline-block max-w-full align-top'}>
       <img
         key={src}
         src={src}
