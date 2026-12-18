@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { exportUrl } from '../api'
+import BeforeAfter from '../components/BeforeAfter'
 import { api } from '../roundTwoApi'
 import type { ExportResult } from '../roundTwoTypes'
 import type { AuditReport } from '../types'
@@ -81,6 +82,7 @@ export default function Reports({ report, reportId }: { report: AuditReport; rep
           {exported.counts.quarantined_images} quarantined, {exported.counts.unresolved_issues} unresolved.
         </div>
       )}
+      <BeforeAfter reportId={reportId} />
     </div>
   )
 }

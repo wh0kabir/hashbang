@@ -1,6 +1,6 @@
 import type {
-  ApplyResult, ChangeItem, ExportMode, ExportResult, FixPreview,
-  GalleryResponse, UndoResult, AuditProfile,
+  Acceptance, ApplyResult, ChangeItem, CompareResponse, ExportMode, ExportResult, FixPreview,
+  GalleryResponse, UndoResult, AuditProfile, Verification,
 } from './roundTwoTypes'
 
 const USE_MOCK = true // set to false when Kabir's endpoints are live
@@ -46,6 +46,35 @@ const mockGallery: GalleryResponse = {
   }],
 }
 
+const mockCompare: CompareResponse = {
+  before: { report_id: 'mock-before', total_images: 140, flagged_images: 75, total_issues: 126, quality_score: 46.4, issues_by_type: { missing_annotation: 31, wrong_class: 18, bad_box_position: 20 } },
+  after: { report_id: 'mock-after', total_images: 138, flagged_images: 52, total_issues: 70, quality_score: 62.3, issues_by_type: { missing_annotation: 24, wrong_class: 3, bad_box_position: 9 } },
+  issue_changes: { resolved: 62, remaining: 64, newly_introduced: 6 },
+  note: 'Re-auditing with the same model is not independent proof.',
+}
+const mockVerification: Verification = {
+  available: true,
+  method: 'Compared corrected labels with the original untouched COCO128 labels.',
+  planted_errors: 58, fixed_correctly: 29, still_wrong: 29, wrongly_changed: 2,
+}
+const mockAcceptance: Acceptance = {
+  generated_at: new Date().toISOString(),
+  report_id: 'mock',
+  dataset: { name: 'mock_dataset', num_images: 140, num_annotations: 902 },
+  profile: { name: 'Default', allowed_classes: null, min_box_pixels: 4, empty_label_policy: 'flag', ai_confidence: 0.7 },
+  model: { name: 'fasterrcnn_mobilenet_v3_large_fpn', weights: 'COCO_V1', flag_threshold: 0.7 },
+  review: { total_issues: 126, approved: 70, rejected: 12, pending: 44, coverage_pct: 65.1 },
+  corrections: { applied: 31, undone: 2, by_action: { add_label: 9, change_class: 11, move_box: 9, quarantine_image: 2 } },
+  unresolved: { count: 44, by_type: { near_duplicate_image: 6, missing_annotation: 30, empty_label: 8 } },
+  compare: mockCompare,
+  verification: mockVerification,
+  limits: [
+    'Images with no issues flagged are not guaranteed correct.',
+    'The detector was pretrained on COCO, so the benchmark is not proof it works on unseen data.',
+    'Applying a suggestion does not prove it is the right fix; a reviewer approved it.',
+  ],
+}
+
 export const api = {
   isMock: USE_MOCK,
 
@@ -70,4 +99,11 @@ export const api = {
   defaultProfile: () => http<AuditProfile>('/profile/default'),
   startAuditWithProfile: (dataset_path: string, use_ai: boolean, profile: AuditProfile) =>
     http<{ job_id: string }>('/audit', post({ dataset_path, use_ai, profile })),
+  reaudit: (id: string) => http<{ job_id: string }>(`/reports/${id}/reaudit`, post()),
+  compare: (id: string) =>
+    USE_MOCK ? Promise.resolve(mockCompare) : http<CompareResponse>(`/reports/${id}/compare`),
+  verification: (id: string) =>
+    USE_MOCK ? Promise.resolve(mockVerification) : http<Verification>(`/reports/${id}/verification`),
+  acceptance: (id: string) =>
+    USE_MOCK ? Promise.resolve(mockAcceptance) : http<Acceptance>(`/reports/${id}/acceptance`),
 }

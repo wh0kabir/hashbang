@@ -66,3 +66,34 @@ export interface ExportResult {
   }
   download_url: string
 }
+
+export interface ReportSide {
+  report_id: string; total_images: number; flagged_images: number
+  total_issues: number; quality_score: number
+  issues_by_type: Record<string, number>
+}
+export interface CompareResponse {
+  before: ReportSide; after: ReportSide
+  issue_changes: { resolved: number; remaining: number; newly_introduced: number }
+  note: string
+}
+export type Verification =
+  | { available: false; reason: string }
+  | {
+      available: true; method: string; planted_errors: number
+      fixed_correctly: number; still_wrong: number; wrongly_changed: number
+    }
+
+export interface Acceptance {
+  generated_at: string
+  report_id: string
+  dataset: { name: string; num_images: number; num_annotations: number }
+  profile: AuditProfile
+  model: { name: string; weights: string; flag_threshold: number }
+  review: { total_issues: number; approved: number; rejected: number; pending: number; coverage_pct: number }
+  corrections: { applied: number; undone: number; by_action: Record<string, number> }
+  unresolved: { count: number; by_type: Record<string, number> }
+  compare: CompareResponse | null
+  verification: Verification | null
+  limits: string[]
+}
