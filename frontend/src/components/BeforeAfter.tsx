@@ -189,8 +189,8 @@ export default function BeforeAfter({ reportId }: { reportId: string }) {
                     itemStyle={{ color: t.ink }}
                   />
                   <Legend wrapperStyle={{ color: t.muted, fontSize: 12 }} />
-                  <Bar dataKey="Before" fill={t.neutral} radius={[0, 8, 8, 0]} maxBarSize={16} />
-                  <Bar dataKey="After" fill={t.blue} radius={[0, 8, 8, 0]} maxBarSize={16} />
+                  <Bar dataKey="Before" fill={t.neutral} radius={[0, 8, 8, 0]} maxBarSize={16} isAnimationActive={false} />
+                  <Bar dataKey="After" fill={t.blue} radius={[0, 8, 8, 0]} maxBarSize={16} isAnimationActive={false} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

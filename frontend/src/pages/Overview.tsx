@@ -74,7 +74,7 @@ function ChartCard({ title, rows, note, color }: { title: string; rows: Row[]; n
                 itemStyle={{ color: t.ink }}
                 formatter={(v) => [v, 'Count']}
               />
-              <Bar dataKey="value" radius={[0, 10, 10, 0]} maxBarSize={22}>
+              <Bar dataKey="value" radius={[0, 10, 10, 0]} maxBarSize={22} isAnimationActive={false}>
                 {rows.map((r, i) => (
                   <Cell key={i} fill={r.fill ?? color} />
                 ))}
@@ -112,7 +112,7 @@ export default function Overview({ report }: { report: AuditReport }) {
           <Stat size="md" label="Images checked" value={s.total_images} />
         </Card>
         <Card>
-          <Stat size="md" label="Images with suspected issues" value={s.flagged_images} dot="pending" />
+          <Stat size="md" label="Images flagged" value={s.flagged_images} dot="pending" />
         </Card>
         <Card>
           <Stat size="md" label="Suspected issues" value={s.total_issues} />
@@ -120,7 +120,7 @@ export default function Overview({ report }: { report: AuditReport }) {
         <Card>
           <Stat
             size="md"
-            label="Images with no issues flagged"
+            label="No issues flagged"
             dot="teal"
             value={
               <>
