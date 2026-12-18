@@ -4,7 +4,7 @@ import type {
 } from './roundTwoTypes'
 import { STATIC_NOTE, isStatic, whenServerChecked } from './api'
 
-const USE_MOCK = true // set to false when Kabir's endpoints are live
+const USE_MOCK = false // Round 2 endpoints are live (server/round2.py)
 const BASE = '/api'
 
 async function http<T>(path: string, init?: RequestInit): Promise<T> {
