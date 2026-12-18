@@ -1,0 +1,1 @@
+{"available":true,"method":"Compared corrected labels with the original untouched COCO128 labels (a box counts as fixed at IoU >= 0.5 with the original; quarantine fixes count only for corrupt or invalid files).","planted_errors":58,"fixed_correctly":0,"still_wrong":58,"wrongly_changed":0}

@@ -1,0 +1,1 @@
+{"issue_id":"ISS-0098","fixable":true,"action":"move_box","fix_status":"none","original":{"class_name":"sink","line_no":1,"bbox":{"x1":0.05201549999999999,"y1":0.36194499999999996,"x2":0.6623705,"y2":0.829083}},"suggested":{"class_name":"sink","bbox":{"x1":0.012030882388353347,"y1":0.2265585740407308,"x2":0.9273215293884277,"y2":0.9992764790852865}},"reason_if_not_fixable":null}

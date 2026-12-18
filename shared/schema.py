@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from enum import Enum
 from pathlib import Path
-from typing import Optional
+from typing import Literal, Optional
 
 from pydantic import BaseModel, Field
 
@@ -119,6 +119,12 @@ class Issue(BaseModel):
     related_image_id: Optional[str] = None  # duplicates: the image it matches
     message: str = ""                   # one human-readable sentence
     review_status: ReviewStatus = ReviewStatus.PENDING
+    # --- Round 2 (all additive) ---
+    fixable: bool = False                   # an automatic fix exists for this issue type
+    fix_action: Optional[str] = None        # add_label | change_class | move_box | quarantine_image
+    fix_status: str = "none"                # none | applied (the server fills this from runs/<id>/fixes.json)
+    rule_applied: Optional[str] = None      # the profile rule behind the flag, e.g. "min_box_pixels=40: box is 30 px"
+    confidence_tier: Optional[str] = None   # AI issues: "high" (>= 0.8) or "review" (< 0.8); None for rule issues
 
 
 class DatasetInfo(BaseModel):
@@ -148,6 +154,16 @@ class Summary(BaseModel):
     processing_seconds: float = 0.0
 
 
+class AuditProfile(BaseModel):
+    """The customer's rulebook. Same photos, different profile, different result."""
+
+    name: str = "Default"
+    allowed_classes: Optional[list[str]] = None   # None = every class is in scope
+    min_box_pixels: int = Field(4, ge=1, le=200)  # shorter side in pixels
+    empty_label_policy: Literal["flag", "allow"] = "flag"
+    ai_confidence: float = Field(0.7, ge=0.3, le=0.95)
+
+
 class AuditReport(BaseModel):
     schema_version: str = SCHEMA_VERSION
     created_at: str = ""                # ISO timestamp
@@ -156,6 +172,8 @@ class AuditReport(BaseModel):
     summary: Summary
     images: list[ImageRecord] = Field(default_factory=list)
     issues: list[Issue] = Field(default_factory=list)
+    profile: Optional[AuditProfile] = None      # None in reports made before Round 2 (= default profile)
+    parent_report_id: Optional[str] = None      # set on a re-audit: the report it re-audited
 
 
 def save_report(report: AuditReport, path: str | Path) -> None:

@@ -1,0 +1,1 @@
+{"issue_id":"ISS-0032","fixable":true,"action":"change_class","fix_status":"none","original":{"class_name":"oven","line_no":6,"bbox":{"x1":0.18299725,"y1":0.060125,"x2":0.24285675,"y2":0.1047812}},"suggested":{"class_name":"person","bbox":{"x1":0.18299725,"y1":0.060125,"x2":0.24285675,"y2":0.1047812}},"reason_if_not_fixable":null}

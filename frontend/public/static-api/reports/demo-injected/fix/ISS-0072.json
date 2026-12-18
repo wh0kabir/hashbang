@@ -1,0 +1,1 @@
+{"issue_id":"ISS-0072","fixable":true,"action":"move_box","fix_status":"none","original":{"class_name":"knife","line_no":4,"bbox":{"x1":0.8682343,"y1":0.21020799999999998,"x2":0.9008436999999999,"y2":0.49975}},"suggested":{"class_name":"knife","bbox":{"x1":0.8440999984741211,"y1":0.2005524476369222,"x2":0.887322998046875,"y2":0.5072136243184407}},"reason_if_not_fixable":null}

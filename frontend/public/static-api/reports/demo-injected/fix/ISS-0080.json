@@ -1,0 +1,1 @@
+{"issue_id":"ISS-0080","fixable":true,"action":"move_box","fix_status":"none","original":{"class_name":"boat","line_no":1,"bbox":{"x1":0.2006425,"y1":0.5093314999999999,"x2":0.7535575000000001,"y2":0.6106085}},"suggested":{"class_name":"boat","bbox":{"x1":0.1409912557109421,"y1":0.5857752323150635,"x2":0.8671608508472711,"y2":0.6955599308013916}},"reason_if_not_fixable":null}

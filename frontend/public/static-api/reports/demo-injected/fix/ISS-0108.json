@@ -1,0 +1,1 @@
+{"issue_id":"ISS-0108","fixable":true,"action":"move_box","fix_status":"none","original":{"class_name":"person","line_no":10,"bbox":{"x1":0.85126565,"y1":0.49590185,"x2":0.88523435,"y2":0.5450821499999999}},"suggested":{"class_name":"person","bbox":{"x1":0.877070140838623,"y1":0.48627194978593385,"x2":0.9162961959838867,"y2":0.5434826888859412}},"reason_if_not_fixable":null}

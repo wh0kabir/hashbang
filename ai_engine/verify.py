@@ -14,6 +14,7 @@ from typing import Any, Callable, Optional
 from PIL import UnidentifiedImageError
 
 from ai_engine.detector import DEFAULT_MODEL_NAME, CorruptImageError, ObjectDetector
+from backend.rules import EDGE_TOLERANCE
 from shared.schema import (
     BBox,
     ImageRecord,
@@ -59,6 +60,16 @@ def _priority_and_severity(confidence: float, issue_type: IssueType) -> tuple[fl
     return priority, severity
 
 
+def _usable_box(box: BBox) -> bool:
+    """Allow YOLO rounding like the rules engine, retaining source coordinates for fixes."""
+    t = EDGE_TOLERANCE
+    return (
+        -t <= box.x1 < box.x2 <= 1 + t
+        and -t <= box.y1 < box.y2 <= 1 + t
+        and box.x1 < 1 and box.y1 < 1 and box.x2 > 0 and box.y2 > 0
+    )
+
+
 def _compare_image(
     image: ImageRecord,
     detections: list[tuple[str, float, BBox]],
@@ -88,7 +99,7 @@ def _compare_image(
         reverse=True,
     )
 
-    valid_anns = [ann for ann in image.annotations if ann.bbox.is_valid()]
+    valid_anns = [ann for ann in image.annotations if _usable_box(ann.bbox)]
     issues: list[Issue] = []
 
     matched_ann_indices: set[int] = set()
@@ -119,13 +130,18 @@ def _compare_image(
 
         best_any_idx: Optional[int] = None
         best_any_iou = 0.0
+        best_same_iou = 0.0
         for ann_idx, ann in enumerate(valid_anns):
             iou = det_bbox.iou(ann.bbox)
+            if ann.class_name == det_cls:
+                best_same_iou = max(best_same_iou, iou)
             if iou > best_any_iou:
                 best_any_iou = iou
                 best_any_idx = ann_idx
 
-        if best_any_iou < config.iou_loose:
+        # Loose overlap only explains a detection within its own class.
+        # Strong cross-class overlap remains a possible class correction.
+        if best_same_iou < config.iou_loose and best_any_iou < config.iou_match:
             # Suppress duplicate missing-annotation flags for the same object.
             is_dup = any(
                 prev_cls == det_cls and det_bbox.iou(prev_box) >= config.iou_match
@@ -148,7 +164,7 @@ def _compare_image(
                         bbox=det_bbox,
                         message=(
                             f"Suspected missing annotation: detector sees '{det_cls}' "
-                            f"({conf:.0%} confidence) with no nearby human label."
+                            f"({conf:.0%} confidence) with no nearby same-class label."
                         ),
                     )
                 )

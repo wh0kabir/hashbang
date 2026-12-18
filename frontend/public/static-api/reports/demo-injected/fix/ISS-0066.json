@@ -1,0 +1,1 @@
+{"issue_id":"ISS-0066","fixable":true,"action":"change_class","fix_status":"none","original":{"class_name":"truck","line_no":2,"bbox":{"x1":0.846875,"y1":0.6159255,"x2":0.975937,"y2":0.8349185}},"suggested":{"class_name":"car","bbox":{"x1":0.846875,"y1":0.6159255,"x2":0.975937,"y2":0.8349185}},"reason_if_not_fixable":null}

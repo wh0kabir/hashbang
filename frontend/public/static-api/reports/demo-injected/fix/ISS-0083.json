@@ -1,0 +1,1 @@
+{"issue_id":"ISS-0083","fixable":true,"action":"move_box","fix_status":"none","original":{"class_name":"bird","line_no":7,"bbox":{"x1":0.9494549999999999,"y1":0.383083,"x2":0.975759,"y2":0.401681}},"suggested":{"class_name":"bird","bbox":{"x1":0.9369691848754883,"y1":0.3693074226379395,"x2":0.9648988723754883,"y2":0.3916414896647135}},"reason_if_not_fixable":null}

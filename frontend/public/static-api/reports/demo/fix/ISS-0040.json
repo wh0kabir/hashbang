@@ -1,0 +1,1 @@
+{"issue_id":"ISS-0040","fixable":true,"action":"change_class","fix_status":"none","original":{"class_name":"dog","line_no":3,"bbox":{"x1":0.7002495,"y1":0.1190835,"x2":0.8549665,"y2":0.32516649999999997}},"suggested":{"class_name":"sheep","bbox":{"x1":0.7002495,"y1":0.1190835,"x2":0.8549665,"y2":0.32516649999999997}},"reason_if_not_fixable":null}

@@ -1,0 +1,118 @@
+issue_id,image,type,source,severity,priority,confidence,class,suggested_class,related_image,review_status,message
+ISS-0001,images/train2017/000000000071.jpg,missing_annotation,ai,high,1.0,1.0,train,,,pending,Suspected missing annotation: detector sees 'train' (100% confidence) with no nearby same-class label.
+ISS-0002,images/train2017/000000000086.jpg,missing_annotation,ai,high,0.991,0.991,person,,,pending,Suspected missing annotation: detector sees 'person' (99% confidence) with no nearby same-class label.
+ISS-0003,images/train2017/000000000531.jpg,missing_annotation,ai,high,0.974,0.974,person,,,pending,Suspected missing annotation: detector sees 'person' (97% confidence) with no nearby same-class label.
+ISS-0004,images/train2017/000000000560.jpg,missing_annotation,ai,high,0.959,0.959,sink,,,pending,Suspected missing annotation: detector sees 'sink' (96% confidence) with no nearby same-class label.
+ISS-0005,images/train2017/000000000360.jpg,missing_annotation,ai,high,0.958,0.958,person,,,pending,Suspected missing annotation: detector sees 'person' (96% confidence) with no nearby same-class label.
+ISS-0006,images/train2017/000000000446.jpg,missing_annotation,ai,high,0.943,0.943,vase,,,pending,Suspected missing annotation: detector sees 'vase' (94% confidence) with no nearby same-class label.
+ISS-0007,images/train2017/000000000564.jpg,missing_annotation,ai,high,0.932,0.932,chair,,,pending,Suspected missing annotation: detector sees 'chair' (93% confidence) with no nearby same-class label.
+ISS-0008,images/train2017/000000000564.jpg,missing_annotation,ai,high,0.93,0.93,chair,,,pending,Suspected missing annotation: detector sees 'chair' (93% confidence) with no nearby same-class label.
+ISS-0009,images/train2017/000000000564.jpg,missing_annotation,ai,high,0.929,0.929,chair,,,pending,Suspected missing annotation: detector sees 'chair' (93% confidence) with no nearby same-class label.
+ISS-0010,images/train2017/000000000486.jpg,missing_annotation,ai,high,0.912,0.912,tv,,,pending,Suspected missing annotation: detector sees 'tv' (91% confidence) with no nearby same-class label.
+ISS-0011,images/train2017/000000000584.jpg,missing_annotation,ai,high,0.912,0.912,broccoli,,,pending,Suspected missing annotation: detector sees 'broccoli' (91% confidence) with no nearby same-class label.
+ISS-0012,images/train2017/000000000564.jpg,missing_annotation,ai,high,0.911,0.911,chair,,,pending,Suspected missing annotation: detector sees 'chair' (91% confidence) with no nearby same-class label.
+ISS-0013,images/train2017/000000000113.jpg,corrupt_image,rules,high,0.9,,,,,pending,Image file cannot be opened (OSError).
+ISS-0014,images/train2017/000000000127.jpg,invalid_annotation,rules,high,0.9,,cake,,,pending,'cake' box (line 18) extends outside the image (right edge).
+ISS-0015,images/train2017/000000000241.jpg,invalid_annotation,rules,high,0.9,,keyboard,,,pending,'keyboard' box (line 15) extends outside the image (right edge).
+ISS-0016,images/train2017/000000000315.jpg,corrupt_image,rules,high,0.9,,,,,pending,Image file cannot be opened (OSError).
+ISS-0017,images/train2017/000000000387.jpg,invalid_annotation,rules,high,0.9,,stop sign,,,pending,'stop sign' box (line 4) extends outside the image (right edge).
+ISS-0018,images/train2017/000000000395.jpg,corrupt_image,rules,high,0.9,,,,,pending,Image file cannot be opened (OSError).
+ISS-0019,images/train2017/000000000531.jpg,invalid_annotation,rules,high,0.9,,potted plant,,,pending,'potted plant' box (line 16) extends outside the image (right edge).
+ISS-0020,images/train2017/000000000540.jpg,corrupt_image,rules,high,0.9,,,,,pending,Image file cannot be opened (OSError).
+ISS-0021,images/train2017/000000000569.jpg,invalid_annotation,rules,high,0.9,,microwave,,,pending,'microwave' box (line 6) extends outside the image (right edge).
+ISS-0022,images/train2017/000000000626.jpg,invalid_annotation,rules,high,0.9,,vase,,,pending,'vase' box (line 3) extends outside the image (right edge).
+ISS-0023,images/train2017/000000000415.jpg,wrong_class,ai,high,0.899,1.0,bear,person,,pending,"Suspected wrong class: label says 'bear', but detector sees 'person' (100% confidence, IoU 0.99)."
+ISS-0024,images/train2017/000000000092.jpg,wrong_class,ai,high,0.899,0.999,surfboard,fork,,pending,"Suspected wrong class: label says 'surfboard', but detector sees 'fork' (100% confidence, IoU 0.92)."
+ISS-0025,images/train2017/000000000154.jpg,wrong_class,ai,high,0.899,0.999,microwave,zebra,,pending,"Suspected wrong class: label says 'microwave', but detector sees 'zebra' (100% confidence, IoU 0.97)."
+ISS-0026,images/train2017/000000000564.jpg,missing_annotation,ai,high,0.899,0.899,chair,,,pending,Suspected missing annotation: detector sees 'chair' (90% confidence) with no nearby same-class label.
+ISS-0027,images/train2017/000000000030.jpg,wrong_class,ai,high,0.895,0.995,person,vase,,pending,"Suspected wrong class: label says 'person', but detector sees 'vase' (99% confidence, IoU 0.84)."
+ISS-0028,images/train2017/000000000620.jpg,wrong_class,ai,high,0.891,0.99,teddy bear,pizza,,pending,"Suspected wrong class: label says 'teddy bear', but detector sees 'pizza' (99% confidence, IoU 0.80)."
+ISS-0029,images/train2017/000000000436.jpg,missing_annotation,ai,high,0.884,0.884,bottle,,,pending,Suspected missing annotation: detector sees 'bottle' (88% confidence) with no nearby same-class label.
+ISS-0030,images/train2017/000000000308.jpg,missing_annotation,ai,high,0.881,0.881,potted plant,,,pending,Suspected missing annotation: detector sees 'potted plant' (88% confidence) with no nearby same-class label.
+ISS-0031,images/train2017/000000000564.jpg,missing_annotation,ai,high,0.88,0.88,chair,,,pending,Suspected missing annotation: detector sees 'chair' (88% confidence) with no nearby same-class label.
+ISS-0032,images/train2017/000000000634.jpg,wrong_class,ai,high,0.87,0.966,oven,person,,pending,"Suspected wrong class: label says 'oven', but detector sees 'person' (97% confidence, IoU 0.86)."
+ISS-0033,images/train2017/000000000332.jpg,wrong_class,ai,high,0.866,0.963,cup,bowl,,pending,"Suspected wrong class: label says 'cup', but detector sees 'bowl' (96% confidence, IoU 0.88)."
+ISS-0034,images/train2017/000000000584.jpg,missing_annotation,ai,high,0.866,0.866,carrot,,,pending,Suspected missing annotation: detector sees 'carrot' (87% confidence) with no nearby same-class label.
+ISS-0035,images/train2017/000000000620.jpg,missing_annotation,ai,high,0.861,0.861,oven,,,pending,Suspected missing annotation: detector sees 'oven' (86% confidence) with no nearby same-class label.
+ISS-0036,images/train2017/000000000529.jpg,wrong_class,ai,high,0.859,0.954,spoon,person,,pending,"Suspected wrong class: label says 'spoon', but detector sees 'person' (95% confidence, IoU 0.88)."
+ISS-0037,images/train2017/000000000257.jpg,missing_annotation,ai,high,0.857,0.857,motorcycle,,,pending,Suspected missing annotation: detector sees 'motorcycle' (86% confidence) with no nearby same-class label.
+ISS-0038,images/train2017/000000000446.jpg,missing_annotation,ai,high,0.834,0.834,vase,,,pending,Suspected missing annotation: detector sees 'vase' (83% confidence) with no nearby same-class label.
+ISS-0039,images/train2017/000000000092.jpg,missing_annotation,ai,high,0.816,0.816,dining table,,,pending,Suspected missing annotation: detector sees 'dining table' (82% confidence) with no nearby same-class label.
+ISS-0040,images/train2017/000000000308.jpg,missing_annotation,ai,high,0.811,0.811,umbrella,,,pending,Suspected missing annotation: detector sees 'umbrella' (81% confidence) with no nearby same-class label.
+ISS-0041,images/train2017/000000000349.jpg,missing_annotation,ai,high,0.81,0.81,fire hydrant,,,pending,Suspected missing annotation: detector sees 'fire hydrant' (81% confidence) with no nearby same-class label.
+ISS-0042,images/train2017/000000000196.jpg,missing_annotation,ai,high,0.805,0.805,bowl,,,pending,Suspected missing annotation: detector sees 'bowl' (80% confidence) with no nearby same-class label.
+ISS-0043,images/train2017/000000000368.jpg,wrong_class,ai,high,0.802,0.891,bird,sports ball,,pending,"Suspected wrong class: label says 'bird', but detector sees 'sports ball' (89% confidence, IoU 0.84)."
+ISS-0044,images/train2017/000000000257.jpg,wrong_class,ai,high,0.802,0.891,truck,car,,pending,"Suspected wrong class: label says 'truck', but detector sees 'car' (89% confidence, IoU 0.76)."
+ISS-0045,images/train2017/000000000560.jpg,missing_annotation,ai,medium,0.798,0.798,vase,,,pending,Suspected missing annotation: detector sees 'vase' (80% confidence) with no nearby same-class label.
+ISS-0046,images/train2017/000000000562.jpg,wrong_class,ai,medium,0.796,0.885,toothbrush,carrot,,pending,"Suspected wrong class: label says 'toothbrush', but detector sees 'carrot' (88% confidence, IoU 0.64)."
+ISS-0047,images/train2017/000000000486.jpg,missing_annotation,ai,medium,0.787,0.787,microwave,,,pending,Suspected missing annotation: detector sees 'microwave' (79% confidence) with no nearby same-class label.
+ISS-0048,images/train2017/000000000109.jpg,missing_annotation,ai,medium,0.782,0.782,boat,,,pending,Suspected missing annotation: detector sees 'boat' (78% confidence) with no nearby same-class label.
+ISS-0049,images/train2017/near_000000000436.jpg,missing_annotation,ai,medium,0.775,0.775,bottle,,,pending,Suspected missing annotation: detector sees 'bottle' (78% confidence) with no nearby same-class label.
+ISS-0050,images/train2017/000000000049.jpg,missing_annotation,ai,medium,0.772,0.772,person,,,pending,Suspected missing annotation: detector sees 'person' (77% confidence) with no nearby same-class label.
+ISS-0051,images/train2017/000000000308.jpg,missing_annotation,ai,medium,0.767,0.767,umbrella,,,pending,Suspected missing annotation: detector sees 'umbrella' (77% confidence) with no nearby same-class label.
+ISS-0052,images/train2017/000000000194.jpg,missing_annotation,ai,medium,0.748,0.748,broccoli,,,pending,Suspected missing annotation: detector sees 'broccoli' (75% confidence) with no nearby same-class label.
+ISS-0053,images/train2017/000000000605.jpg,missing_annotation,ai,medium,0.744,0.744,cake,,,pending,Suspected missing annotation: detector sees 'cake' (74% confidence) with no nearby same-class label.
+ISS-0054,images/train2017/000000000164.jpg,missing_annotation,ai,medium,0.739,0.739,microwave,,,pending,Suspected missing annotation: detector sees 'microwave' (74% confidence) with no nearby same-class label.
+ISS-0055,images/train2017/000000000308.jpg,missing_annotation,ai,medium,0.735,0.735,dining table,,,pending,Suspected missing annotation: detector sees 'dining table' (73% confidence) with no nearby same-class label.
+ISS-0056,images/train2017/000000000064.jpg,missing_annotation,ai,medium,0.718,0.718,car,,,pending,Suspected missing annotation: detector sees 'car' (72% confidence) with no nearby same-class label.
+ISS-0057,images/train2017/000000000446.jpg,missing_annotation,ai,medium,0.715,0.715,sports ball,,,pending,Suspected missing annotation: detector sees 'sports ball' (71% confidence) with no nearby same-class label.
+ISS-0058,images/train2017/000000000384.jpg,wrong_class,ai,medium,0.712,0.791,laptop,book,,pending,"Suspected wrong class: label says 'laptop', but detector sees 'book' (79% confidence, IoU 0.72)."
+ISS-0059,images/train2017/000000000590.jpg,wrong_class,ai,medium,0.705,0.783,bowl,sink,,pending,"Suspected wrong class: label says 'bowl', but detector sees 'sink' (78% confidence, IoU 0.84)."
+ISS-0060,images/train2017/000000000164.jpg,missing_annotation,ai,medium,0.702,0.702,bottle,,,pending,Suspected missing annotation: detector sees 'bottle' (70% confidence) with no nearby same-class label.
+ISS-0061,images/train2017/000000000257.jpg,wrong_class,ai,medium,0.686,0.762,truck,bus,,pending,"Suspected wrong class: label says 'truck', but detector sees 'bus' (76% confidence, IoU 0.83)."
+ISS-0062,images/train2017/000000000443.jpg,wrong_class,ai,medium,0.683,0.759,remote,person,,pending,"Suspected wrong class: label says 'remote', but detector sees 'person' (76% confidence, IoU 0.96)."
+ISS-0063,images/train2017/000000000643.jpg,wrong_class,ai,medium,0.682,0.758,bottle,vase,,pending,"Suspected wrong class: label says 'bottle', but detector sees 'vase' (76% confidence, IoU 0.87)."
+ISS-0064,images/train2017/000000000321.jpg,wrong_class,ai,medium,0.66,0.733,sandwich,hot dog,,pending,"Suspected wrong class: label says 'sandwich', but detector sees 'hot dog' (73% confidence, IoU 0.95)."
+ISS-0065,images/train2017/000000000309.jpg,wrong_class,ai,medium,0.65,0.722,sink,sheep,,pending,"Suspected wrong class: label says 'sink', but detector sees 'sheep' (72% confidence, IoU 0.91)."
+ISS-0066,images/train2017/000000000094.jpg,wrong_class,ai,medium,0.648,0.72,truck,car,,pending,"Suspected wrong class: label says 'truck', but detector sees 'car' (72% confidence, IoU 0.78)."
+ISS-0067,images/train2017/000000000472.jpg,bad_box_position,ai,medium,0.599,0.999,airplane,,,pending,Suspected misplaced box: 'airplane' label overlaps detector box (100% confidence) by only 20% IoU.
+ISS-0068,images/train2017/000000000025.jpg,bad_box_position,ai,medium,0.598,0.996,giraffe,,,pending,Suspected misplaced box: 'giraffe' label overlaps detector box (100% confidence) by only 42% IoU.
+ISS-0069,images/train2017/000000000542.jpg,bad_box_position,ai,medium,0.597,0.994,person,,,pending,Suspected misplaced box: 'person' label overlaps detector box (99% confidence) by only 18% IoU.
+ISS-0070,images/train2017/000000000438.jpg,bad_box_position,ai,medium,0.595,0.991,donut,,,pending,Suspected misplaced box: 'donut' label overlaps detector box (99% confidence) by only 32% IoU.
+ISS-0071,images/train2017/000000000389.jpg,bad_box_position,ai,medium,0.557,0.929,person,,,pending,Suspected misplaced box: 'person' label overlaps detector box (93% confidence) by only 47% IoU.
+ISS-0072,images/train2017/000000000089.jpg,bad_box_position,ai,medium,0.556,0.927,knife,,,pending,Suspected misplaced box: 'knife' label overlaps detector box (93% confidence) by only 32% IoU.
+ISS-0073,images/train2017/000000000149.jpg,bad_box_position,ai,medium,0.553,0.921,kite,,,pending,Suspected misplaced box: 'kite' label overlaps detector box (92% confidence) by only 45% IoU.
+ISS-0074,images/train2017/000000000138.jpg,bad_box_position,ai,medium,0.552,0.921,vase,,,pending,Suspected misplaced box: 'vase' label overlaps detector box (92% confidence) by only 23% IoU.
+ISS-0075,images/train2017/000000000389.jpg,bad_box_position,ai,low,0.545,0.908,person,,,pending,Suspected misplaced box: 'person' label overlaps detector box (91% confidence) by only 42% IoU.
+ISS-0076,images/train2017/000000000049.jpg,bad_box_position,ai,low,0.542,0.903,person,,,pending,Suspected misplaced box: 'person' label overlaps detector box (90% confidence) by only 43% IoU.
+ISS-0077,images/train2017/000000000074.jpg,bad_box_position,ai,low,0.531,0.884,person,,,pending,Suspected misplaced box: 'person' label overlaps detector box (88% confidence) by only 41% IoU.
+ISS-0078,images/train2017/000000000257.jpg,bad_box_position,ai,low,0.526,0.878,traffic light,,,pending,Suspected misplaced box: 'traffic light' label overlaps detector box (88% confidence) by only 23% IoU.
+ISS-0079,images/train2017/000000000071.jpg,bad_box_position,ai,low,0.525,0.876,car,,,pending,Suspected misplaced box: 'car' label overlaps detector box (88% confidence) by only 45% IoU.
+ISS-0080,images/train2017/000000000404.jpg,bad_box_position,ai,low,0.52,0.867,boat,,,pending,Suspected misplaced box: 'boat' label overlaps detector box (87% confidence) by only 11% IoU.
+ISS-0081,images/train2017/000000000164.jpg,bad_box_position,ai,low,0.511,0.852,wine glass,,,pending,Suspected misplaced box: 'wine glass' label overlaps detector box (85% confidence) by only 25% IoU.
+ISS-0082,images/train2017/000000000049.jpg,bad_box_position,ai,low,0.508,0.846,person,,,pending,Suspected misplaced box: 'person' label overlaps detector box (85% confidence) by only 48% IoU.
+ISS-0083,images/train2017/000000000520.jpg,bad_box_position,ai,low,0.505,0.842,bird,,,pending,Suspected misplaced box: 'bird' label overlaps detector box (84% confidence) by only 13% IoU.
+ISS-0084,images/train2017/000000000308.jpg,bad_box_position,ai,low,0.503,0.839,person,,,pending,Suspected misplaced box: 'person' label overlaps detector box (84% confidence) by only 44% IoU.
+ISS-0085,images/train2017/dup_000000000165.jpg,duplicate_image,rules,medium,0.5,,,,images/train2017/000000000165.jpg,pending,Identical file to 000000000165.jpg.
+ISS-0086,images/train2017/dup_000000000201.jpg,duplicate_image,rules,medium,0.5,,,,images/train2017/000000000201.jpg,pending,Identical file to 000000000201.jpg.
+ISS-0087,images/train2017/dup_000000000312.jpg,duplicate_image,rules,medium,0.5,,,,images/train2017/000000000312.jpg,pending,Identical file to 000000000312.jpg.
+ISS-0088,images/train2017/dup_000000000359.jpg,duplicate_image,rules,medium,0.5,,,,images/train2017/000000000359.jpg,pending,Identical file to 000000000359.jpg.
+ISS-0089,images/train2017/dup_000000000400.jpg,duplicate_image,rules,medium,0.5,,,,images/train2017/000000000400.jpg,pending,Identical file to 000000000400.jpg.
+ISS-0090,images/train2017/dup_000000000508.jpg,duplicate_image,rules,medium,0.5,,,,images/train2017/000000000508.jpg,pending,Identical file to 000000000508.jpg.
+ISS-0091,images/train2017/near_000000000247.jpg,near_duplicate_image,rules,medium,0.5,,,,images/train2017/000000000247.jpg,pending,Looks almost identical to 000000000247.jpg (perceptual-hash distance 2 of 64).
+ISS-0092,images/train2017/near_000000000250.jpg,near_duplicate_image,rules,medium,0.5,,,,images/train2017/000000000250.jpg,pending,Looks almost identical to 000000000250.jpg (perceptual-hash distance 0 of 64).
+ISS-0093,images/train2017/near_000000000328.jpg,near_duplicate_image,rules,medium,0.5,,,,images/train2017/000000000328.jpg,pending,Looks almost identical to 000000000328.jpg (perceptual-hash distance 2 of 64).
+ISS-0094,images/train2017/near_000000000436.jpg,near_duplicate_image,rules,medium,0.5,,,,images/train2017/000000000436.jpg,pending,Looks almost identical to 000000000436.jpg (perceptual-hash distance 0 of 64).
+ISS-0095,images/train2017/near_000000000471.jpg,near_duplicate_image,rules,medium,0.5,,,,images/train2017/000000000471.jpg,pending,Looks almost identical to 000000000471.jpg (perceptual-hash distance 2 of 64).
+ISS-0096,images/train2017/near_000000000589.jpg,near_duplicate_image,rules,medium,0.5,,,,images/train2017/000000000589.jpg,pending,Looks almost identical to 000000000589.jpg (perceptual-hash distance 0 of 64).
+ISS-0097,images/train2017/000000000164.jpg,bad_box_position,ai,low,0.495,0.825,wine glass,,,pending,Suspected misplaced box: 'wine glass' label overlaps detector box (82% confidence) by only 49% IoU.
+ISS-0098,images/train2017/000000000208.jpg,bad_box_position,ai,low,0.489,0.816,sink,,,pending,Suspected misplaced box: 'sink' label overlaps detector box (82% confidence) by only 40% IoU.
+ISS-0099,images/train2017/000000000164.jpg,bad_box_position,ai,low,0.487,0.811,dining table,,,pending,Suspected misplaced box: 'dining table' label overlaps detector box (81% confidence) by only 38% IoU.
+ISS-0100,images/train2017/000000000110.jpg,bad_box_position,ai,low,0.478,0.797,chair,,,pending,Suspected misplaced box: 'chair' label overlaps detector box (80% confidence) by only 28% IoU.
+ISS-0101,images/train2017/000000000049.jpg,bad_box_position,ai,low,0.478,0.797,person,,,pending,Suspected misplaced box: 'person' label overlaps detector box (80% confidence) by only 43% IoU.
+ISS-0102,images/train2017/000000000074.jpg,bad_box_position,ai,low,0.469,0.781,person,,,pending,Suspected misplaced box: 'person' label overlaps detector box (78% confidence) by only 34% IoU.
+ISS-0103,images/train2017/000000000061.jpg,bad_box_position,ai,low,0.467,0.779,person,,,pending,Suspected misplaced box: 'person' label overlaps detector box (78% confidence) by only 13% IoU.
+ISS-0104,images/train2017/000000000074.jpg,bad_box_position,ai,low,0.465,0.774,person,,,pending,Suspected misplaced box: 'person' label overlaps detector box (77% confidence) by only 40% IoU.
+ISS-0105,images/train2017/000000000196.jpg,bad_box_position,ai,low,0.451,0.752,carrot,,,pending,Suspected misplaced box: 'carrot' label overlaps detector box (75% confidence) by only 35% IoU.
+ISS-0106,images/train2017/000000000257.jpg,bad_box_position,ai,low,0.441,0.735,traffic light,,,pending,Suspected misplaced box: 'traffic light' label overlaps detector box (73% confidence) by only 46% IoU.
+ISS-0107,images/train2017/000000000564.jpg,bad_box_position,ai,low,0.438,0.73,chair,,,pending,Suspected misplaced box: 'chair' label overlaps detector box (73% confidence) by only 34% IoU.
+ISS-0108,images/train2017/000000000544.jpg,bad_box_position,ai,low,0.437,0.728,person,,,pending,Suspected misplaced box: 'person' label overlaps detector box (73% confidence) by only 11% IoU.
+ISS-0109,images/train2017/000000000196.jpg,bad_box_position,ai,low,0.437,0.728,carrot,,,pending,Suspected misplaced box: 'carrot' label overlaps detector box (73% confidence) by only 25% IoU.
+ISS-0110,images/train2017/000000000257.jpg,bad_box_position,ai,low,0.431,0.718,person,,,pending,Suspected misplaced box: 'person' label overlaps detector box (72% confidence) by only 30% IoU.
+ISS-0111,images/train2017/000000000250.jpg,empty_label,rules,low,0.2,,,,,pending,"Image has no annotations. Fine if it is truly empty, otherwise labels are missing."
+ISS-0112,images/train2017/000000000486.jpg,invalid_annotation,rules,low,0.2,,knife,,,pending,'knife' box (line 7) is only 3.9 x 16.5 pixels.
+ISS-0113,images/train2017/000000000508.jpg,empty_label,rules,low,0.2,,,,,pending,"Image has no annotations. Fine if it is truly empty, otherwise labels are missing."
+ISS-0114,images/train2017/000000000531.jpg,invalid_annotation,rules,low,0.2,,sports ball,,,pending,'sports ball' box (line 6) is only 1.9 x 2.8 pixels.
+ISS-0115,images/train2017/000000000542.jpg,invalid_annotation,rules,low,0.2,,tie,,,pending,'tie' box (line 14) is only 1.2 x 10.1 pixels.
+ISS-0116,images/train2017/dup_000000000508.jpg,empty_label,rules,low,0.2,,,,,pending,"Image has no annotations. Fine if it is truly empty, otherwise labels are missing."
+ISS-0117,images/train2017/near_000000000250.jpg,empty_label,rules,low,0.2,,,,,pending,"Image has no annotations. Fine if it is truly empty, otherwise labels are missing."

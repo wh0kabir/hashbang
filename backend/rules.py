@@ -76,7 +76,8 @@ def find_near_duplicates(root: Path, images: list[ImageRecord], exact_dups: set[
     return out
 
 
-def find_invalid_boxes(images: list[ImageRecord]) -> list[Issue]:
+def find_invalid_boxes(images: list[ImageRecord], tiny_px: int = TINY_BOX_PIXELS) -> list[Issue]:
+    """tiny_px comes from the audit profile (min_box_pixels); default 4."""
     out = []
     for rec in images:
         for ann in rec.annotations:
@@ -95,10 +96,12 @@ def find_invalid_boxes(images: list[ImageRecord]) -> list[Issue]:
                                   f"'{ann.class_name}' box{where} {why}.", class_name=ann.class_name, bbox=b))
             elif rec.width and rec.height:
                 wpx, hpx = (b.x2 - b.x1) * rec.width, (b.y2 - b.y1) * rec.height
-                if min(wpx, hpx) < TINY_BOX_PIXELS:
+                if min(wpx, hpx) < tiny_px:
+                    rule = (f"min_box_pixels={tiny_px}: box is {min(wpx, hpx):.0f} px"
+                            if tiny_px != TINY_BOX_PIXELS else None)
                     out.append(_issue(rec.image_id, IssueType.INVALID_ANNOTATION, Severity.LOW,
                                       f"'{ann.class_name}' box{where} is only {wpx:.1f} x {hpx:.1f} pixels.",
-                                      class_name=ann.class_name, bbox=b))
+                                      class_name=ann.class_name, bbox=b, rule_applied=rule))
     return out
 
 
@@ -108,14 +111,16 @@ def find_empty_labels(images: list[ImageRecord]) -> list[Issue]:
             for r in images if r.width is not None and not r.annotations]
 
 
-def run_rule_checks(root: str | Path, dataset: DatasetInfo, images: list[ImageRecord]) -> list[Issue]:
+def run_rule_checks(root: str | Path, dataset: DatasetInfo, images: list[ImageRecord], *,
+                    tiny_px: int = TINY_BOX_PIXELS, flag_empty: bool = True) -> list[Issue]:
     """Exact duplicates (file hash), near-duplicates (perceptual hash),
     invalid annotations, empty labels. source=Source.RULES for every issue.
     Duplicate issues set related_image_id to the image they match.
+    tiny_px / flag_empty come from the audit profile (min_box_pixels / empty_label_policy).
     """
     root = Path(root)
     exact = find_exact_duplicates(root, images)
     return (exact
             + find_near_duplicates(root, images, {i.image_id for i in exact})
-            + find_invalid_boxes(images)
-            + find_empty_labels(images))
+            + find_invalid_boxes(images, tiny_px)
+            + (find_empty_labels(images) if flag_empty else []))
