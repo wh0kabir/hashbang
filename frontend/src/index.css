@@ -146,6 +146,9 @@ input[type='range'] {
 }
 
 /* ---------- Print (Acceptance report) ---------- */
+@page {
+  margin: 16mm;
+}
 @media print {
   :root,
   .dark {

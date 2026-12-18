@@ -1,18 +1,12 @@
 import { useState } from 'react'
+import { Download, FileJson, FileSpreadsheet, PackageCheck } from 'lucide-react'
 import { exportUrl } from '../api'
 import BeforeAfter from '../components/BeforeAfter'
 import { api } from '../roundTwoApi'
 import type { ExportResult } from '../roundTwoTypes'
 import type { AuditReport } from '../types'
-
-function Card({ label, value, cls }: { label: string; value: number; cls?: string }) {
-  return (
-    <div className="rounded-lg border border-zinc-800 bg-zinc-900/50 p-4">
-      <div className="text-sm text-zinc-400">{label}</div>
-      <div className={`mt-1 text-3xl font-semibold ${cls ?? ''}`}>{value}</div>
-    </div>
-  )
-}
+import { Card, Dot, ErrorState, MockNote, PageHeader, SegmentBar, Stat, btn, cx } from '../ui/kit'
+import { markStep } from '../ui/progress'
 
 export default function Reports({ report, reportId }: { report: AuditReport; reportId: string }) {
   const total = report.issues.length
@@ -31,6 +25,7 @@ export default function Reports({ report, reportId }: { report: AuditReport; rep
     try {
       const r = await api.exportDataset(reportId, 'corrected')
       setExported(r)
+      if (!api.isMock) markStep(reportId, 'exported')
       if (!api.isMock) window.location.assign(r.download_url)
     } catch (e) {
       setExportErr(e instanceof Error ? e.message : 'Export failed')
@@ -40,50 +35,127 @@ export default function Reports({ report, reportId }: { report: AuditReport; rep
   }
 
   return (
-    <div className="max-w-3xl space-y-6">
-      <h1 className="text-xl font-semibold">Reports</h1>
+    <div>
+      <PageHeader
+        title="Reports"
+        description="Where the review stands, downloads for the report and the dataset, and a re-audit of the corrected labels."
+        next={{ to: '/acceptance', label: 'Acceptance' }}
+      />
 
-      <div className="grid gap-4 sm:grid-cols-3">
-        <Card label="Approved (accepted)" value={approved} cls="text-green-400" />
-        <Card label="Rejected (dismissed)" value={rejected} cls="text-red-400" />
-        <Card label="Pending" value={pending} />
+      <div className="mb-5 grid gap-5 sm:grid-cols-3">
+        <Card>
+          <Stat label="Approved (accepted)" dot="approved" value={approved} />
+        </Card>
+        <Card>
+          <Stat label="Rejected (dismissed)" dot="neutral" value={rejected} />
+        </Card>
+        <Card>
+          <Stat label="Pending" dot="pending" value={pending} />
+        </Card>
       </div>
 
-      <div>
-        <div className="mb-1 text-sm text-zinc-400">Review progress: {reviewedPct}%</div>
-        <div className="h-2 overflow-hidden rounded bg-zinc-800">
-          <div className="h-full bg-indigo-500" style={{ width: `${reviewedPct}%` }} />
+      <Card className="mb-10">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <div className="text-sm text-ink-muted">Review progress</div>
+          <div className="text-sm text-ink-muted tabular">
+            {approved + rejected} of {total} suspected issues decided
+          </div>
         </div>
-      </div>
-
-      <div className="flex gap-3">
-        <a
-          href={exportUrl(reportId, 'json')}
-          className="rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium hover:bg-indigo-500"
-        >
-          Download JSON
-        </a>
-        <a
-          href={exportUrl(reportId, 'csv')}
-          className="rounded-md border border-zinc-700 px-4 py-2 text-sm hover:bg-zinc-800"
-        >
-          Download CSV
-        </a>
-        <button
-          onClick={handleExport}
-          disabled={busy}
-          className="rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium hover:bg-emerald-500 disabled:opacity-50"
-        >
-          {busy ? 'Building ZIP…' : 'Download cleaned dataset'}
-        </button>
-      </div>
-      {exportErr && <div className="text-sm text-red-400">{exportErr}</div>}
-      {exported && (
-        <div className="text-sm text-zinc-400">
-          {exported.filename}: {exported.counts.labels_changed} labels changed,{' '}
-          {exported.counts.quarantined_images} quarantined, {exported.counts.unresolved_issues} unresolved.
+        <div className="num-display mt-2 text-[48px]">
+          {reviewedPct}
+          <span className="text-[26px] text-ink-muted">%</span>
         </div>
-      )}
+        <SegmentBar
+          className="mt-4 h-5"
+          total={total}
+          label={`${approved} approved, ${rejected} rejected, ${pending} pending`}
+          segments={[
+            { value: approved, className: 'bg-st-approved', title: 'Approved' },
+            { value: rejected, className: 'bg-st-neutral', title: 'Rejected' },
+          ]}
+        />
+        <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs text-ink-muted">
+          <span className="inline-flex items-center gap-1.5">
+            <Dot tone="approved" /> Approved
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <Dot tone="neutral" /> Rejected
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="hatch inline-block h-2.5 w-4 rounded-full border border-line" /> Pending (hatched)
+          </span>
+        </div>
+      </Card>
+
+      <section className="mb-10">
+        <h2 className="mb-1 text-xl font-semibold">Export</h2>
+        <p className="mb-4 text-ink-muted">
+          Download the audit report, or a copy of the dataset with your applied fixes. Your original dataset is not
+          changed.
+        </p>
+        <div className="grid gap-5 md:grid-cols-3">
+          <Card className="flex flex-col">
+            <FileJson size={22} className="text-ink-muted" />
+            <div className="mt-3 font-semibold">Report as JSON</div>
+            <p className="mt-1 mb-5 text-sm text-ink-muted">
+              The full audit report with every suspected issue and decision.
+            </p>
+            <a
+              href={exportUrl(reportId, 'json')}
+              onClick={() => markStep(reportId, 'exported')}
+              className={cx(btn.outline, 'mt-auto')}
+            >
+              <Download size={16} /> Download JSON
+            </a>
+          </Card>
+          <Card className="flex flex-col">
+            <FileSpreadsheet size={22} className="text-ink-muted" />
+            <div className="mt-3 font-semibold">Issue list as CSV</div>
+            <p className="mt-1 mb-5 text-sm text-ink-muted">One row per suspected issue, ready for a spreadsheet.</p>
+            <a
+              href={exportUrl(reportId, 'csv')}
+              onClick={() => markStep(reportId, 'exported')}
+              className={cx(btn.outline, 'mt-auto')}
+            >
+              <Download size={16} /> Download CSV
+            </a>
+          </Card>
+          <Card tone="hero" className="flex flex-col">
+            <PackageCheck size={22} className="text-hero-muted" />
+            <div className="mt-3 font-semibold">Cleaned dataset (ZIP)</div>
+            <p className="mt-1 mb-5 text-sm text-hero-muted">
+              YOLO folder with applied fixes and quarantined images moved out.
+            </p>
+            <button onClick={handleExport} disabled={busy} className={cx(btn.lime, 'mt-auto')}>
+              <Download size={16} /> {busy ? 'Building ZIP…' : 'Download cleaned dataset'}
+            </button>
+          </Card>
+        </div>
+        {api.isMock && (
+          <div className="mt-4">
+            <MockNote />
+          </div>
+        )}
+        {exportErr && (
+          <div className="mt-4">
+            <ErrorState
+              title="The dataset export did not finish"
+              hint="Check that the DataLens server is running, then try the download again."
+              detail={exportErr}
+            />
+          </div>
+        )}
+        {exported && (
+          <div className="mt-4 rounded-[18px] bg-card-alt p-4 text-sm">
+            <span className="font-semibold">{exported.filename}</span>
+            <span className="text-ink-muted">
+              : {exported.counts.labels_changed} labels changed, {exported.counts.quarantined_images} quarantined,{' '}
+              {exported.counts.unresolved_issues} unresolved.
+            </span>
+          </div>
+        )}
+      </section>
+
       <BeforeAfter reportId={reportId} />
     </div>
   )
