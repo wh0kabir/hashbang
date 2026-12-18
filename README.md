@@ -142,3 +142,14 @@ AI coding assistants (Claude and AI chat tools) were used during development. Ev
 ## Licence
 
 MIT (see `LICENSE`).
+
+## Changes since Round 1
+
+- **Fix workflow:** preview, apply, undo and a correction log for wrong-class, misplaced-box and missing-label flags; corrupt or invalid files can be quarantined. Fixes live in `runs/<id>/`; the original dataset is never written.
+- **Export:** a cleaned YOLO ZIP with fixes applied, a `quarantine/` folder, `corrections_manifest.json`, `unresolved_issues.csv` and a README. Untouched label files are byte-identical copies.
+- **Audit profile:** allowed classes, minimum box size, empty-label policy and AI confidence. The same photos give different results under different profiles, and each flag says which rule applied.
+- **Re-audit, before/after, independent check and acceptance report.**
+- **Gallery, redesigned UI with light/dark themes, and a read-only static site** when no Python server is available.
+- **Real numbers** (regenerated 19 Dec 2026): coco128 has 128 images and 73 suspected issues. coco128_injected has 140 images and 117 suspected issues; it finds 46 of 58 planted errors (recall 79.3%, precision lower bound 39.3%).
+
+**Limits.** The detector is COCO-pretrained and coco128 is COCO-derived, so these numbers are optimistic. The benchmark uses planted errors, not real-world mistakes. Applying every suggestion blindly fixes 32 of 58 planted errors and makes 61 changes that were not planted, so a reviewer must approve each fix.
