@@ -1,4 +1,5 @@
 import { exportUrl } from '../api'
+import { api } from '../roundTwoApi'
 import type { AuditReport } from '../types'
 
 export default function Reports({ report, reportId }: { report: AuditReport; reportId: string }) {
@@ -21,8 +22,8 @@ export default function Reports({ report, reportId }: { report: AuditReport; rep
       <h1 className="text-xl font-semibold">Reports</h1>
 
       <div className="grid gap-4 sm:grid-cols-3">
-        <Card label="Approved (real mistakes)" value={approved} cls="text-green-400" />
-        <Card label="Rejected (false alarms)" value={rejected} cls="text-red-400" />
+        <Card label="Approved (accepted)" value={approved} cls="text-green-400" />
+        <Card label="Rejected (dismissed)" value={rejected} cls="text-red-400" />
         <Card label="Pending" value={pending} />
       </div>
 
@@ -45,6 +46,12 @@ export default function Reports({ report, reportId }: { report: AuditReport; rep
           className="rounded-md border border-zinc-700 px-4 py-2 text-sm hover:bg-zinc-800"
         >
           Download CSV
+        </a>
+        <a
+          href={api.cleanedDatasetUrl(reportId)}
+          className="rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium hover:bg-emerald-500"
+        >
+          Download cleaned dataset
         </a>
       </div>
     </div>
