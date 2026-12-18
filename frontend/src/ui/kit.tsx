@@ -50,17 +50,21 @@ export function PageHeader({
   description,
   next,
   actions,
+  compact,
 }: {
   title: string
   description: ReactNode
   next?: { to: string; label: string }
   actions?: ReactNode
+  compact?: boolean
 }) {
   return (
-    <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
+    <header className={cx('flex flex-wrap items-end justify-between gap-4', compact ? 'mb-5' : 'mb-8')}>
       <div className="max-w-2xl">
-        <h1 className="text-[34px] leading-tight font-semibold tracking-tight">{title}</h1>
-        <p className="mt-2 text-ink-muted">{description}</p>
+        <h1 className={cx('leading-tight font-semibold tracking-tight', compact ? 'text-[26px]' : 'text-[34px]')}>
+          {title}
+        </h1>
+        <p className={cx('text-ink-muted', compact ? 'mt-1' : 'mt-2')}>{description}</p>
       </div>
       <div className="no-print flex items-center gap-3">
         {actions}

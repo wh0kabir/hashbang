@@ -1,20 +1,11 @@
-import { useEffect, useMemo, useState } from 'react'
-import { imageUrl } from '../api'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { ISSUE_INFO, SAMPLE_PHOTO_NOTE, issueLabel } from '../labels'
 import { api } from '../roundTwoApi'
 import type { FixState } from '../roundTwoTypes'
 import type { AuditReport, BBox, Issue, IssueType, ReviewStatus } from '../types'
-
-const sevStyle: Record<string, string> = {
-  high: 'bg-red-500/15 text-red-400',
-  medium: 'bg-amber-500/15 text-amber-400',
-  low: 'bg-blue-500/15 text-blue-400',
-}
-const statusStyle: Record<string, string> = {
-  pending: 'text-zinc-400',
-  approved: 'text-green-400',
-  rejected: 'text-zinc-500 line-through',
-}
+import DatasetImage from '../ui/DatasetImage'
+import { Chip, EmptyState, PageHeader, ReviewChip, SEV_TONE, btn, cx } from '../ui/kit'
+import { OVERLAY } from '../ui/tokens'
 
 // Used only in mock mode, when the old backend sends no fix fields.
 const MOCK_ACTION: Record<string, string> = {
@@ -40,21 +31,67 @@ function fixText(action: string, issue: Issue) {
   }
 }
 
-function BoxRect({ box, color, dashed }: { box: BBox; color: string; dashed?: boolean }) {
+const pct = (v: number) => `${Math.round(v * 100)}%`
+const fmtBox = (b: BBox | null) => (b ? `x ${pct(b.x1)}–${pct(b.x2)}, y ${pct(b.y1)}–${pct(b.y2)}` : 'No box')
+
+// "Original" vs "Suggested", read straight from the issue fields (display only).
+function fixSides(action: string, issue: Issue): [ReactNode, ReactNode] {
+  switch (action) {
+    case 'add_label':
+      return ['No box drawn', `A "${issue.class_name ?? 'object'}" box where the AI sees it`]
+    case 'change_class':
+      return [issue.class_name ?? 'Unknown class', issue.suggested_class ?? 'AI suggestion']
+    case 'move_box':
+      return [
+        `${issue.class_name ?? 'Box'} at ${fmtBox(issue.bbox)}`,
+        `${issue.class_name ?? 'Box'} at ${fmtBox(issue.suggested_bbox)}`,
+      ]
+    case 'quarantine_image':
+      return ['Image in the dataset', 'Image and label file moved to quarantine']
+    default:
+      return ['—', '—']
+  }
+}
+
+function BoxRect({ box, color, dashed, width = 2 }: { box: BBox; color: string; dashed?: boolean; width?: number }) {
+  const common = {
+    x: box.x1,
+    y: box.y1,
+    width: box.x2 - box.x1,
+    height: box.y2 - box.y1,
+    fill: 'none',
+    vectorEffect: 'non-scaling-stroke' as const,
+  }
   return (
-    <rect
-      x={box.x1}
-      y={box.y1}
-      width={box.x2 - box.x1}
-      height={box.y2 - box.y1}
-      fill="none"
-      stroke={color}
-      strokeWidth={2}
-      strokeDasharray={dashed ? '6 4' : undefined}
-      vectorEffect="non-scaling-stroke"
-    />
+    <>
+      {/* dark halo keeps every box readable on bright and dark photos */}
+      <rect {...common} stroke={OVERLAY.halo} strokeWidth={width + 2.5} />
+      <rect {...common} stroke={color} strokeWidth={width} strokeDasharray={dashed ? '6 4' : undefined} />
+    </>
   )
 }
+
+function Swatch({ color, dashed, label }: { color: string; dashed?: boolean; label: string }) {
+  return (
+    <span className="inline-flex items-center gap-2 text-xs font-medium text-ink">
+      <svg width="22" height="10" aria-hidden>
+        <line x1="1" y1="5" x2="21" y2="5" stroke={OVERLAY.halo} strokeWidth="5" />
+        <line
+          x1="1"
+          y1="5"
+          x2="21"
+          y2="5"
+          stroke={color}
+          strokeWidth="3"
+          strokeDasharray={dashed ? '5 3' : undefined}
+        />
+      </svg>
+      {label}
+    </span>
+  )
+}
+
+const SEV_SHORT: Record<string, string> = { high: 'High', medium: 'Medium', low: 'Low' }
 
 interface Props {
   report: AuditReport
@@ -77,12 +114,14 @@ export default function Review({ report, reportId, setStatus }: Props) {
     return c
   }, [report.issues])
   const [selectedId, setSelectedId] = useState<string | undefined>(sorted[0]?.issue_id)
-  const [failed, setFailed] = useState<Record<string, boolean>>({})
   const [fixOverride, setFixOverride] = useState<Record<string, FixState>>({})
   const [fixBusy, setFixBusy] = useState(false)
   const [fixErr, setFixErr] = useState<string | null>(null)
 
-  const idx = Math.max(0, sorted.findIndex((i) => i.issue_id === selectedId))
+  const idx = Math.max(
+    0,
+    sorted.findIndex((i) => i.issue_id === selectedId),
+  )
   const issue = sorted[idx]
   const image = report.images.find((im) => im.image_id === issue?.image_id)
 
@@ -99,6 +138,11 @@ export default function Review({ report, reportId, setStatus }: Props) {
     setFixErr(null)
   }, [selectedId])
 
+  // Keep the selected card in view when moving with J / K.
+  useEffect(() => {
+    if (issue) document.getElementById(`issue-${issue.issue_id}`)?.scrollIntoView({ block: 'nearest' })
+  }, [issue])
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (!issue) return
@@ -112,38 +156,38 @@ export default function Review({ report, reportId, setStatus }: Props) {
     return () => window.removeEventListener('keydown', onKey)
   })
 
-  const filterBar = (
-    <select
-      value={typeFilter}
-      onChange={(e) => setTypeFilter(e.target.value)}
-      className="w-full border-b border-zinc-800 bg-zinc-900 p-2 text-sm"
-    >
-      <option value="all">All issue types ({report.issues.length})</option>
-      {Object.entries(typeCounts).map(([t, n]) => (
-        <option key={t} value={t}>
-          {issueLabel(t)} ({n})
-        </option>
-      ))}
-    </select>
+  const header = (
+    <PageHeader
+      compact
+      title="Review"
+      description="Go through suspected issues by priority: compare the human label with the AI, then approve, reject or apply the suggested fix."
+      next={{ to: '/gallery', label: 'Gallery' }}
+    />
   )
 
-  if (!issue) return <div className="text-zinc-400">No issues to review.</div>
+  if (!issue)
+    return (
+      <div>
+        {header}
+        <EmptyState title="No suspected issues to review">
+          This report has no issues flagged, so there is nothing to decide. Head to Reports to export it.
+        </EmptyState>
+      </div>
+    )
 
   const related = issue.related_image_id
     ? report.images.find((im) => im.image_id === issue.related_image_id)
     : undefined
 
   const fixAction: string | null =
-    issue.fixable === false ? null : issue.fix_action ?? (api.isMock ? MOCK_ACTION[issue.type] ?? null : null)
+    issue.fixable === false ? null : (issue.fix_action ?? (api.isMock ? (MOCK_ACTION[issue.type] ?? null) : null))
 
   const doFix = async (kind: 'apply' | 'undo') => {
     setFixBusy(true)
     setFixErr(null)
     try {
       const r =
-        kind === 'apply'
-          ? await api.applyFix(reportId, issue.issue_id)
-          : await api.undoFix(reportId, issue.issue_id)
+        kind === 'apply' ? await api.applyFix(reportId, issue.issue_id) : await api.undoFix(reportId, issue.issue_id)
       setFixOverride((f) => ({ ...f, [issue.issue_id]: r.fix_status }))
       if (kind === 'apply') setStatus(issue.issue_id, 'approved')
     } catch (e) {
@@ -153,199 +197,242 @@ export default function Review({ report, reportId, setStatus }: Props) {
     }
   }
 
+  const tier = (issue as Issue & { confidence_tier?: string | null }).confidence_tier
+  const [origSide, suggSide] = fixAction ? fixSides(fixAction, issue) : ['', '']
+  const decided = report.issues.filter((i) => i.review_status !== 'pending').length
+
   return (
-    <div className="grid h-[calc(100vh-6.5rem)] grid-cols-[320px_1fr_320px] gap-4">
-      {/* Left: ranked list */}
-      <div className="overflow-auto rounded-lg border border-zinc-800 bg-zinc-900/50">
-        <div className="sticky top-0 z-10">{filterBar}</div>
-        {sorted.map((i) => (
-          <button
-            key={i.issue_id}
-            onClick={() => setSelectedId(i.issue_id)}
-            className={`block w-full border-b border-zinc-800 p-3 text-left text-sm ${
-              i.issue_id === issue.issue_id ? 'bg-zinc-800' : 'hover:bg-zinc-900'
-            }`}
-          >
-            <div className="flex items-center justify-between">
-              <span className="font-medium">{i.issue_id}</span>
-              <span className={`rounded px-1.5 py-0.5 text-xs ${sevStyle[i.severity]}`}>
-                {i.severity}
-              </span>
+    <div>
+      {header}
+      <div className="grid h-[calc(100vh-214px)] min-h-[500px] grid-cols-[230px_minmax(0,1fr)_290px] gap-4 min-[1400px]:grid-cols-[280px_minmax(0,1fr)_340px] min-[1400px]:gap-5">
+        {/* Left: ranked list */}
+        <section aria-label="Suspected issues" className="flex min-h-0 flex-col rounded-[24px] bg-card shadow-card">
+          <div className="border-b border-line p-3">
+            <select
+              value={typeFilter}
+              onChange={(e) => setTypeFilter(e.target.value)}
+              aria-label="Filter by issue type"
+              className="w-full rounded-full border border-line bg-card-alt px-4 py-2 text-sm font-semibold text-ink"
+            >
+              <option value="all">All issue types ({report.issues.length})</option>
+              {Object.entries(typeCounts).map(([t, n]) => (
+                <option key={t} value={t}>
+                  {issueLabel(t)} ({n})
+                </option>
+              ))}
+            </select>
+            <div className="mt-2 px-2 text-xs text-ink-muted tabular">
+              {sorted.length} shown · {decided} of {report.issues.length} decided · highest priority first
             </div>
-            <div className="mt-1 text-xs text-zinc-300">
-              {issueLabel(i.type)}
-              {i.class_name && <span className="text-zinc-500"> · {i.class_name}</span>}
-            </div>
-            <div className={`mt-1 text-xs ${statusStyle[i.review_status]}`}>
-              {i.review_status} · priority {i.priority_score.toFixed(2)}
-              {fixStateOf(i) === 'applied' && <span className="text-cyan-400"> · fixed</span>}
-            </div>
-          </button>
-        ))}
-      </div>
-
-      {/* Middle: photo with boxes */}
-      <div className="flex flex-col items-center overflow-auto rounded-lg border border-zinc-800 bg-zinc-900/50 p-4">
-        {image ? (
-          <>
-            <div className="relative inline-block max-w-full">
-              {!failed[image.image_id] ? (
-                <img
-                  src={imageUrl(reportId, image.path)}
-                  alt={image.path}
-                  className="block max-h-[65vh] max-w-full rounded"
-                  onError={() => setFailed((f) => ({ ...f, [image.image_id]: true }))}
-                />
-              ) : (
-                <div className="flex aspect-[4/3] w-[480px] max-w-full items-center justify-center rounded bg-zinc-800 text-sm text-zinc-500">
-                  Photo not available
-                </div>
-              )}
-              <svg
-                className="absolute inset-0 h-full w-full"
-                viewBox="0 0 1 1"
-                preserveAspectRatio="none"
-              >
-                {image.annotations.map((a, n) => (
-                  <BoxRect key={`a${n}`} box={a.bbox} color="#22c55e" />
-                ))}
-                {image.predictions.map((p, n) => (
-                  <BoxRect key={`p${n}`} box={p.bbox} color="#f97316" dashed />
-                ))}
-                {issue.bbox && <BoxRect box={issue.bbox} color="#ef4444" />}
-                {fixAction && issue.suggested_bbox && (
-                  <BoxRect box={issue.suggested_bbox} color="#22d3ee" dashed={!applied} />
-                )}
-              </svg>
-            </div>
-            <div className="mt-3 flex flex-wrap justify-center gap-4 text-xs">
-              <span className="text-green-400">Green: human label</span>
-              <span className="text-orange-400">Orange: AI detection</span>
-              <span className="text-red-400">Red: the problem</span>
-              {fixAction && issue.suggested_bbox && (
-                <span className="text-cyan-400">Cyan: suggested fix</span>
-              )}
-            </div>
-            <div className="mt-1 text-xs text-zinc-500">{image.path}</div>
-            <div className="mt-2 max-w-xl text-center text-xs text-amber-300/80">{SAMPLE_PHOTO_NOTE}</div>
-          </>
-        ) : (
-          <div className="text-zinc-500">Image record not found.</div>
-        )}
-      </div>
-
-      {/* Right: details and buttons */}
-      <div className="flex flex-col gap-4 overflow-auto rounded-lg border border-zinc-800 bg-zinc-900/50 p-4">
-        <div>
-          <div className="text-xs text-zinc-400">Suspected issue</div>
-          <div className="text-lg font-semibold">{issueLabel(issue.type)}</div>
-          <div className="text-xs text-zinc-500">
-            {ISSUE_INFO[issue.type as IssueType]?.source === 'AI' ? 'Found by the AI detector' : 'Found by a rule check'}
-            {' - '}
-            {ISSUE_INFO[issue.type as IssueType]?.what}
           </div>
-        </div>
-        <p className="text-sm text-zinc-300">{issue.message}</p>
-        <div className="text-sm text-zinc-400">
-          Severity: {issue.severity}
-          <br />
-          Priority: {issue.priority_score.toFixed(2)}
-          {issue.confidence != null && (
-            <>
-              <br />
-              AI confidence: {(issue.confidence * 100).toFixed(0)}%
-            </>
-          )}
-          {issue.class_name && (
-            <>
-              <br />
-              Label: {issue.class_name}
-            </>
-          )}
-          {issue.suggested_class && (
-            <>
-              <br />
-              AI suggests: {issue.suggested_class}
-            </>
-          )}
-          {issue.rule_applied && (
-            <>
-              <br />
-              Rule: {issue.rule_applied}
-            </>
-          )}
-          {related && (
-            <>
-              <br />
-              Related photo: {related.path}
-            </>
-          )}
-          <br />
-          Status:{' '}
-          <span className={statusStyle[issue.review_status]}>{issue.review_status}</span>
-        </div>
-
-        {/* Fix panel */}
-        {fixAction ? (
-          <div className="rounded-md border border-zinc-700 p-3 text-sm">
-            <div className="text-xs text-zinc-400">Suggested fix</div>
-            <div className="mt-1 text-zinc-200">{fixText(fixAction, issue)}</div>
-            {applied ? (
-              <div className="mt-3 flex items-center justify-between">
-                <span className="rounded bg-cyan-500/15 px-2 py-1 text-xs text-cyan-400">
-                  Fix applied
-                </span>
+          <div className="min-h-0 flex-1 space-y-1.5 overflow-auto p-2">
+            {sorted.map((i) => {
+              const sel = i.issue_id === issue.issue_id
+              return (
                 <button
-                  onClick={() => doFix('undo')}
-                  disabled={fixBusy}
-                  className="rounded-md border border-zinc-600 px-3 py-1.5 text-xs hover:bg-zinc-800 disabled:opacity-50"
+                  key={i.issue_id}
+                  id={`issue-${i.issue_id}`}
+                  onClick={() => setSelectedId(i.issue_id)}
+                  aria-current={sel ? 'true' : undefined}
+                  className={cx(
+                    'block w-full rounded-[16px] p-3 text-left transition-colors',
+                    sel ? 'bg-card-alt ring-2 ring-ink' : 'hover:bg-card-alt',
+                  )}
                 >
-                  {fixBusy ? 'Undoing…' : 'Undo fix'}
+                  <div className="flex items-start justify-between gap-2">
+                    <span
+                      className={cx(
+                        'text-sm font-semibold',
+                        i.review_status === 'rejected' && 'text-ink-muted line-through',
+                      )}
+                    >
+                      {issueLabel(i.type)}
+                    </span>
+                    <span className="shrink-0 text-[11px] text-ink-muted tabular">{i.priority_score.toFixed(2)}</span>
+                  </div>
+                  <div className="mt-0.5 truncate text-xs text-ink-muted">
+                    {i.issue_id}
+                    {i.class_name && ` · ${i.class_name}`}
+                  </div>
+                  <div className="mt-2 flex flex-wrap gap-1">
+                    <ReviewChip status={i.review_status} />
+                    <Chip tone={SEV_TONE[i.severity] ?? 'plain'}>{SEV_SHORT[i.severity] ?? i.severity}</Chip>
+                    {fixStateOf(i) === 'applied' && <Chip tone="corrected">Fixed</Chip>}
+                  </div>
                 </button>
+              )
+            })}
+          </div>
+        </section>
+
+        {/* Middle: photo with boxes */}
+        <section aria-label="Photo" className="flex min-h-0 min-w-0 flex-col rounded-[24px] bg-card p-5 shadow-card">
+          {image ? (
+            <>
+              <div className="flex min-h-0 flex-1 items-center justify-center rounded-[20px] bg-card-alt p-3">
+                <DatasetImage
+                  reportId={reportId}
+                  path={image.path}
+                  imgClassName="max-h-[calc(100vh-380px)] min-h-[200px] max-w-full rounded-[14px] object-contain"
+                  frameClassName="aspect-[4/3] w-full max-w-[520px]"
+                  overlay={
+                    <svg
+                      className="pointer-events-none absolute inset-0 h-full w-full"
+                      viewBox="0 0 1 1"
+                      preserveAspectRatio="none"
+                    >
+                      {image.annotations.map((a, n) => (
+                        <BoxRect key={`a${n}`} box={a.bbox} color={OVERLAY.label} />
+                      ))}
+                      {image.predictions.map((p, n) => (
+                        <BoxRect key={`p${n}`} box={p.bbox} color={OVERLAY.ai} dashed />
+                      ))}
+                      {issue.bbox && <BoxRect box={issue.bbox} color={OVERLAY.problem} width={3} />}
+                      {fixAction && issue.suggested_bbox && (
+                        <BoxRect box={issue.suggested_bbox} color={OVERLAY.suggested} dashed={!applied} />
+                      )}
+                    </svg>
+                  }
+                />
+              </div>
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+                <Swatch color={OVERLAY.label} label="Green: human label" />
+                <Swatch color={OVERLAY.ai} dashed label="Orange: AI detection" />
+                <Swatch color={OVERLAY.problem} label="Red: the problem" />
+                {fixAction && issue.suggested_bbox && (
+                  <Swatch color={OVERLAY.suggested} dashed label="Cyan: suggested fix" />
+                )}
+              </div>
+              <div className="mt-2 truncate text-center text-xs text-ink-muted" title={image.path}>
+                {image.path}
+              </div>
+              <div className="mx-auto mt-1 max-w-xl text-center text-xs text-ink-muted">{SAMPLE_PHOTO_NOTE}</div>
+            </>
+          ) : (
+            <EmptyState title="Image record not found">
+              This issue points to a photo that is not in the report. Skip it with J, or reject it.
+            </EmptyState>
+          )}
+        </section>
+
+        {/* Right: details and buttons */}
+        <section aria-label="Decision" className="flex min-h-0 flex-col rounded-[24px] bg-card shadow-card">
+          <div className="min-h-0 flex-1 overflow-auto p-5 pb-3">
+            <div className="text-xs font-semibold tracking-[0.08em] text-ink-muted uppercase">Suspected issue</div>
+            <h2 className="mt-1 text-xl font-semibold">{issueLabel(issue.type)}</h2>
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              <ReviewChip status={issue.review_status} />
+              <Chip tone={SEV_TONE[issue.severity] ?? 'plain'}>
+                {SEV_SHORT[issue.severity] ?? issue.severity} severity
+              </Chip>
+              {tier === 'high' && <Chip tone="blue">High confidence</Chip>}
+              {tier === 'review' && <Chip tone="plain">Needs review</Chip>}
+            </div>
+            <p className="mt-3 text-xs text-ink-muted">
+              {ISSUE_INFO[issue.type as IssueType]?.source === 'AI'
+                ? 'Found by the AI detector'
+                : 'Found by a rule check'}
+              {' · '}
+              {ISSUE_INFO[issue.type as IssueType]?.what}
+            </p>
+            <p className="mt-3 text-sm">{issue.message}</p>
+
+            <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 border-t border-line pt-4 text-sm">
+              <dt className="text-ink-muted">Priority</dt>
+              <dd className="text-right tabular">{issue.priority_score.toFixed(2)}</dd>
+              {issue.confidence != null && (
+                <>
+                  <dt className="text-ink-muted">AI confidence</dt>
+                  <dd className="text-right tabular">{(issue.confidence * 100).toFixed(0)}%</dd>
+                </>
+              )}
+              {issue.class_name && (
+                <>
+                  <dt className="text-ink-muted">Label</dt>
+                  <dd className="text-right">{issue.class_name}</dd>
+                </>
+              )}
+              {issue.suggested_class && (
+                <>
+                  <dt className="text-ink-muted">AI suggests</dt>
+                  <dd className="text-right">{issue.suggested_class}</dd>
+                </>
+              )}
+              {issue.rule_applied && (
+                <>
+                  <dt className="text-ink-muted">Rule</dt>
+                  <dd className="text-right break-words">{issue.rule_applied}</dd>
+                </>
+              )}
+              {related && (
+                <>
+                  <dt className="text-ink-muted">Related photo</dt>
+                  <dd className="text-right break-all">{related.path}</dd>
+                </>
+              )}
+            </dl>
+
+            {/* Fix panel */}
+            {fixAction ? (
+              <div className="mt-4 rounded-[18px] bg-card-alt p-4 text-sm">
+                <div className="text-xs font-semibold tracking-[0.06em] text-ink-muted uppercase">Suggested fix</div>
+                <div className="mt-1 font-medium">{fixText(fixAction, issue)}</div>
+                <div className="mt-3 grid grid-cols-2 gap-2">
+                  <div className="rounded-[14px] bg-card p-3">
+                    <div className="text-[11px] font-semibold text-ink-muted uppercase">Original</div>
+                    <div className="mt-1 text-xs break-words">{origSide}</div>
+                  </div>
+                  <div className="rounded-[14px] bg-card p-3 ring-1 ring-st-corrected">
+                    <div className="text-[11px] font-semibold text-ink-muted uppercase">Suggested</div>
+                    <div className="mt-1 text-xs break-words">{suggSide}</div>
+                  </div>
+                </div>
+                {applied ? (
+                  <div className="mt-3 flex items-center justify-between gap-2">
+                    <Chip tone="corrected">Fix applied</Chip>
+                    <button onClick={() => doFix('undo')} disabled={fixBusy} className={cx(btn.outline, btn.small)}>
+                      {fixBusy ? 'Undoing…' : 'Undo fix'}
+                    </button>
+                  </div>
+                ) : (
+                  <button onClick={() => doFix('apply')} disabled={fixBusy} className={cx(btn.lime, 'mt-3 w-full')}>
+                    {fixBusy ? 'Applying…' : 'Apply fix'}
+                  </button>
+                )}
+                <div className="mt-2 text-xs text-ink-muted">
+                  Applying marks this issue approved. Your original dataset is not changed.
+                </div>
+                {fixErr && <div className="mt-2 text-xs font-medium text-danger-ink">{fixErr}</div>}
               </div>
             ) : (
-              <button
-                onClick={() => doFix('apply')}
-                disabled={fixBusy}
-                className="mt-3 w-full rounded-md bg-cyan-600 py-2 text-sm font-medium hover:bg-cyan-500 disabled:opacity-50"
-              >
-                {fixBusy ? 'Applying…' : 'Apply fix'}
-              </button>
+              <div className="mt-4 rounded-[18px] border border-dashed border-line p-4 text-xs text-ink-muted">
+                No automatic fix for this issue type. It stays unresolved unless you handle it manually.
+              </div>
             )}
-            <div className="mt-2 text-xs text-zinc-500">
-              Applying marks this issue approved. Your original dataset is not changed.
+          </div>
+          <div className="flex flex-col gap-2 border-t border-line p-4">
+            <button onClick={() => setStatus(issue.issue_id, 'approved')} className={btn.primary}>
+              Approve: confirm issue (A)
+            </button>
+            <button
+              onClick={() => setStatus(issue.issue_id, 'rejected')}
+              disabled={applied}
+              className={btn.outline}
+            >
+              {applied ? 'Undo the fix to reject' : 'Reject: false alarm (R)'}
+            </button>
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs text-ink-muted">Keys: A approve · R reject · J next · K previous</span>
+              <button
+                onClick={() => setStatus(issue.issue_id, 'pending')}
+                disabled={applied}
+                className={cx(btn.ghost, btn.small, 'shrink-0')}
+              >
+                Reset
+              </button>
             </div>
-            {fixErr && <div className="mt-2 text-xs text-red-400">{fixErr}</div>}
           </div>
-        ) : (
-          <div className="rounded-md border border-zinc-800 p-3 text-xs text-zinc-500">
-            No automatic fix for this issue type. It stays unresolved unless you handle it manually.
-          </div>
-        )}
-
-        <div className="mt-auto flex flex-col gap-2">
-          <button
-            onClick={() => setStatus(issue.issue_id, 'approved')}
-            className="rounded-md bg-green-600 py-2 text-sm font-medium hover:bg-green-500"
-          >
-            Approve: confirm issue (A)
-          </button>
-          <button
-            onClick={() => setStatus(issue.issue_id, 'rejected')}
-            disabled={applied}
-            className="rounded-md bg-red-600 py-2 text-sm font-medium hover:bg-red-500 disabled:opacity-40"
-          >
-            {applied ? 'Undo the fix to reject' : 'Reject: false alarm (R)'}
-          </button>
-          <button
-            onClick={() => setStatus(issue.issue_id, 'pending')}
-            disabled={applied}
-            className="rounded-md border border-zinc-700 py-2 text-sm hover:bg-zinc-800 disabled:opacity-40"
-          >
-            Reset
-          </button>
-          <div className="text-center text-xs text-zinc-500">Keys: A approve · R reject · J next · K previous</div>
-        </div>
+        </section>
       </div>
     </div>
   )
