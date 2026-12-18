@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { getJob, listDatasets, startAudit } from '../api'
+import { api } from '../roundTwoApi'
+import ProfileForm, { DEFAULT_PROFILE } from '../components/ProfileForm'
+import type { AuditProfile } from '../roundTwoTypes'
 import type { DatasetListItem, ReportListItem } from '../types'
 
 interface Props {
@@ -19,6 +22,9 @@ export default function Dashboard({ reports, activeId, openReport, refresh }: Pr
   const [progress, setProgress] = useState(0)
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
+  const [customise, setCustomise] = useState(false)
+  const [profile, setProfile] = useState<AuditProfile>(DEFAULT_PROFILE)
+  const classNames = datasets.find((d) => d.path === path)?.class_names ?? []
 
   useEffect(() => {
     listDatasets()
@@ -35,7 +41,9 @@ export default function Dashboard({ reports, activeId, openReport, refresh }: Pr
     setProgress(0)
     setMessage('Starting...')
     try {
-      const { job_id } = await startAudit(path, useAi)
+      const { job_id } = customise
+        ? await api.startAuditWithProfile(path, useAi, profile)
+        : await startAudit(path, useAi)
       for (;;) {
         await new Promise((r) => setTimeout(r, 1000))
         const job = await getJob(job_id)
@@ -67,7 +75,10 @@ export default function Dashboard({ reports, activeId, openReport, refresh }: Pr
           <label className="mb-1 block text-sm text-zinc-400">Dataset</label>
           <select
             value={path}
-            onChange={(e) => setPath(e.target.value)}
+            onChange={(e) => {
+              setPath(e.target.value)
+              setProfile((p) => ({ ...p, allowed_classes: null }))
+            }}
             disabled={running || datasets.length === 0}
             className="w-full rounded-md border border-zinc-700 bg-zinc-900 p-2 text-sm"
           >
@@ -89,6 +100,19 @@ export default function Dashboard({ reports, activeId, openReport, refresh }: Pr
           />
           Include AI checks
         </label>
+
+        <label className="flex items-center gap-2 text-sm">
+          <input
+            type="checkbox"
+            checked={customise}
+            onChange={(e) => setCustomise(e.target.checked)}
+            disabled={running}
+          />
+          Customise audit rules (profile)
+        </label>
+        {customise && (
+          <ProfileForm profile={profile} onChange={setProfile} classNames={classNames} disabled={running} />
+        )}
 
         <button
           onClick={run}

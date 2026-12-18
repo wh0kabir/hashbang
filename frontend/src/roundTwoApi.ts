@@ -68,4 +68,6 @@ export const api = {
     USE_MOCK ? Promise.resolve(mockGallery) : http<GalleryResponse>(`/reports/${id}/gallery${query}`),
 
   defaultProfile: () => http<AuditProfile>('/profile/default'),
+  startAuditWithProfile: (dataset_path: string, use_ai: boolean, profile: AuditProfile) =>
+    http<{ job_id: string }>('/audit', post({ dataset_path, use_ai, profile })),
 }
