@@ -1,23 +1,68 @@
-export type FixStatus = 'flagged' | 'approved' | 'applied' | 'rejected';
-export type GalleryBucket = 'unflagged' | 'pending' | 'confirmed' | 'corrected' | 'quarantined';
+export interface BBox { x1: number; y1: number; x2: number; y2: number }
 
-export interface GalleryItem {
-  imageId: string;
-  bucket: GalleryBucket;
-  issueCount: number;
+export type ReviewStatus = 'pending' | 'approved' | 'rejected'
+export type FixState = 'none' | 'applied'
+export type ImageStatus = 'quarantined' | 'pending' | 'corrected' | 'confirmed' | 'no_issues_flagged'
+
+export const STATUS_LABEL: Record<ImageStatus, string> = {
+  no_issues_flagged: 'No issues flagged',
+  pending: 'Pending',
+  confirmed: 'Approved',
+  corrected: 'Corrected',
+  quarantined: 'Quarantined',
 }
 
-export interface Fix {
-  issueId: string;
-  status: FixStatus;
-  original: { cls: string; x: number; y: number; w: number; h: number } | null;
-  suggested: { cls: string; x: number; y: number; w: number; h: number } | null;
+export interface StatusCounts { pending: number; approved: number; rejected: number; applied: number }
+
+export interface GalleryItem {
+  image_id: string; path: string; thumb_url: string
+  width: number; height: number
+  status: ImageStatus; counts: StatusCounts
+  issue_types: string[]; top_priority: number
+}
+export interface GalleryResponse {
+  total: number; limit: number; offset: number
+  counts_by_status: Record<ImageStatus, number>
+  items: GalleryItem[]
+}
+
+export interface FixSide { class_name: string; line_no?: number; bbox?: BBox }
+export interface FixPreview {
+  issue_id: string; fixable: boolean; action: string | null
+  fix_status: FixState
+  original: FixSide | null; suggested: FixSide | null
+  reason_if_not_fixable: string | null
+}
+export interface ApplyResult {
+  issue_id: string; fix_status: FixState; review_status: ReviewStatus
+  already_applied: boolean; change_id: string; action: string
+  original: FixSide | null; suggested: FixSide | null; image_status: ImageStatus
+}
+export interface UndoResult {
+  issue_id: string; fix_status: FixState; review_status: ReviewStatus
+  change_id: string; image_status: ImageStatus
+}
+export interface ChangeItem {
+  change_id: string; issue_id: string; image_id: string; action: string
+  original: FixSide | null; suggested: FixSide | null
+  applied_at: string; undone_at: string | null
 }
 
 export interface AuditProfile {
-  allowedClasses: string[];
-  minBoxPx: number;
-  emptyLabelsValid: boolean;
-  duplicatePolicy: 'flag' | 'ignore';
-  confidence: number;
+  name: string
+  allowed_classes: string[] | null
+  min_box_pixels: number
+  empty_label_policy: 'flag' | 'allow'
+  ai_confidence: number
+}
+
+export type ExportMode = 'corrected' | 'clean_only'
+export interface ExportResult {
+  export_id: string; filename: string; size_bytes: number
+  created_at: string; mode: ExportMode
+  counts: {
+    images_in_zip: number; labels_changed: number; quarantined_images: number
+    unresolved_issues: number; images_excluded: number
+  }
+  download_url: string
 }

@@ -1,5 +1,7 @@
+import { useState } from 'react'
 import { exportUrl } from '../api'
 import { api } from '../roundTwoApi'
+import type { ExportResult } from '../roundTwoTypes'
 import type { AuditReport } from '../types'
 
 export default function Reports({ report, reportId }: { report: AuditReport; reportId: string }) {
@@ -9,6 +11,23 @@ export default function Reports({ report, reportId }: { report: AuditReport; rep
   const rejected = count('rejected')
   const pending = count('pending')
   const reviewedPct = total ? Math.round(((approved + rejected) / total) * 100) : 0
+  const [busy, setBusy] = useState(false)
+  const [exported, setExported] = useState<ExportResult | null>(null)
+  const [exportErr, setExportErr] = useState<string | null>(null)
+
+  async function handleExport() {
+    setBusy(true)
+    setExportErr(null)
+    try {
+      const r = await api.exportDataset(reportId, 'corrected')
+      setExported(r)
+      if (!api.isMock) window.location.assign(r.download_url)
+    } catch (e) {
+      setExportErr(e instanceof Error ? e.message : 'Export failed')
+    } finally {
+      setBusy(false)
+    }
+  }
 
   const Card = ({ label, value, cls }: { label: string; value: number; cls?: string }) => (
     <div className="rounded-lg border border-zinc-800 bg-zinc-900/50 p-4">
@@ -47,13 +66,21 @@ export default function Reports({ report, reportId }: { report: AuditReport; rep
         >
           Download CSV
         </a>
-        <a
-          href={api.cleanedDatasetUrl(reportId)}
-          className="rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium hover:bg-emerald-500"
+        <button
+          onClick={handleExport}
+          disabled={busy}
+          className="rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium hover:bg-emerald-500 disabled:opacity-50"
         >
-          Download cleaned dataset
-        </a>
+          {busy ? 'Building ZIP…' : 'Download cleaned dataset'}
+        </button>
       </div>
+      {exportErr && <div className="text-sm text-red-400">{exportErr}</div>}
+      {exported && (
+        <div className="text-sm text-zinc-400">
+          {exported.filename}: {exported.counts.labels_changed} labels changed,{' '}
+          {exported.counts.quarantined_images} quarantined, {exported.counts.unresolved_issues} unresolved.
+        </div>
+      )}
     </div>
   )
 }
