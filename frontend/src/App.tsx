@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useState } from 'react'
 import { NavLink, Route, Routes } from 'react-router-dom'
-import { BarChart3, FileText, LayoutDashboard, ScanSearch } from 'lucide-react'
+import { BarChart3, ClipboardCheck, FileText, Images, LayoutDashboard, ScanSearch } from 'lucide-react'
 import { getReport, listReports, setReview } from './api'
 import type { AuditReport, ReportListItem, ReviewStatus } from './types'
 import Dashboard from './pages/Dashboard.tsx'
+import Acceptance from './pages/Acceptance.tsx'
+import Gallery from './pages/Gallery.tsx'
 import Overview from './pages/Overview.tsx'
 import Review from './pages/Review.tsx'
 import Reports from './pages/Reports.tsx'
@@ -12,7 +14,9 @@ const nav = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/overview', label: 'Overview', icon: BarChart3 },
   { to: '/review', label: 'Review', icon: ScanSearch },
+  { to: '/gallery', label: 'Gallery', icon: Images },
   { to: '/reports', label: 'Reports', icon: FileText },
+  { to: '/acceptance', label: 'Acceptance', icon: ClipboardCheck },
 ]
 
 function NoReport() {
@@ -150,6 +154,14 @@ export default function App() {
                   <NoReport />
                 )
               }
+            />
+            <Route
+              path="/gallery"
+              element={report && reportId ? <Gallery report={report} reportId={reportId} /> : <NoReport />}
+            />
+            <Route
+              path="/acceptance"
+              element={report && reportId ? <Acceptance reportId={reportId} /> : <NoReport />}
             />
             <Route
               path="/reports"

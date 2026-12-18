@@ -44,6 +44,10 @@ export interface Issue {
   related_image_id: string | null;
   message: string;
   review_status: ReviewStatus;
+  fixable?: boolean;
+  fix_action?: "add_label" | "change_class" | "move_box" | "quarantine_image" | null;
+  fix_status?: "none" | "applied";
+  rule_applied?: string | null;
 }
 
 export interface DatasetInfo {
@@ -67,7 +71,7 @@ export interface ReportListItem {
   id: string; name: string; created_at: string; total_images: number;
   flagged_images: number; total_issues: number; quality_score: number; is_mock: boolean;
 }
-export interface DatasetListItem { path: string; name: string; num_images: number }
+export interface DatasetListItem { path: string; name: string; num_images: number; class_names?: string[] }
 export interface Job {
   job_id: string; status: "queued" | "running" | "done" | "error";
   progress: number; message: string; report_id: string | null;
