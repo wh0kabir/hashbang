@@ -135,6 +135,8 @@ def test_error_codes(env):
     assert r.status_code == 400 and r.json()["detail"]["code"] == "bad_request"
     r = client.get(f"/api/reports/{rid}/compare")
     assert r.status_code == 404 and r.json()["detail"]["code"] == "no_reaudit_yet"
+    r = client.get(f"/api/reports/{rid}/compare?if_exists=1")
+    assert r.status_code == 200 and r.json() is None
 
 
 def test_source_changed(env):

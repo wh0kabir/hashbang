@@ -352,7 +352,7 @@ Empty body. Audits the *corrected* dataset (what export would produce) with the 
 
 ### `GET /api/reports/{id}/compare`
 
-`{id}` is the *original* audit. `404 no_reaudit_yet` until a re-audit has finished.
+`{id}` is the *original* audit. `404 no_reaudit_yet` until a re-audit has finished. Add `?if_exists=1` to get `200 null` instead (lets the page check quietly, without a 404 in the browser console).
 
 ```json
 {

@@ -23,8 +23,9 @@ export default function BeforeAfter({ reportId }: { reportId: string }) {
   // Load an earlier re-audit if one exists (a 404 here is normal, so ignore errors).
   useEffect(() => {
     if (api.isMock) return
-    Promise.all([api.compare(reportId), api.verification(reportId)])
+    Promise.all([api.compareIfAny(reportId), api.verification(reportId)])
       .then(([c, v]) => {
+        if (!c) return
         setCmp(c)
         setVer(v)
         markStep(reportId, 'reaudited')

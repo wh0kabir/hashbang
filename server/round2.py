@@ -21,7 +21,7 @@ from pathlib import Path
 from typing import Literal, Optional
 
 import yaml
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
@@ -418,8 +418,15 @@ def _compare(report_id: str) -> dict:
 
 
 @router.get("/reports/{report_id}/compare")
-def compare(report_id: str):
-    return _compare(report_id)
+def compare(report_id: str, if_exists: bool = False):
+    """404 no_reaudit_yet before a re-audit, as in the contract. With ?if_exists=1 that case is a
+    200 with null instead, so the page can ask "is there one?" without a red 404 in the console."""
+    try:
+        return _compare(report_id)
+    except HTTPException as e:
+        if if_exists and isinstance(e.detail, dict) and e.detail.get("code") == "no_reaudit_yet":
+            return None
+        raise
 
 
 GT_PATH = core.ROOT / "benchmarks" / "ground_truth.json"

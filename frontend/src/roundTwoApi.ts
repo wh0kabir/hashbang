@@ -125,6 +125,9 @@ export const api = {
   reaudit: (id: string) => http<{ job_id: string }>(`/reports/${id}/reaudit`, post()),
   compare: (id: string) =>
     USE_MOCK ? Promise.resolve(mockCompare) : http<CompareResponse>(`/reports/${id}/compare`),
+  // null (not a 404) when no re-audit exists yet: for loading an earlier re-audit quietly
+  compareIfAny: (id: string) =>
+    USE_MOCK ? Promise.resolve(mockCompare) : http<CompareResponse | null>(`/reports/${id}/compare?if_exists=1`),
   verification: (id: string) =>
     USE_MOCK ? Promise.resolve(mockVerification) : http<Verification>(`/reports/${id}/verification`),
   acceptance: (id: string) =>
