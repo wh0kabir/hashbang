@@ -3,6 +3,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
+
 from ai_engine.detector import CorruptImageError
 from ai_engine.verify import VerifyConfig, verify_images
 from shared.schema import (
@@ -49,6 +51,37 @@ def _img(name: str, anns: list[Annotation] | None = None, *, width: int | None =
         height=height,
         annotations=anns or [],
     )
+
+
+@pytest.mark.parametrize("edge,value", [
+    ("x1", -0.0000005), ("y1", -0.001), ("x2", 1.001), ("y2", 1.0000005),
+])
+def test_rounded_edge_matches_without_modifying_source(edge, value):
+    box = BBox(x1=0, y1=0, x2=1, y2=1)
+    original = box.model_copy(update={edge: value})
+    rec = _img("a.jpg", [Annotation(class_id=0, class_name="person", bbox=original)])
+    det = FakeDetector({"a.jpg": [("person", 0.92, box)]})
+    assert verify_images(".", [rec], CLASSES, detector=det)[0] == []
+    assert getattr(rec.annotations[0].bbox, edge) == value
+
+
+@pytest.mark.parametrize("left,right", [(-0.0011, 1), (0, 1.0011), (0.5, 0.5), (0.8, 0.2)])
+def test_invalid_extent_cannot_explain_a_detection(left, right):
+    ann = Annotation(class_id=0, class_name="person", bbox=BBox(x1=left, y1=0, x2=right, y2=1))
+    det = FakeDetector({"a.jpg": [("person", 0.92, BBox(x1=0, y1=0, x2=1, y2=1))]})
+    issues, _ = verify_images(".", [_img("a.jpg", [ann])], CLASSES, detector=det)
+    assert [i.type for i in issues] == [IssueType.MISSING_ANNOTATION]
+
+
+def test_partial_overlap_with_other_class_does_not_hide_missing_label():
+    person = BBox(x1=0, y1=0, x2=0.6, y2=1)
+    dog = BBox(x1=0.4, y1=0, x2=1, y2=1)
+    rec = _img("a.jpg", [Annotation(class_id=0, class_name="person", bbox=person)])
+    det = FakeDetector({"a.jpg": [("person", 0.99, person), ("dog", 0.91, dog), ("dog", 0.8, dog)]})
+    issues, _ = verify_images(".", [rec], CLASSES, detector=det)
+    assert [(i.type, i.class_name, i.bbox) for i in issues] == [
+        (IssueType.MISSING_ANNOTATION, "dog", dog)
+    ]
 
 
 def test_missing_annotation_and_empty_annotations():

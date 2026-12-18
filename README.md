@@ -84,14 +84,14 @@ Real run on `coco128_injected` (128 coco128 images + 12 planted copies, 58 plant
 | Exact duplicate | 6 | 6 | 100% | 100% |
 | Near-duplicate | 6 | 6 | 100% | 100% |
 | Invalid box | 6 | 6 | 100% | 66.7% |
-| Wrong class | 12 | 9 | 75.0% | 52.9% |
+| Wrong class | 12 | 10 | 83.3% | 52.6% |
 | Badly placed box | 12 | 9 | 75.0% | 28.1% |
-| Missing label | 12 | 3 | 25.0% | 6.2% |
-| **Overall** | **58** | **43** | **74.1%** | **34.1%** |
+| Missing label | 12 | 5 | 41.7% | 13.5% |
+| **Overall** | **58** | **46** | **79.3%** | **39.3%** |
 
-Speed: 24.1 s for the whole 140-image audit (0.17 s/image end to end; detector 0.058 s/image).
+Round 2 comparison against commit `057bf0e` with the same cached predictions and threshold: matches rose from 43 to 46, flags fell from 126 to 117, and F1 rose from 46.7% to 52.6%. The verifier now uses the rule engine's edge tolerance and checks loose overlap within each class. Strong cross-class overlaps still qualify for wrong-class review. The rerun took 6.82 seconds with cached predictions. Saved Round 1 demo reports may still show the original counts.
 
-Missing-label recall is the weak spot: we delete a random box, often a small or heavily overlapped object the detector does not find confidently. "Precision" is a lower bound because many unmatched flags point at real mistakes already in coco128 (see limits below).
+Missing-label recall remains the weakest category. The 71 unmatched flags may include natural dataset issues and false alarms. Precision is measured against planted errors only.
 
 How we measure: `benchmarks/inject_errors.py` copies coco128 and plants 58 known mistakes with a fixed seed (12 missing labels, 12 wrong classes, 12 misplaced boxes, 6 exact duplicates, 6 near-duplicates, 4 broken images, 6 invalid boxes), writing `benchmarks/ground_truth.json`. We audit the broken copy and `benchmarks/evaluate.py` compares the flags with the ground truth (precision, recall, F1 per type, time per image).
 
