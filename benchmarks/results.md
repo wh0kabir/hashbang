@@ -3,17 +3,17 @@
 ## Overall Summary
 
 - **Injected errors:** 58
-- **Matched planted errors (TP):** 43
-- **Total flagged issues:** 126 (unmatched flags: 83)
-- **Missed planted errors (FN):** 15
-- **Recall (on this injected benchmark):** 74.1%
-- **Precision against injected errors (lower bound):** 34.1%
-- **F1 score (on this injected benchmark):** 46.7%
+- **Matched planted errors (TP):** 46
+- **Total flagged issues:** 117 (unmatched flags: 71)
+- **Missed planted errors (FN):** 12
+- **Recall (on this injected benchmark):** 79.3%
+- **Precision against injected errors (lower bound):** 39.3%
+- **F1 score (on this injected benchmark):** 52.6%
 
 ## Timing Breakdown
 
-- **Total audit processing time (end-to-end pipeline):** 24.10s (0.1721s/image)
-- **AI verification time per processed image:** 0.0576s/image
+- **Total audit processing time (end-to-end pipeline):** 6.82s (0.0487s/image)
+- **AI verification time per processed image:** 0.0008s/image
 
 ## Per-Type Breakdown
 
@@ -24,18 +24,18 @@
 | `duplicate_image` | 6 | 6 | 6 | 0 | 0 | 100.0% | 100.0% | 100.0% |
 | `empty_label` | 0 | 4 | 0 | 4 | 0 | 0.0% | 0.0% | 0.0% |
 | `invalid_annotation` | 6 | 9 | 6 | 3 | 0 | 66.7% | 100.0% | 80.0% |
-| `missing_annotation` | 12 | 48 | 3 | 45 | 9 | 6.2% | 25.0% | 10.0% |
+| `missing_annotation` | 12 | 37 | 5 | 32 | 7 | 13.5% | 41.7% | 20.4% |
 | `near_duplicate_image` | 6 | 6 | 6 | 0 | 0 | 100.0% | 100.0% | 100.0% |
-| `wrong_class` | 12 | 17 | 9 | 8 | 3 | 52.9% | 75.0% | 62.1% |
+| `wrong_class` | 12 | 19 | 10 | 9 | 2 | 52.6% | 83.3% | 64.5% |
 
 ## Confidence Threshold Sweep
 
 | `flag_threshold` | Injected | Detected | Matched | Precision (Lower Bound) | Recall | F1 | Threshold Verification (s) |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 0.5 | 58 | 215 | 43 | 20.0% | 74.1% | 31.5% | 0.445 |
-| 0.6 | 58 | 172 | 43 | 25.0% | 74.1% | 37.4% | 0.364 |
-| 0.7 | 58 | 126 | 43 | 34.1% | 74.1% | 46.7% | 0.331 |
-| 0.8 | 58 | 98 | 40 | 40.8% | 69.0% | 51.3% | 0.323 |
+| 0.5 | 58 | 216 | 46 | 21.3% | 79.3% | 33.6% | 0.148 |
+| 0.6 | 58 | 165 | 46 | 27.9% | 79.3% | 41.3% | 0.138 |
+| 0.7 | 58 | 117 | 46 | 39.3% | 79.3% | 52.6% | 0.136 |
+| 0.8 | 58 | 86 | 43 | 50.0% | 74.1% | 59.7% | 0.131 |
 
 *Note: Any default threshold selected from this table is tuned on this injected benchmark, not independently validated on a held-out dataset.*
 
