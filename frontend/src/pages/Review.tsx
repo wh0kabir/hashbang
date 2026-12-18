@@ -140,7 +140,13 @@ export default function Review({ report, reportId, setStatus }: Props) {
 
   // Keep the selected card in view when moving with J / K.
   useEffect(() => {
-    if (issue) document.getElementById(`issue-${issue.issue_id}`)?.scrollIntoView({ block: 'nearest' })
+    // Scroll only the list, never the page around it.
+    const el = issue && document.getElementById(`issue-${issue.issue_id}`)
+    const box = el?.parentElement
+    if (!el || !box) return
+    if (el.offsetTop < box.scrollTop) box.scrollTop = el.offsetTop - 8
+    else if (el.offsetTop + el.offsetHeight > box.scrollTop + box.clientHeight)
+      box.scrollTop = el.offsetTop + el.offsetHeight - box.clientHeight + 8
   }, [issue])
 
   useEffect(() => {
@@ -225,7 +231,7 @@ export default function Review({ report, reportId, setStatus }: Props) {
               {sorted.length} shown · {decided} of {report.issues.length} decided · highest priority first
             </div>
           </div>
-          <div className="min-h-0 flex-1 space-y-1.5 overflow-auto p-2">
+          <div className="relative min-h-0 flex-1 space-y-1.5 overflow-auto p-2">
             {sorted.map((i) => {
               const sel = i.issue_id === issue.issue_id
               return (
