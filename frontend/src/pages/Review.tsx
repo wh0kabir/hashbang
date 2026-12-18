@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { imageUrl } from '../api'
-import type { AuditReport, BBox, ReviewStatus } from '../types'
+import { api } from '../roundTwoApi'
+import type { FixState } from '../roundTwoTypes'
+import type { AuditReport, BBox, Issue, ReviewStatus } from '../types'
 
 const sevStyle: Record<string, string> = {
   high: 'bg-red-500/15 text-red-400',
@@ -11,6 +13,30 @@ const statusStyle: Record<string, string> = {
   pending: 'text-zinc-400',
   approved: 'text-green-400',
   rejected: 'text-zinc-500 line-through',
+}
+
+// Used only in mock mode, when the old backend sends no fix fields.
+const MOCK_ACTION: Record<string, string> = {
+  missing_annotation: 'add_label',
+  wrong_class: 'change_class',
+  bad_box_position: 'move_box',
+  corrupt_image: 'quarantine_image',
+  invalid_annotation: 'quarantine_image',
+}
+
+function fixText(action: string, issue: Issue) {
+  switch (action) {
+    case 'add_label':
+      return `Add the AI-detected label${issue.class_name ? ` (${issue.class_name})` : ''}`
+    case 'change_class':
+      return `Change this label's class to ${issue.suggested_class ?? 'the AI suggestion'}`
+    case 'move_box':
+      return 'Move this box to the AI-detected position'
+    case 'quarantine_image':
+      return 'Move this image and its label file to quarantine'
+    default:
+      return action
+  }
 }
 
 function BoxRect({ box, color, dashed }: { box: BBox; color: string; dashed?: boolean }) {
@@ -42,15 +68,26 @@ export default function Review({ report, reportId, setStatus }: Props) {
   )
   const [selectedId, setSelectedId] = useState<string | undefined>(sorted[0]?.issue_id)
   const [failed, setFailed] = useState<Record<string, boolean>>({})
+  const [fixOverride, setFixOverride] = useState<Record<string, FixState>>({})
+  const [fixBusy, setFixBusy] = useState(false)
+  const [fixErr, setFixErr] = useState<string | null>(null)
 
   const idx = Math.max(0, sorted.findIndex((i) => i.issue_id === selectedId))
   const issue = sorted[idx]
   const image = report.images.find((im) => im.image_id === issue?.image_id)
 
+  const fixStateOf = (i: Issue): FixState => fixOverride[i.issue_id] ?? i.fix_status ?? 'none'
+  const fixState: FixState = issue ? fixStateOf(issue) : 'none'
+  const applied = fixState === 'applied'
+
   const move = (d: number) => {
     const next = sorted[Math.min(sorted.length - 1, Math.max(0, idx + d))]
     if (next) setSelectedId(next.issue_id)
   }
+
+  useEffect(() => {
+    setFixErr(null)
+  }, [selectedId])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -59,7 +96,7 @@ export default function Review({ report, reportId, setStatus }: Props) {
       if (k === 'j') move(1)
       else if (k === 'k') move(-1)
       else if (k === 'a') setStatus(issue.issue_id, 'approved')
-      else if (k === 'r') setStatus(issue.issue_id, 'rejected')
+      else if (k === 'r' && !applied) setStatus(issue.issue_id, 'rejected')
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -70,6 +107,26 @@ export default function Review({ report, reportId, setStatus }: Props) {
   const related = issue.related_image_id
     ? report.images.find((im) => im.image_id === issue.related_image_id)
     : undefined
+
+  const fixAction: string | null =
+    issue.fixable === false ? null : issue.fix_action ?? (api.isMock ? MOCK_ACTION[issue.type] ?? null : null)
+
+  const doFix = async (kind: 'apply' | 'undo') => {
+    setFixBusy(true)
+    setFixErr(null)
+    try {
+      const r =
+        kind === 'apply'
+          ? await api.applyFix(reportId, issue.issue_id)
+          : await api.undoFix(reportId, issue.issue_id)
+      setFixOverride((f) => ({ ...f, [issue.issue_id]: r.fix_status }))
+      if (kind === 'apply') setStatus(issue.issue_id, 'approved')
+    } catch (e) {
+      setFixErr(e instanceof Error ? e.message : 'Fix failed')
+    } finally {
+      setFixBusy(false)
+    }
+  }
 
   return (
     <div className="grid h-[calc(100vh-6.5rem)] grid-cols-[320px_1fr_320px] gap-4">
@@ -92,6 +149,7 @@ export default function Review({ report, reportId, setStatus }: Props) {
             <div className="mt-1 text-xs text-zinc-400">{i.type.replace(/_/g, ' ')}</div>
             <div className={`mt-1 text-xs ${statusStyle[i.review_status]}`}>
               {i.review_status} · priority {i.priority_score.toFixed(2)}
+              {fixStateOf(i) === 'applied' && <span className="text-cyan-400"> · fixed</span>}
             </div>
           </button>
         ))}
@@ -126,12 +184,18 @@ export default function Review({ report, reportId, setStatus }: Props) {
                   <BoxRect key={`p${n}`} box={p.bbox} color="#f97316" dashed />
                 ))}
                 {issue.bbox && <BoxRect box={issue.bbox} color="#ef4444" />}
+                {fixAction && issue.suggested_bbox && (
+                  <BoxRect box={issue.suggested_bbox} color="#22d3ee" dashed={!applied} />
+                )}
               </svg>
             </div>
-            <div className="mt-3 flex gap-4 text-xs">
+            <div className="mt-3 flex flex-wrap justify-center gap-4 text-xs">
               <span className="text-green-400">Green: human label</span>
               <span className="text-orange-400">Orange: AI detection</span>
               <span className="text-red-400">Red: the problem</span>
+              {fixAction && issue.suggested_bbox && (
+                <span className="text-cyan-400">Cyan: suggested fix</span>
+              )}
             </div>
             <div className="mt-1 text-xs text-zinc-500">{image.path}</div>
           </>
@@ -169,6 +233,12 @@ export default function Review({ report, reportId, setStatus }: Props) {
               AI suggests: {issue.suggested_class}
             </>
           )}
+          {issue.rule_applied && (
+            <>
+              <br />
+              Rule: {issue.rule_applied}
+            </>
+          )}
           {related && (
             <>
               <br />
@@ -179,22 +249,63 @@ export default function Review({ report, reportId, setStatus }: Props) {
           Status:{' '}
           <span className={statusStyle[issue.review_status]}>{issue.review_status}</span>
         </div>
+
+        {/* Fix panel */}
+        {fixAction ? (
+          <div className="rounded-md border border-zinc-700 p-3 text-sm">
+            <div className="text-xs text-zinc-400">Suggested fix</div>
+            <div className="mt-1 text-zinc-200">{fixText(fixAction, issue)}</div>
+            {applied ? (
+              <div className="mt-3 flex items-center justify-between">
+                <span className="rounded bg-cyan-500/15 px-2 py-1 text-xs text-cyan-400">
+                  Fix applied
+                </span>
+                <button
+                  onClick={() => doFix('undo')}
+                  disabled={fixBusy}
+                  className="rounded-md border border-zinc-600 px-3 py-1.5 text-xs hover:bg-zinc-800 disabled:opacity-50"
+                >
+                  {fixBusy ? 'Undoing…' : 'Undo fix'}
+                </button>
+              </div>
+            ) : (
+              <button
+                onClick={() => doFix('apply')}
+                disabled={fixBusy}
+                className="mt-3 w-full rounded-md bg-cyan-600 py-2 text-sm font-medium hover:bg-cyan-500 disabled:opacity-50"
+              >
+                {fixBusy ? 'Applying…' : 'Apply fix'}
+              </button>
+            )}
+            <div className="mt-2 text-xs text-zinc-500">
+              Applying marks this issue approved. Your original dataset is not changed.
+            </div>
+            {fixErr && <div className="mt-2 text-xs text-red-400">{fixErr}</div>}
+          </div>
+        ) : (
+          <div className="rounded-md border border-zinc-800 p-3 text-xs text-zinc-500">
+            No automatic fix for this issue type. It stays unresolved unless you handle it manually.
+          </div>
+        )}
+
         <div className="mt-auto flex flex-col gap-2">
           <button
             onClick={() => setStatus(issue.issue_id, 'approved')}
             className="rounded-md bg-green-600 py-2 text-sm font-medium hover:bg-green-500"
           >
-            Approve: real mistake (A)
+            Approve: confirm issue (A)
           </button>
           <button
             onClick={() => setStatus(issue.issue_id, 'rejected')}
-            className="rounded-md bg-red-600 py-2 text-sm font-medium hover:bg-red-500"
+            disabled={applied}
+            className="rounded-md bg-red-600 py-2 text-sm font-medium hover:bg-red-500 disabled:opacity-40"
           >
-            Reject: false alarm (R)
+            {applied ? 'Undo the fix to reject' : 'Reject: false alarm (R)'}
           </button>
           <button
             onClick={() => setStatus(issue.issue_id, 'pending')}
-            className="rounded-md border border-zinc-700 py-2 text-sm hover:bg-zinc-800"
+            disabled={applied}
+            className="rounded-md border border-zinc-700 py-2 text-sm hover:bg-zinc-800 disabled:opacity-40"
           >
             Reset
           </button>

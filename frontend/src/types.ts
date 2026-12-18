@@ -44,6 +44,10 @@ export interface Issue {
   related_image_id: string | null;
   message: string;
   review_status: ReviewStatus;
+  fixable?: boolean;
+  fix_action?: "add_label" | "change_class" | "move_box" | "quarantine_image" | null;
+  fix_status?: "none" | "applied";
+  rule_applied?: string | null;
 }
 
 export interface DatasetInfo {
