@@ -10,7 +10,7 @@ const MOCK = import.meta.env.VITE_MOCK === "1";
 export const STATIC_NOTE = "Live audits and fixes run on the local app.";
 let STATIC = false;
 const serverUp: Promise<boolean> = MOCK ? Promise.resolve(true) : fetch("/api/health")
-  .then((r) => r.ok && (r.headers.get("content-type") ?? "").includes("json")).catch(() => false)
+  .then((r) => (r.ok ? r.json() : null)).then((b) => b?.ok === true).catch(() => false) // static copy: {"ok":false}
   .then((ok) => { STATIC = !ok; return ok; });
 export const whenServerChecked = () => serverUp;
 export const isStatic = () => STATIC;
