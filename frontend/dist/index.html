@@ -5,10 +5,21 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>DataLens AI</title>
-    <script type="module" crossorigin src="/assets/index-Zm6XPUkM.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-CZ30BFI6.css">
+    <script>
+      // Set the theme class before first paint so there is no flash.
+      (function () {
+        var t = null
+        try { t = localStorage.getItem('datalens-theme') } catch (e) {}
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
+        if (t === 'dark') document.documentElement.classList.add('dark')
+      })()
+    </script>
+    <script type="module" crossorigin src="/assets/index-o1j1DZBa.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BpKGvwno.css">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"></div>
   </body>
 </html>
