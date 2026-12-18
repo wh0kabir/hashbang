@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Download, FileJson, FileSpreadsheet, PackageCheck } from 'lucide-react'
-import { exportUrl } from '../api'
+import { STATIC_NOTE, exportUrl } from '../api'
 import BeforeAfter from '../components/BeforeAfter'
 import { api } from '../roundTwoApi'
 import type { ExportResult } from '../roundTwoTypes'
@@ -126,9 +126,10 @@ export default function Reports({ report, reportId }: { report: AuditReport; rep
             <p className="mt-1 mb-5 text-sm text-hero-muted">
               YOLO folder with applied fixes and quarantined images moved out.
             </p>
-            <button onClick={handleExport} disabled={busy} className={cx(btn.lime, 'mt-auto')}>
+            <button onClick={handleExport} disabled={busy || api.isStatic()} className={cx(btn.lime, 'mt-auto')}>
               <Download size={16} /> {busy ? 'Building ZIP…' : 'Download cleaned dataset'}
             </button>
+            {api.isStatic() && <p className="mt-2 text-xs text-hero-muted">{STATIC_NOTE}</p>}
           </Card>
         </div>
         {api.isMock && (

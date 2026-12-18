@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { RefreshCw } from 'lucide-react'
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
-import { getJob } from '../api'
+import { STATIC_NOTE, getJob } from '../api'
 import { issueLabel } from '../labels'
 import { api } from '../roundTwoApi'
 import type { CompareResponse, Verification } from '../roundTwoTypes'
@@ -84,7 +84,8 @@ export default function BeforeAfter({ reportId }: { reportId: string }) {
         </div>
         <div className="flex items-center gap-3">
           {busy && <span className="text-sm text-ink-muted">{msg}</span>}
-          <button onClick={run} disabled={busy} className={btn.primary}>
+          {api.isStatic() && <span className="text-sm text-ink-muted">{STATIC_NOTE}</span>}
+          <button onClick={run} disabled={busy || api.isStatic()} className={btn.primary}>
             <RefreshCw size={16} className={cx(busy && 'animate-spin')} />
             {busy ? 'Re-auditing…' : 'Re-audit corrected dataset'}
           </button>

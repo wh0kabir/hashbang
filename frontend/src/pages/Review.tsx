@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { ISSUE_INFO, SAMPLE_PHOTO_NOTE, issueLabel } from '../labels'
 import { api } from '../roundTwoApi'
+import { STATIC_NOTE } from '../api'
 import type { FixState } from '../roundTwoTypes'
 import type { AuditReport, BBox, Issue, IssueType, ReviewStatus } from '../types'
 import DatasetImage from '../ui/DatasetImage'
@@ -396,17 +397,17 @@ export default function Review({ report, reportId, setStatus }: Props) {
                 {applied ? (
                   <div className="mt-3 flex items-center justify-between gap-2">
                     <Chip tone="corrected">Fix applied</Chip>
-                    <button onClick={() => doFix('undo')} disabled={fixBusy} className={cx(btn.outline, btn.small)}>
+                    <button onClick={() => doFix('undo')} disabled={fixBusy || api.isStatic()} className={cx(btn.outline, btn.small)}>
                       {fixBusy ? 'Undoing…' : 'Undo fix'}
                     </button>
                   </div>
                 ) : (
-                  <button onClick={() => doFix('apply')} disabled={fixBusy} className={cx(btn.lime, 'mt-3 w-full')}>
+                  <button onClick={() => doFix('apply')} disabled={fixBusy || api.isStatic()} className={cx(btn.lime, 'mt-3 w-full')}>
                     {fixBusy ? 'Applying…' : 'Apply fix'}
                   </button>
                 )}
                 <div className="mt-2 text-xs text-ink-muted">
-                  Applying marks this issue approved. Your original dataset is not changed.
+                  {api.isStatic() ? STATIC_NOTE : 'Applying marks this issue approved. Your original dataset is not changed.'}
                 </div>
                 {fixErr && <div className="mt-2 text-xs font-medium text-danger-ink">{fixErr}</div>}
               </div>

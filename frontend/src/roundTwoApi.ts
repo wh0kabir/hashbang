@@ -2,11 +2,13 @@ import type {
   Acceptance, ApplyResult, ChangeItem, CompareResponse, ExportMode, ExportResult, FixPreview,
   GalleryResponse, UndoResult, AuditProfile, Verification,
 } from './roundTwoTypes'
+import { STATIC_NOTE, isStatic, whenServerChecked } from './api'
 
 const USE_MOCK = true // set to false when Kabir's endpoints are live
 const BASE = '/api'
 
 async function http<T>(path: string, init?: RequestInit): Promise<T> {
+  if (!(await whenServerChecked())) return staticHttp<T>(path, init)
   const r = await fetch(BASE + path, init)
   if (!r.ok) {
     let msg = `Request failed (${r.status})`
@@ -15,6 +17,26 @@ async function http<T>(path: string, init?: RequestInit): Promise<T> {
   }
   return r.json()
 }
+// Static host (no Python server): GETs read the snapshot in /static-api/ (scripts/export_static.py),
+// every write is refused with STATIC_NOTE. The gallery filters run here, the same way as the server.
+async function staticHttp<T>(path: string, init?: RequestInit): Promise<T> {
+  const [p, query = ''] = path.split('?')
+  if ((init?.method ?? 'GET') !== 'GET' || p.endsWith('/compare')) throw new Error(STATIC_NOTE)
+  const fix = p.match(/^\/reports\/([^/]+)\/issues\/([^/]+)\/fix$/)
+  const file = fix ? `/reports/${fix[1]}/fix/${fix[2]}.json` : p === '/profile/default' ? '/profile-default.json' : `${p}.json`
+  const r = await fetch('/static-api' + file)
+  if (!r.ok) throw new Error(`Not in the saved copy on this site. ${STATIC_NOTE}`)
+  const data = await r.json()
+  if (!p.endsWith('/gallery')) return data as T
+  const g = data as GalleryResponse, q = new URLSearchParams(query)
+  const status = (q.get('status') ?? '').split(',').filter(Boolean), type = q.get('type'), text = (q.get('q') ?? '').toLowerCase()
+  const items = g.items
+    .filter((i) => (!status.length || status.includes(i.status)) && (!type || i.issue_types.includes(type)) && i.path.toLowerCase().includes(text))
+    .sort((a, b) => (q.get('sort') === 'name' ? 0 : b.top_priority - a.top_priority) || a.image_id.localeCompare(b.image_id))
+  const limit = Number(q.get('limit') ?? 60), offset = Number(q.get('offset') ?? 0)
+  return { ...g, total: items.length, limit, offset, items: items.slice(offset, offset + limit).map((i) => ({ ...i, thumb_url: '' })) } as T // '' = use imageUrl()
+}
+
 const post = (body?: unknown): RequestInit => ({
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
@@ -77,6 +99,7 @@ const mockAcceptance: Acceptance = {
 
 export const api = {
   isMock: USE_MOCK,
+  isStatic, // true once we know there is no Python server (read-only site)
 
   exportDataset: (id: string, mode: ExportMode = 'corrected') =>
     USE_MOCK ? Promise.resolve(mockExport) : http<ExportResult>(`/reports/${id}/export`, post({ mode })),
