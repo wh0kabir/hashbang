@@ -1,0 +1,1 @@
+{"issue_id":"ISS-0068","fixable":true,"action":"move_box","fix_status":"none","original":{"class_name":"giraffe","line_no":1,"bbox":{"x1":0.5377115,"y1":0.3207755,"x2":0.8071725,"y2":0.8803765}},"suggested":{"class_name":"giraffe","bbox":{"x1":0.5822950839996338,"y1":0.12891240187094244,"x2":0.9297228813171386,"y2":0.8528899430109301}},"reason_if_not_fixable":null}

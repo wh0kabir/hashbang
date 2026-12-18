@@ -1,0 +1,1 @@
+{"issue_id":"ISS-0079","fixable":true,"action":"move_box","fix_status":"none","original":{"class_name":"car","line_no":2,"bbox":{"x1":0.81670355,"y1":0.5244135000000001,"x2":0.85475045,"y2":0.5525825}},"suggested":{"class_name":"car","bbox":{"x1":0.8142255783081055,"y1":0.5171894557039503,"x2":0.8520999908447265,"y2":0.5418891727644513}},"reason_if_not_fixable":null}

@@ -1,0 +1,1 @@
+{"issue_id":"ISS-0023","fixable":true,"action":"change_class","fix_status":"none","original":{"class_name":"bear","line_no":2,"bbox":{"x1":-5.000000000143778e-07,"y1":0.40225049999999996,"x2":0.3425065,"y2":0.8735315}},"suggested":{"class_name":"person","bbox":{"x1":-5.000000000143778e-07,"y1":0.40225049999999996,"x2":0.3425065,"y2":0.8735315}},"reason_if_not_fixable":null}

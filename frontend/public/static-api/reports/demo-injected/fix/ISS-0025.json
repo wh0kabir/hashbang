@@ -1,0 +1,1 @@
+{"issue_id":"ISS-0025","fixable":true,"action":"change_class","fix_status":"none","original":{"class_name":"microwave","line_no":2,"bbox":{"x1":0.094754,"y1":0.3015315,"x2":0.73555,"y2":0.5189845}},"suggested":{"class_name":"zebra","bbox":{"x1":0.094754,"y1":0.3015315,"x2":0.73555,"y2":0.5189845}},"reason_if_not_fixable":null}

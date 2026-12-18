@@ -1,0 +1,1 @@
+{"issue_id":"ISS-0105","fixable":true,"action":"move_box","fix_status":"none","original":{"class_name":"carrot","line_no":3,"bbox":{"x1":0.6113126,"y1":0.7805624999999999,"x2":0.6497814,"y2":0.8926875}},"suggested":{"class_name":"carrot","bbox":{"x1":0.584373140335083,"y1":0.792303466796875,"x2":0.6612780094146729,"y2":0.9286682764689128}},"reason_if_not_fixable":null}
