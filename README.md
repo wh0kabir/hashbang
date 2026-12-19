@@ -108,6 +108,16 @@ python benchmarks/evaluate.py
 - We have not yet shown that cleaning a dataset with DataLens improves a trained model. That is planned for Round 2.
 - Flags are *suspected* issues for human review, not confirmed errors.
 
+## Additional checks
+
+Supporting evidence only. It does not replace the main benchmark above, which stays the source for our headline numbers. Details and limits: [`benchmarks/results_extra.md`](benchmarks/results_extra.md).
+
+- **Penn-Fudan (photos outside COCO128, pedestrians only):** on 130 held-out images the AI found 115 of 130 deleted pedestrian labels (88.5%). It also raised 129 extra flags on 68 of 170 images (40%), mostly small background people. One class only.
+- **MobileNet vs ResNet-50 (4 seeds, 232 planted errors):** ResNet-50 found more (82.3% vs 77.2%) but raised far more flags (804 vs 494) and is about 5× slower on CPU (projected from a 3-image sample). MobileNet stays the detector.
+- **Threshold 0.8 is an option, not the default:** it cut flags from 494 to 367 and found 4 fewer planted errors. The default stays 0.7.
+
+Roadmap: Train before vs after cleaning: not yet shown.
+
 ## Project layout
 
 ```
