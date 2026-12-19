@@ -9,7 +9,7 @@ uv venv -p 3.12 .venv            # or: py -3.12 -m venv .venv
 .venv/Scripts/python scripts/make_demo20.py          # datasets/demo20 (20 photos, 12 planted errors)
 .venv/Scripts/python -m uvicorn server.app:app --port 8000
 ```
-Open http://localhost:8000. The detector weights are cached in `~/.cache/torch/hub/checkpoints/`. Run one audit before the demo so no internet is needed on stage.
+Do the install the day before: on a fresh venv it took about 24 minutes, mostly the PyTorch download. It was tested on Python 3.12: no broken requirements, CPU-only torch 2.16.0, 69 tests pass. Open http://localhost:8000. The detector weights are cached in `~/.cache/torch/hub/checkpoints/`. Run one audit before the demo so no internet is needed on stage.
 
 ## Warm or cold audit of demo20
 - **Warm (about 6 s):** predictions for these photos are already in `.cache/predictions/`.
