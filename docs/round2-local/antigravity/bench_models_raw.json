@@ -1,0 +1,39 @@
+{
+  "models": {
+    "fasterrcnn_mobilenet_v3_large_fpn": {
+      "model_name": "fasterrcnn_mobilenet_v3_large_fpn",
+      "checkpoint_file": "fasterrcnn_mobilenet_v3_large_fpn-fb6a3cc7.pth",
+      "checkpoint_bytes": 77844807,
+      "checkpoint_mb": 74.24,
+      "total_params": 19386354,
+      "trainable_params": 19327458,
+      "fp32_param_mb": 73.95,
+      "model_load_sec": 0.659,
+      "cold_load_sec": 0.549,
+      "cold_verify_128_sec": 164.725,
+      "cold_total_sec": 165.274,
+      "cold_ms_per_valid_img": 1328.4,
+      "cached_verify_128_sec": 0.554,
+      "cached_ms_per_img": 4.33,
+      "speedup_cached_vs_cold": 297.1
+    },
+    "fasterrcnn_resnet50_fpn": {
+      "model_name": "fasterrcnn_resnet50_fpn",
+      "checkpoint_file": "fasterrcnn_resnet50_fpn_coco-258fb6c6.pth",
+      "checkpoint_bytes": 167502836,
+      "checkpoint_mb": 159.74,
+      "total_params": 41755286,
+      "trainable_params": 41532886,
+      "fp32_param_mb": 159.28,
+      "model_load_sec": 0.889,
+      "cold_load_sec": 0.864,
+      "cold_sample_n": 3,
+      "cold_sample_sec": 21.152,
+      "cold_ms_per_valid_img": 7050.6,
+      "estimated_cold_verify_128_sec": 874.3,
+      "cached_files_found": 157,
+      "cached_verify_128_sec": 1.742,
+      "cached_ms_per_img": 13.61
+    }
+  }
+}

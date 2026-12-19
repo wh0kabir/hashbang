@@ -1,0 +1,47 @@
+{
+  "base": {
+    "flags": 196,
+    "matched": 47,
+    "total": 58,
+    "hits": [
+      8,
+      9,
+      8
+    ],
+    "correct": [
+      7,
+      8,
+      8
+    ]
+  },
+  "selective": {
+    "flags": 176,
+    "matched": 47,
+    "total": 58,
+    "hits": [
+      8,
+      9,
+      8
+    ],
+    "correct": [
+      7,
+      8,
+      8
+    ]
+  },
+  "strict": {
+    "flags": 135,
+    "matched": 47,
+    "total": 58,
+    "hits": [
+      8,
+      9,
+      8
+    ],
+    "correct": [
+      7,
+      8,
+      8
+    ]
+  }
+}
