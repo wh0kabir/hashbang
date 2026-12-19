@@ -354,5 +354,27 @@ app.include_router(round2.router)
 
 
 # ---------- serve the built React app (production / judges) ----------
+class AppFiles(StaticFiles):
+    """StaticFiles that never lets a browser keep an old index.html.
+
+    Starlette's ETag is built from file size + modified time. Vercel gives every deployed file
+    the same modified time, and index.html keeps the same size when only the asset hash in it
+    changes, so after a redeploy browsers got "304 Not Modified" and kept an index.html that
+    points to a deleted JS file: a blank page. HTML is now always sent fresh; hashed assets
+    still use normal caching.
+    """
+
+    def is_not_modified(self, response_headers, request_headers) -> bool:
+        if response_headers.get("content-type", "").startswith("text/html"):
+            return False
+        return super().is_not_modified(response_headers, request_headers)
+
+    def file_response(self, *args, **kwargs):
+        response = super().file_response(*args, **kwargs)
+        if response.headers.get("content-type", "").startswith("text/html"):
+            response.headers["Cache-Control"] = "no-cache"
+        return response
+
+
 if DIST.exists():
-    app.mount("/", StaticFiles(directory=DIST, html=True), name="web")
+    app.mount("/", AppFiles(directory=DIST, html=True), name="web")
