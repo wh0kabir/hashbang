@@ -1,12 +1,17 @@
-// Loads a dataset photo: first from the API (imageUrl), then, if that fails (static deploy,
-// server down), from /demo-images/<original relative path>. If both fail it shows an
-// "Image unavailable" frame and never draws the overlay, so boxes never float over nothing.
+// Loads a dataset photo: first from the API (imageUrl), then, if that fails (Vercel, where the
+// server has no dataset files, or server down), from the bundled copy in
+// /demo-images/<report id>/<relative path>, then from the bundled coco128 copy in
+// /coco128/<relative path>. If all fail it shows an "Image unavailable" frame and never draws
+// the overlay, so boxes never float over nothing.
 import { useState, type ReactNode } from 'react'
 import { ImageOff } from 'lucide-react'
 import { imageUrl } from '../api'
 import { cx } from './kit'
 
-export const demoImageUrl = (path: string) => `/demo-images/${path.split('/').map(encodeURIComponent).join('/')}`
+const encodePath = (path: string) => path.split('/').map(encodeURIComponent).join('/')
+export const demoImageUrl = (reportId: string, path: string) =>
+  `/demo-images/${encodeURIComponent(reportId)}/${encodePath(path)}`
+const bundledCocoUrl = (path: string) => `/coco128/${encodePath(path)}`
 
 interface Props {
   reportId: string
@@ -36,7 +41,8 @@ export default function DatasetImage({
   // A new photo starts again from the API source.
   const cur = state.id === id ? state : { id, stage: 0, loaded: false }
 
-  if (cur.stage >= 2) {
+  const sources = [primarySrc || imageUrl(reportId, path), demoImageUrl(reportId, path), bundledCocoUrl(path)]
+  if (cur.stage >= sources.length) {
     return (
       <div
         className={cx(
@@ -52,7 +58,7 @@ export default function DatasetImage({
     )
   }
 
-  const src = cur.stage === 0 ? primarySrc || imageUrl(reportId, path) : demoImageUrl(path)
+  const src = sources[cur.stage]
   return (
     <div className={wrapClassName ?? 'relative inline-block max-w-full align-top'}>
       <img
