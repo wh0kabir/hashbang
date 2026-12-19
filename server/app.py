@@ -360,7 +360,8 @@ class AppFiles(StaticFiles):
     Starlette's ETag is built from file size + modified time. Vercel gives every deployed file
     the same modified time, and index.html keeps the same size when only the asset hash in it
     changes, so after a redeploy browsers got "304 Not Modified" and kept an index.html that
-    points to a deleted JS file: a blank page. HTML is now always sent fresh; hashed assets
+    points to a deleted JS file: a blank page. HTML is now always sent fresh with no ETag or
+    Last-Modified (so neither we nor Vercel's edge can answer 304 for it); hashed assets
     still use normal caching.
     """
 
@@ -372,7 +373,11 @@ class AppFiles(StaticFiles):
     def file_response(self, *args, **kwargs):
         response = super().file_response(*args, **kwargs)
         if response.headers.get("content-type", "").startswith("text/html"):
+            # No validators at all: Vercel's edge answers 304 by itself when the ETag matches.
             response.headers["Cache-Control"] = "no-cache"
+            for h in ("etag", "last-modified"):
+                if h in response.headers:
+                    del response.headers[h]
         return response
 
 
