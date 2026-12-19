@@ -1,0 +1,484 @@
+{
+  "correction_accuracy_by_seed": {
+    "42": {
+      "total_planted": 58,
+      "total_matched": 46,
+      "total_flags": 117,
+      "unmatched_flags": 71,
+      "ai_matched": 24,
+      "ai_fully_resolved": 22,
+      "ai_incorrect_suggestion": 2,
+      "unresolved_planted": 14,
+      "potentially_harmful_unmatched_alterations": 32,
+      "unmatched_ai_missing_additions": 32,
+      "per_category": {
+        "missing_annotation": {
+          "detected": 5,
+          "class_correct": 5,
+          "iou_05": 4,
+          "iou_075": 4,
+          "fully_resolved": 4,
+          "incorrect_suggestion": 1
+        },
+        "wrong_class": {
+          "detected": 10,
+          "class_restored": 9,
+          "fully_resolved": 9,
+          "incorrect_suggestion": 1
+        },
+        "bad_box_position": {
+          "detected": 9,
+          "iou_improved": 9,
+          "iou_05": 9,
+          "iou_075": 6,
+          "fully_resolved": 9,
+          "incorrect_suggestion": 0
+        },
+        "rule_based_matched": 22
+      }
+    },
+    "137": {
+      "total_planted": 58,
+      "total_matched": 46,
+      "total_flags": 126,
+      "unmatched_flags": 80,
+      "ai_matched": 24,
+      "ai_fully_resolved": 24,
+      "ai_incorrect_suggestion": 0,
+      "unresolved_planted": 12,
+      "potentially_harmful_unmatched_alterations": 41,
+      "unmatched_ai_missing_additions": 34,
+      "per_category": {
+        "missing_annotation": {
+          "detected": 9,
+          "class_correct": 9,
+          "iou_05": 9,
+          "iou_075": 7,
+          "fully_resolved": 9,
+          "incorrect_suggestion": 0
+        },
+        "wrong_class": {
+          "detected": 8,
+          "class_restored": 8,
+          "fully_resolved": 8,
+          "incorrect_suggestion": 0
+        },
+        "bad_box_position": {
+          "detected": 7,
+          "iou_improved": 7,
+          "iou_05": 7,
+          "iou_075": 7,
+          "fully_resolved": 7,
+          "incorrect_suggestion": 0
+        },
+        "rule_based_matched": 22
+      }
+    },
+    "311": {
+      "total_planted": 58,
+      "total_matched": 40,
+      "total_flags": 128,
+      "unmatched_flags": 88,
+      "ai_matched": 18,
+      "ai_fully_resolved": 16,
+      "ai_incorrect_suggestion": 2,
+      "unresolved_planted": 20,
+      "potentially_harmful_unmatched_alterations": 40,
+      "unmatched_ai_missing_additions": 41,
+      "per_category": {
+        "missing_annotation": {
+          "detected": 4,
+          "class_correct": 4,
+          "iou_05": 3,
+          "iou_075": 3,
+          "fully_resolved": 3,
+          "incorrect_suggestion": 1
+        },
+        "wrong_class": {
+          "detected": 9,
+          "class_restored": 8,
+          "fully_resolved": 8,
+          "incorrect_suggestion": 1
+        },
+        "bad_box_position": {
+          "detected": 5,
+          "iou_improved": 5,
+          "iou_05": 5,
+          "iou_075": 5,
+          "fully_resolved": 5,
+          "incorrect_suggestion": 0
+        },
+        "rule_based_matched": 22
+      }
+    },
+    "907": {
+      "total_planted": 58,
+      "total_matched": 47,
+      "total_flags": 123,
+      "unmatched_flags": 76,
+      "ai_matched": 25,
+      "ai_fully_resolved": 24,
+      "ai_incorrect_suggestion": 1,
+      "unresolved_planted": 12,
+      "potentially_harmful_unmatched_alterations": 38,
+      "unmatched_ai_missing_additions": 30,
+      "per_category": {
+        "missing_annotation": {
+          "detected": 7,
+          "class_correct": 6,
+          "iou_05": 6,
+          "iou_075": 6,
+          "fully_resolved": 6,
+          "incorrect_suggestion": 1
+        },
+        "wrong_class": {
+          "detected": 10,
+          "class_restored": 10,
+          "fully_resolved": 10,
+          "incorrect_suggestion": 0
+        },
+        "bad_box_position": {
+          "detected": 8,
+          "iou_improved": 8,
+          "iou_05": 8,
+          "iou_075": 7,
+          "fully_resolved": 8,
+          "incorrect_suggestion": 0
+        },
+        "rule_based_matched": 22
+      }
+    }
+  },
+  "unmatched_flags_analysis_seed42": {
+    "total_unmatched": 71,
+    "by_type": {
+      "empty_label": 4,
+      "invalid_annotation": 3,
+      "missing_annotation": 32,
+      "bad_box_position": 23,
+      "wrong_class": 9
+    },
+    "ai_confidence_buckets": {
+      "0.75-0.80": 15,
+      "0.90-1.00": 14,
+      "0.80-0.90": 21,
+      "0.70-0.75": 14
+    },
+    "missing_small_area_lt_001": 14,
+    "missing_cross_class_overlap_01_05": 6,
+    "missing_high_conf_ge_085_isolated": 13,
+    "bad_box_borderline_iou_035_050": 14,
+    "bad_box_low_iou_010_035": 9,
+    "top_wrong_class_pairs": [
+      [
+        "truck->car",
+        2
+      ],
+      [
+        "truck->bus",
+        1
+      ],
+      [
+        "sandwich->hot dog",
+        1
+      ],
+      [
+        "cup->bowl",
+        1
+      ],
+      [
+        "laptop->book",
+        1
+      ],
+      [
+        "toothbrush->carrot",
+        1
+      ],
+      [
+        "bowl->sink",
+        1
+      ],
+      [
+        "bottle->vase",
+        1
+      ]
+    ],
+    "on_untouched_images": 47
+  },
+  "false_alarm_ablation": {
+    "baseline": {
+      "seed_42": {
+        "total_planted": 58,
+        "total_matched": 46,
+        "total_flags": 117,
+        "unmatched_flags": 71,
+        "ai_matched": 24,
+        "ai_fully_resolved": 22,
+        "ai_incorrect_suggestion": 2,
+        "unresolved_planted": 14,
+        "potentially_harmful_unmatched_alterations": 32,
+        "unmatched_ai_missing_additions": 32,
+        "per_category": {
+          "missing_annotation": {
+            "detected": 5,
+            "class_correct": 5,
+            "iou_05": 4,
+            "iou_075": 4,
+            "fully_resolved": 4,
+            "incorrect_suggestion": 1
+          },
+          "wrong_class": {
+            "detected": 10,
+            "class_restored": 9,
+            "fully_resolved": 9,
+            "incorrect_suggestion": 1
+          },
+          "bad_box_position": {
+            "detected": 9,
+            "iou_improved": 9,
+            "iou_05": 9,
+            "iou_075": 6,
+            "fully_resolved": 9,
+            "incorrect_suggestion": 0
+          },
+          "rule_based_matched": 22
+        }
+      },
+      "seeds_137_311_907": {
+        "planted": 174,
+        "matched": 133,
+        "flags": 377,
+        "ai_resolved": 64,
+        "ai_matched": 67,
+        "harmful": 119
+      }
+    },
+    "selective_80_85": {
+      "seed_42": {
+        "total_planted": 58,
+        "total_matched": 41,
+        "total_flags": 92,
+        "unmatched_flags": 51,
+        "ai_matched": 19,
+        "ai_fully_resolved": 18,
+        "ai_incorrect_suggestion": 1,
+        "unresolved_planted": 18,
+        "potentially_harmful_unmatched_alterations": 12,
+        "unmatched_ai_missing_additions": 32,
+        "per_category": {
+          "missing_annotation": {
+            "detected": 5,
+            "class_correct": 5,
+            "iou_05": 4,
+            "iou_075": 4,
+            "fully_resolved": 4,
+            "incorrect_suggestion": 1
+          },
+          "wrong_class": {
+            "detected": 8,
+            "class_restored": 8,
+            "fully_resolved": 8,
+            "incorrect_suggestion": 0
+          },
+          "bad_box_position": {
+            "detected": 6,
+            "iou_improved": 6,
+            "iou_05": 6,
+            "iou_075": 5,
+            "fully_resolved": 6,
+            "incorrect_suggestion": 0
+          },
+          "rule_based_matched": 22
+        }
+      },
+      "seeds_137_311_907": {
+        "planted": 174,
+        "matched": 132,
+        "flags": 306,
+        "ai_resolved": 63,
+        "ai_matched": 66,
+        "harmful": 49
+      }
+    },
+    "strict_80": {
+      "seed_42": {
+        "total_planted": 58,
+        "total_matched": 43,
+        "total_flags": 85,
+        "unmatched_flags": 42,
+        "ai_matched": 21,
+        "ai_fully_resolved": 20,
+        "ai_incorrect_suggestion": 1,
+        "unresolved_planted": 16,
+        "potentially_harmful_unmatched_alterations": 16,
+        "unmatched_ai_missing_additions": 19,
+        "per_category": {
+          "missing_annotation": {
+            "detected": 5,
+            "class_correct": 5,
+            "iou_05": 4,
+            "iou_075": 4,
+            "fully_resolved": 4,
+            "incorrect_suggestion": 1
+          },
+          "wrong_class": {
+            "detected": 8,
+            "class_restored": 8,
+            "fully_resolved": 8,
+            "incorrect_suggestion": 0
+          },
+          "bad_box_position": {
+            "detected": 8,
+            "iou_improved": 8,
+            "iou_05": 8,
+            "iou_075": 6,
+            "fully_resolved": 8,
+            "incorrect_suggestion": 0
+          },
+          "rule_based_matched": 22
+        }
+      },
+      "seeds_137_311_907": {
+        "planted": 174,
+        "matched": 132,
+        "flags": 282,
+        "ai_resolved": 63,
+        "ai_matched": 66,
+        "harmful": 64
+      }
+    },
+    "calibrated_75_80_85": {
+      "seed_42": {
+        "total_planted": 58,
+        "total_matched": 41,
+        "total_flags": 85,
+        "unmatched_flags": 44,
+        "ai_matched": 19,
+        "ai_fully_resolved": 18,
+        "ai_incorrect_suggestion": 1,
+        "unresolved_planted": 18,
+        "potentially_harmful_unmatched_alterations": 12,
+        "unmatched_ai_missing_additions": 25,
+        "per_category": {
+          "missing_annotation": {
+            "detected": 5,
+            "class_correct": 5,
+            "iou_05": 4,
+            "iou_075": 4,
+            "fully_resolved": 4,
+            "incorrect_suggestion": 1
+          },
+          "wrong_class": {
+            "detected": 8,
+            "class_restored": 8,
+            "fully_resolved": 8,
+            "incorrect_suggestion": 0
+          },
+          "bad_box_position": {
+            "detected": 6,
+            "iou_improved": 6,
+            "iou_05": 6,
+            "iou_075": 5,
+            "fully_resolved": 6,
+            "incorrect_suggestion": 0
+          },
+          "rule_based_matched": 22
+        }
+      },
+      "seeds_137_311_907": {
+        "planted": 174,
+        "matched": 132,
+        "flags": 281,
+        "ai_resolved": 63,
+        "ai_matched": 66,
+        "harmful": 49
+      }
+    },
+    "small_obj_suppressed": {
+      "seed_42": {
+        "total_planted": 58,
+        "total_matched": 46,
+        "total_flags": 114,
+        "unmatched_flags": 68,
+        "ai_matched": 24,
+        "ai_fully_resolved": 22,
+        "ai_incorrect_suggestion": 2,
+        "unresolved_planted": 14,
+        "potentially_harmful_unmatched_alterations": 32,
+        "unmatched_ai_missing_additions": 29,
+        "per_category": {
+          "missing_annotation": {
+            "detected": 5,
+            "class_correct": 5,
+            "iou_05": 4,
+            "iou_075": 4,
+            "fully_resolved": 4,
+            "incorrect_suggestion": 1
+          },
+          "wrong_class": {
+            "detected": 10,
+            "class_restored": 9,
+            "fully_resolved": 9,
+            "incorrect_suggestion": 1
+          },
+          "bad_box_position": {
+            "detected": 9,
+            "iou_improved": 9,
+            "iou_05": 9,
+            "iou_075": 6,
+            "fully_resolved": 9,
+            "incorrect_suggestion": 0
+          },
+          "rule_based_matched": 22
+        }
+      },
+      "seeds_137_311_907": {
+        "planted": 174,
+        "matched": 133,
+        "flags": 367,
+        "ai_resolved": 64,
+        "ai_matched": 67,
+        "harmful": 119
+      }
+    },
+    "adaptive_iou_loose_020": {
+      "seed_42": {
+        "total_planted": 58,
+        "total_matched": 44,
+        "total_flags": 120,
+        "unmatched_flags": 76,
+        "ai_matched": 22,
+        "ai_fully_resolved": 20,
+        "ai_incorrect_suggestion": 2,
+        "unresolved_planted": 16,
+        "potentially_harmful_unmatched_alterations": 31,
+        "unmatched_ai_missing_additions": 38,
+        "per_category": {
+          "missing_annotation": {
+            "detected": 6,
+            "class_correct": 6,
+            "iou_05": 5,
+            "iou_075": 5,
+            "fully_resolved": 5,
+            "incorrect_suggestion": 1
+          },
+          "wrong_class": {
+            "detected": 10,
+            "class_restored": 9,
+            "fully_resolved": 9,
+            "incorrect_suggestion": 1
+          },
+          "bad_box_position": {
+            "detected": 6,
+            "iou_improved": 6,
+            "iou_05": 6,
+            "iou_075": 5,
+            "fully_resolved": 6,
+            "incorrect_suggestion": 0
+          },
+          "rule_based_matched": 22
+        }
+      }
+    }
+  }
+}

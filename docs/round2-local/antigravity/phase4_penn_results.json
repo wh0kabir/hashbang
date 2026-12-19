@@ -1,0 +1,561 @@
+{
+  "experiment": "phase4_penn_fudan_independent_validation",
+  "model_name": "fasterrcnn_mobilenet_v3_large_fpn",
+  "dataset": "Penn-Fudan Pedestrian (Penn.zip)",
+  "total_images": 170,
+  "dataset_scope_limitation": "Penn-Fudan is a pedestrian-only ('person') dataset; it validates person detection, missing-label recovery, and misplaced-box localization, and does NOT validate the other 79 COCO object classes.",
+  "cache_policy": {
+    "existing_round2_cache_reused": 40,
+    "new_antigravity_cache_entries": 130
+  },
+  "inference_timing": {
+    "device": "cpu",
+    "torch_num_threads": 4,
+    "model_load_sec": 1.2349,
+    "heldout_130_cold_inference": {
+      "count": 130,
+      "total_sec": 305.4807,
+      "mean_ms": 2349.85,
+      "median_ms": 2329.24,
+      "p95_ms": 3577.67,
+      "min_ms": 868.11,
+      "max_ms": 4372.0
+    },
+    "all_170_warm_cached_lookup": {
+      "count": 170,
+      "total_sec": 5.4819,
+      "mean_ms": 32.25,
+      "median_ms": 34.62,
+      "p95_ms": 57.95,
+      "min_ms": 4.21,
+      "max_ms": 72.82
+    }
+  },
+  "subsets": {
+    "seed137_40": {
+      "subset": "seed137_40",
+      "images": 40,
+      "total_gt_pedestrians": 114,
+      "avg_pedestrians_per_image": 2.85,
+      "perturbed_iou_stats": {
+        "min": 0.2195,
+        "max": 0.4286,
+        "mean": 0.3298
+      },
+      "missing_annotation_eval": {
+        "thresh_0.7": {
+          "recovered": 31,
+          "total": 40,
+          "recall": 0.775,
+          "mean_matched_iou": 0.9125,
+          "mean_matched_conf": 0.9976,
+          "missed_count": 9,
+          "missed_mean_area": 0.1281,
+          "missed_mean_overlap_iou": 0.1772
+        },
+        "thresh_0.8": {
+          "recovered": 31,
+          "total": 40,
+          "recall": 0.775,
+          "mean_matched_iou": 0.9125,
+          "mean_matched_conf": 0.9976,
+          "missed_count": 9,
+          "missed_mean_area": 0.1281,
+          "missed_mean_overlap_iou": 0.1772
+        }
+      },
+      "misplaced_box_eval": {
+        "thresh_0.70": {
+          "flagged_bad_box_position": 38,
+          "total": 40,
+          "recall": 0.95,
+          "correct_suggestions_iou_ge_05": 38,
+          "correction_accuracy_among_flagged": 1.0,
+          "end_to_end_correction_rate": 0.95,
+          "mean_suggested_iou_to_orig": 0.9097,
+          "flagged_as_missing_instead": 0
+        },
+        "thresh_0.80": {
+          "flagged_bad_box_position": 38,
+          "total": 40,
+          "recall": 0.95,
+          "correct_suggestions_iou_ge_05": 38,
+          "correction_accuracy_among_flagged": 1.0,
+          "end_to_end_correction_rate": 0.95,
+          "mean_suggested_iou_to_orig": 0.9097,
+          "flagged_as_missing_instead": 0
+        },
+        "thresh_0.85": {
+          "flagged_bad_box_position": 38,
+          "total": 40,
+          "recall": 0.95,
+          "correct_suggestions_iou_ge_05": 38,
+          "correction_accuracy_among_flagged": 1.0,
+          "end_to_end_correction_rate": 0.95,
+          "mean_suggested_iou_to_orig": 0.9097,
+          "flagged_as_missing_instead": 0
+        }
+      },
+      "intact_image_flags": {
+        "thresh_0.7": {
+          "extra_missing_flags": 30,
+          "images_with_extra_missing": 17,
+          "pct_images_with_extra_missing": 0.425,
+          "extra_bad_box_flags": 1,
+          "extra_missing_mean_conf": 0.8668,
+          "extra_missing_median_conf": 0.8819,
+          "extra_missing_ge_090": 13,
+          "extra_missing_mean_area": 0.0246,
+          "extra_missing_median_area": 0.0142,
+          "gt_mean_area": 0.1342,
+          "gt_median_area": 0.1177
+        },
+        "thresh_0.8": {
+          "extra_missing_flags": 24,
+          "images_with_extra_missing": 15,
+          "pct_images_with_extra_missing": 0.375,
+          "extra_bad_box_flags": 1,
+          "extra_missing_mean_conf": 0.9032,
+          "extra_missing_median_conf": 0.9121,
+          "extra_missing_ge_090": 13,
+          "extra_missing_mean_area": 0.0275,
+          "extra_missing_median_area": 0.0156,
+          "gt_mean_area": 0.1342,
+          "gt_median_area": 0.1177
+        }
+      },
+      "stratification": {
+        "target_by_size": {
+          "large (>=0.10)": {
+            "total": 30,
+            "missing_recovered_07": 24,
+            "misplaced_flagged_07": 29,
+            "missing_recall_07": 0.8,
+            "misplaced_recall_07": 0.9667
+          },
+          "small (<0.03)": {
+            "total": 4,
+            "missing_recovered_07": 3,
+            "misplaced_flagged_07": 3,
+            "missing_recall_07": 0.75,
+            "misplaced_recall_07": 0.75
+          },
+          "medium (0.03-0.10)": {
+            "total": 6,
+            "missing_recovered_07": 4,
+            "misplaced_flagged_07": 6,
+            "missing_recall_07": 0.6667,
+            "misplaced_recall_07": 1.0
+          }
+        },
+        "target_by_overlap": {
+          "isolated (IoU=0)": {
+            "total": 28,
+            "missing_recovered_07": 27,
+            "misplaced_flagged_07": 27,
+            "missing_recall_07": 0.9643,
+            "misplaced_recall_07": 0.9643
+          },
+          "low_overlap (0<IoU<0.2)": {
+            "total": 9,
+            "missing_recovered_07": 4,
+            "misplaced_flagged_07": 8,
+            "missing_recall_07": 0.4444,
+            "misplaced_recall_07": 0.8889
+          },
+          "overlapping (IoU>=0.2)": {
+            "total": 3,
+            "missing_recovered_07": 0,
+            "misplaced_flagged_07": 3,
+            "missing_recall_07": 0.0,
+            "misplaced_recall_07": 1.0
+          }
+        },
+        "all_gt_by_size": {
+          "large (>=0.10)": {
+            "total_gt": 72,
+            "matched_iou_ge_05": 72,
+            "detector_recall_07": 1.0
+          },
+          "medium (0.03-0.10)": {
+            "total_gt": 32,
+            "matched_iou_ge_05": 32,
+            "detector_recall_07": 1.0
+          },
+          "small (<0.03)": {
+            "total_gt": 10,
+            "matched_iou_ge_05": 8,
+            "detector_recall_07": 0.8
+          }
+        },
+        "all_gt_by_overlap": {
+          "isolated (IoU=0)": {
+            "total_gt": 68,
+            "matched_iou_ge_05": 66,
+            "detector_recall_07": 0.9706
+          },
+          "low_overlap (0<IoU<0.2)": {
+            "total_gt": 33,
+            "matched_iou_ge_05": 33,
+            "detector_recall_07": 1.0
+          },
+          "overlapping (IoU>=0.2)": {
+            "total_gt": 13,
+            "matched_iou_ge_05": 13,
+            "detector_recall_07": 1.0
+          }
+        }
+      }
+    },
+    "heldout_130": {
+      "subset": "heldout_130",
+      "images": 130,
+      "total_gt_pedestrians": 309,
+      "avg_pedestrians_per_image": 2.38,
+      "perturbed_iou_stats": {
+        "min": 0.2195,
+        "max": 0.4286,
+        "mean": 0.3316
+      },
+      "missing_annotation_eval": {
+        "thresh_0.7": {
+          "recovered": 115,
+          "total": 130,
+          "recall": 0.8846,
+          "mean_matched_iou": 0.9161,
+          "mean_matched_conf": 0.9985,
+          "missed_count": 15,
+          "missed_mean_area": 0.1347,
+          "missed_mean_overlap_iou": 0.1866
+        },
+        "thresh_0.8": {
+          "recovered": 115,
+          "total": 130,
+          "recall": 0.8846,
+          "mean_matched_iou": 0.9161,
+          "mean_matched_conf": 0.9985,
+          "missed_count": 15,
+          "missed_mean_area": 0.1347,
+          "missed_mean_overlap_iou": 0.1866
+        }
+      },
+      "misplaced_box_eval": {
+        "thresh_0.70": {
+          "flagged_bad_box_position": 129,
+          "total": 130,
+          "recall": 0.9923,
+          "correct_suggestions_iou_ge_05": 122,
+          "correction_accuracy_among_flagged": 0.9457,
+          "end_to_end_correction_rate": 0.9385,
+          "mean_suggested_iou_to_orig": 0.8752,
+          "flagged_as_missing_instead": 0
+        },
+        "thresh_0.80": {
+          "flagged_bad_box_position": 129,
+          "total": 130,
+          "recall": 0.9923,
+          "correct_suggestions_iou_ge_05": 124,
+          "correction_accuracy_among_flagged": 0.9612,
+          "end_to_end_correction_rate": 0.9538,
+          "mean_suggested_iou_to_orig": 0.8836,
+          "flagged_as_missing_instead": 0
+        },
+        "thresh_0.85": {
+          "flagged_bad_box_position": 129,
+          "total": 130,
+          "recall": 0.9923,
+          "correct_suggestions_iou_ge_05": 124,
+          "correction_accuracy_among_flagged": 0.9612,
+          "end_to_end_correction_rate": 0.9538,
+          "mean_suggested_iou_to_orig": 0.8836,
+          "flagged_as_missing_instead": 0
+        }
+      },
+      "intact_image_flags": {
+        "thresh_0.7": {
+          "extra_missing_flags": 99,
+          "images_with_extra_missing": 51,
+          "pct_images_with_extra_missing": 0.3923,
+          "extra_bad_box_flags": 0,
+          "extra_missing_mean_conf": 0.9028,
+          "extra_missing_median_conf": 0.9275,
+          "extra_missing_ge_090": 62,
+          "extra_missing_mean_area": 0.0213,
+          "extra_missing_median_area": 0.014,
+          "gt_mean_area": 0.1498,
+          "gt_median_area": 0.1347
+        },
+        "thresh_0.8": {
+          "extra_missing_flags": 87,
+          "images_with_extra_missing": 50,
+          "pct_images_with_extra_missing": 0.3846,
+          "extra_bad_box_flags": 0,
+          "extra_missing_mean_conf": 0.9268,
+          "extra_missing_median_conf": 0.9362,
+          "extra_missing_ge_090": 62,
+          "extra_missing_mean_area": 0.0235,
+          "extra_missing_median_area": 0.0158,
+          "gt_mean_area": 0.1498,
+          "gt_median_area": 0.1347
+        }
+      },
+      "stratification": {
+        "target_by_size": {
+          "large (>=0.10)": {
+            "total": 100,
+            "missing_recovered_07": 93,
+            "misplaced_flagged_07": 99,
+            "missing_recall_07": 0.93,
+            "misplaced_recall_07": 0.99
+          },
+          "medium (0.03-0.10)": {
+            "total": 25,
+            "missing_recovered_07": 17,
+            "misplaced_flagged_07": 25,
+            "missing_recall_07": 0.68,
+            "misplaced_recall_07": 1.0
+          },
+          "small (<0.03)": {
+            "total": 5,
+            "missing_recovered_07": 5,
+            "misplaced_flagged_07": 5,
+            "missing_recall_07": 1.0,
+            "misplaced_recall_07": 1.0
+          }
+        },
+        "target_by_overlap": {
+          "isolated (IoU=0)": {
+            "total": 96,
+            "missing_recovered_07": 96,
+            "misplaced_flagged_07": 95,
+            "missing_recall_07": 1.0,
+            "misplaced_recall_07": 0.9896
+          },
+          "low_overlap (0<IoU<0.2)": {
+            "total": 31,
+            "missing_recovered_07": 19,
+            "misplaced_flagged_07": 31,
+            "missing_recall_07": 0.6129,
+            "misplaced_recall_07": 1.0
+          },
+          "overlapping (IoU>=0.2)": {
+            "total": 3,
+            "missing_recovered_07": 0,
+            "misplaced_flagged_07": 3,
+            "missing_recall_07": 0.0,
+            "misplaced_recall_07": 1.0
+          }
+        },
+        "all_gt_by_size": {
+          "large (>=0.10)": {
+            "total_gt": 216,
+            "matched_iou_ge_05": 216,
+            "detector_recall_07": 1.0
+          },
+          "medium (0.03-0.10)": {
+            "total_gt": 77,
+            "matched_iou_ge_05": 77,
+            "detector_recall_07": 1.0
+          },
+          "small (<0.03)": {
+            "total_gt": 16,
+            "matched_iou_ge_05": 15,
+            "detector_recall_07": 0.9375
+          }
+        },
+        "all_gt_by_overlap": {
+          "isolated (IoU=0)": {
+            "total_gt": 183,
+            "matched_iou_ge_05": 183,
+            "detector_recall_07": 1.0
+          },
+          "overlapping (IoU>=0.2)": {
+            "total_gt": 14,
+            "matched_iou_ge_05": 14,
+            "detector_recall_07": 1.0
+          },
+          "low_overlap (0<IoU<0.2)": {
+            "total_gt": 112,
+            "matched_iou_ge_05": 111,
+            "detector_recall_07": 0.9911
+          }
+        }
+      }
+    },
+    "combined_170": {
+      "subset": "combined_170",
+      "images": 170,
+      "total_gt_pedestrians": 423,
+      "avg_pedestrians_per_image": 2.49,
+      "perturbed_iou_stats": {
+        "min": 0.2195,
+        "max": 0.4286,
+        "mean": 0.3311
+      },
+      "missing_annotation_eval": {
+        "thresh_0.7": {
+          "recovered": 146,
+          "total": 170,
+          "recall": 0.8588,
+          "mean_matched_iou": 0.9153,
+          "mean_matched_conf": 0.9983,
+          "missed_count": 24,
+          "missed_mean_area": 0.1322,
+          "missed_mean_overlap_iou": 0.1831
+        },
+        "thresh_0.8": {
+          "recovered": 146,
+          "total": 170,
+          "recall": 0.8588,
+          "mean_matched_iou": 0.9153,
+          "mean_matched_conf": 0.9983,
+          "missed_count": 24,
+          "missed_mean_area": 0.1322,
+          "missed_mean_overlap_iou": 0.1831
+        }
+      },
+      "misplaced_box_eval": {
+        "thresh_0.70": {
+          "flagged_bad_box_position": 167,
+          "total": 170,
+          "recall": 0.9824,
+          "correct_suggestions_iou_ge_05": 160,
+          "correction_accuracy_among_flagged": 0.9581,
+          "end_to_end_correction_rate": 0.9412,
+          "mean_suggested_iou_to_orig": 0.8831,
+          "flagged_as_missing_instead": 0
+        },
+        "thresh_0.80": {
+          "flagged_bad_box_position": 167,
+          "total": 170,
+          "recall": 0.9824,
+          "correct_suggestions_iou_ge_05": 162,
+          "correction_accuracy_among_flagged": 0.9701,
+          "end_to_end_correction_rate": 0.9529,
+          "mean_suggested_iou_to_orig": 0.8896,
+          "flagged_as_missing_instead": 0
+        },
+        "thresh_0.85": {
+          "flagged_bad_box_position": 167,
+          "total": 170,
+          "recall": 0.9824,
+          "correct_suggestions_iou_ge_05": 162,
+          "correction_accuracy_among_flagged": 0.9701,
+          "end_to_end_correction_rate": 0.9529,
+          "mean_suggested_iou_to_orig": 0.8896,
+          "flagged_as_missing_instead": 0
+        }
+      },
+      "intact_image_flags": {
+        "thresh_0.7": {
+          "extra_missing_flags": 129,
+          "images_with_extra_missing": 68,
+          "pct_images_with_extra_missing": 0.4,
+          "extra_bad_box_flags": 1,
+          "extra_missing_mean_conf": 0.8944,
+          "extra_missing_median_conf": 0.9227,
+          "extra_missing_ge_090": 75,
+          "extra_missing_mean_area": 0.0221,
+          "extra_missing_median_area": 0.014,
+          "gt_mean_area": 0.1456,
+          "gt_median_area": 0.1304
+        },
+        "thresh_0.8": {
+          "extra_missing_flags": 111,
+          "images_with_extra_missing": 65,
+          "pct_images_with_extra_missing": 0.3824,
+          "extra_bad_box_flags": 1,
+          "extra_missing_mean_conf": 0.9217,
+          "extra_missing_median_conf": 0.9346,
+          "extra_missing_ge_090": 75,
+          "extra_missing_mean_area": 0.0243,
+          "extra_missing_median_area": 0.0158,
+          "gt_mean_area": 0.1456,
+          "gt_median_area": 0.1304
+        }
+      },
+      "stratification": {
+        "target_by_size": {
+          "large (>=0.10)": {
+            "total": 130,
+            "missing_recovered_07": 117,
+            "misplaced_flagged_07": 128,
+            "missing_recall_07": 0.9,
+            "misplaced_recall_07": 0.9846
+          },
+          "small (<0.03)": {
+            "total": 9,
+            "missing_recovered_07": 8,
+            "misplaced_flagged_07": 8,
+            "missing_recall_07": 0.8889,
+            "misplaced_recall_07": 0.8889
+          },
+          "medium (0.03-0.10)": {
+            "total": 31,
+            "missing_recovered_07": 21,
+            "misplaced_flagged_07": 31,
+            "missing_recall_07": 0.6774,
+            "misplaced_recall_07": 1.0
+          }
+        },
+        "target_by_overlap": {
+          "isolated (IoU=0)": {
+            "total": 124,
+            "missing_recovered_07": 123,
+            "misplaced_flagged_07": 122,
+            "missing_recall_07": 0.9919,
+            "misplaced_recall_07": 0.9839
+          },
+          "low_overlap (0<IoU<0.2)": {
+            "total": 40,
+            "missing_recovered_07": 23,
+            "misplaced_flagged_07": 39,
+            "missing_recall_07": 0.575,
+            "misplaced_recall_07": 0.975
+          },
+          "overlapping (IoU>=0.2)": {
+            "total": 6,
+            "missing_recovered_07": 0,
+            "misplaced_flagged_07": 6,
+            "missing_recall_07": 0.0,
+            "misplaced_recall_07": 1.0
+          }
+        },
+        "all_gt_by_size": {
+          "large (>=0.10)": {
+            "total_gt": 288,
+            "matched_iou_ge_05": 288,
+            "detector_recall_07": 1.0
+          },
+          "medium (0.03-0.10)": {
+            "total_gt": 109,
+            "matched_iou_ge_05": 109,
+            "detector_recall_07": 1.0
+          },
+          "small (<0.03)": {
+            "total_gt": 26,
+            "matched_iou_ge_05": 23,
+            "detector_recall_07": 0.8846
+          }
+        },
+        "all_gt_by_overlap": {
+          "isolated (IoU=0)": {
+            "total_gt": 251,
+            "matched_iou_ge_05": 249,
+            "detector_recall_07": 0.992
+          },
+          "low_overlap (0<IoU<0.2)": {
+            "total_gt": 145,
+            "matched_iou_ge_05": 144,
+            "detector_recall_07": 0.9931
+          },
+          "overlapping (IoU>=0.2)": {
+            "total_gt": 27,
+            "matched_iou_ge_05": 27,
+            "detector_recall_07": 1.0
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,130 @@
+model,class_id,class_name,precision,recall,AP@0.5,AP@0.5:0.95
+Model_A_Corrupted,0,person,0.8636,0.6,0.7715,0.5276
+Model_A_Corrupted,2,car,0.9846,0.1765,0.2915,0.1546
+Model_A_Corrupted,3,motorcycle,1.0,0.9848,1.0,0.7515
+Model_A_Corrupted,4,airplane,0.6768,1.0,1.0,0.8
+Model_A_Corrupted,6,train,0.4119,1.0,1.0,0.9
+Model_A_Corrupted,7,truck,1.0,0.0,0.0955,0.0528
+Model_A_Corrupted,15,cat,0.8396,1.0,1.0,1.0
+Model_A_Corrupted,16,dog,0.45,1.0,1.0,0.9
+Model_A_Corrupted,22,zebra,0.8293,1.0,1.0,0.9663
+Model_A_Corrupted,25,umbrella,1.0,0.0,0.5,0.25
+Model_A_Corrupted,26,handbag,0.0,0.0,0.1429,0.1
+Model_A_Corrupted,27,tie,1.0,0.0,0.0714,0.0571
+Model_A_Corrupted,31,snowboard,1.0,0.0,0.1,0.07
+Model_A_Corrupted,32,sports ball,1.0,0.8316,1.0,0.701
+Model_A_Corrupted,33,kite,0.7899,0.6331,0.6662,0.2426
+Model_A_Corrupted,34,baseball bat,0.9219,1.0,1.0,0.6
+Model_A_Corrupted,35,baseball glove,0.4767,1.0,1.0,0.4
+Model_A_Corrupted,36,skateboard,0.614,1.0,1.0,0.8
+Model_A_Corrupted,38,tennis racket,0.7164,1.0,1.0,0.9
+Model_A_Corrupted,40,wine glass,0.7858,0.8,0.8861,0.5396
+Model_A_Corrupted,41,cup,0.3744,0.3333,0.5479,0.3629
+Model_A_Corrupted,42,fork,0.6295,0.3333,0.3366,0.303
+Model_A_Corrupted,43,knife,0.5868,0.1429,0.5854,0.139
+Model_A_Corrupted,44,spoon,1.0,0.0,0.054,0.0274
+Model_A_Corrupted,53,pizza,0.8131,1.0,1.0,0.8453
+Model_A_Corrupted,55,cake,0.7729,1.0,1.0,0.9252
+Model_A_Corrupted,56,chair,0.3959,0.25,0.4276,0.1584
+Model_A_Corrupted,57,couch,0.1816,0.1816,0.4175,0.3091
+Model_A_Corrupted,58,potted plant,1.0,0.9956,1.0,0.8505
+Model_A_Corrupted,60,dining table,0.3605,0.5713,0.4427,0.2959
+Model_A_Corrupted,61,toilet,1.0,0.0,0.25,0.225
+Model_A_Corrupted,63,laptop,1.0,0.0,0.1429,0.1
+Model_A_Corrupted,64,mouse,1.0,0.0,0.5,0.05
+Model_A_Corrupted,65,remote,1.0,0.4121,0.505,0.4059
+Model_A_Corrupted,67,cell phone,1.0,0.0,0.0,0.0
+Model_A_Corrupted,68,microwave,0.6542,1.0,1.0,1.0
+Model_A_Corrupted,71,sink,0.7198,0.5,0.505,0.404
+Model_A_Corrupted,72,refrigerator,1.0,0.0,0.3333,0.3
+Model_A_Corrupted,73,book,0.5221,0.2831,0.6667,0.4038
+Model_A_Corrupted,74,clock,1.0,0.5075,0.8317,0.5812
+Model_A_Corrupted,75,vase,0.5952,1.0,1.0,1.0
+Model_A_Corrupted,77,teddy bear,1.0,0.0,0.2056,0.099
+Model_A_Corrupted,79,toothbrush,0.7801,0.6667,0.8653,0.563
+Model_B_DataLens_Corrected,0,person,0.8486,0.6429,0.7624,0.5192
+Model_B_DataLens_Corrected,2,car,0.9874,0.1765,0.2878,0.1519
+Model_B_DataLens_Corrected,3,motorcycle,0.9169,1.0,1.0,0.7515
+Model_B_DataLens_Corrected,4,airplane,0.68,1.0,1.0,0.8
+Model_B_DataLens_Corrected,6,train,0.4156,1.0,1.0,1.0
+Model_B_DataLens_Corrected,7,truck,1.0,0.0,0.1193,0.0716
+Model_B_DataLens_Corrected,15,cat,0.8304,1.0,1.0,0.9
+Model_B_DataLens_Corrected,16,dog,0.4189,1.0,1.0,0.9
+Model_B_DataLens_Corrected,22,zebra,0.8324,1.0,1.0,0.9663
+Model_B_DataLens_Corrected,25,umbrella,0.0,0.0,0.3333,0.1667
+Model_B_DataLens_Corrected,26,handbag,1.0,0.0,0.0455,0.0318
+Model_B_DataLens_Corrected,27,tie,1.0,0.0,0.0667,0.0533
+Model_B_DataLens_Corrected,31,snowboard,1.0,0.0,0.1111,0.0778
+Model_B_DataLens_Corrected,32,sports ball,1.0,0.8306,1.0,0.701
+Model_B_DataLens_Corrected,33,kite,0.7614,0.6667,0.6263,0.2448
+Model_B_DataLens_Corrected,34,baseball bat,0.9383,1.0,1.0,0.6
+Model_B_DataLens_Corrected,35,baseball glove,0.4562,1.0,1.0,0.4
+Model_B_DataLens_Corrected,36,skateboard,0.6095,1.0,1.0,0.8
+Model_B_DataLens_Corrected,38,tennis racket,0.6928,1.0,1.0,0.7
+Model_B_DataLens_Corrected,40,wine glass,0.5339,0.8,0.8271,0.5699
+Model_B_DataLens_Corrected,41,cup,0.4269,0.3781,0.4934,0.3038
+Model_B_DataLens_Corrected,42,fork,0.6392,0.3333,0.3366,0.303
+Model_B_DataLens_Corrected,43,knife,0.3294,0.0941,0.5422,0.1384
+Model_B_DataLens_Corrected,44,spoon,1.0,0.0,0.0597,0.0324
+Model_B_DataLens_Corrected,53,pizza,0.7836,1.0,1.0,0.8144
+Model_B_DataLens_Corrected,55,cake,0.7763,1.0,1.0,0.9252
+Model_B_DataLens_Corrected,56,chair,0.0,0.0,0.1938,0.1238
+Model_B_DataLens_Corrected,57,couch,0.0,0.0,0.4,0.3002
+Model_B_DataLens_Corrected,58,potted plant,0.5934,1.0,1.0,0.8505
+Model_B_DataLens_Corrected,60,dining table,0.6686,0.75,0.5644,0.3129
+Model_B_DataLens_Corrected,61,toilet,1.0,0.0,1.0,0.9
+Model_B_DataLens_Corrected,63,laptop,1.0,0.0,0.1111,0.0778
+Model_B_DataLens_Corrected,64,mouse,1.0,0.0,0.3333,0.0333
+Model_B_DataLens_Corrected,65,remote,0.663,0.25,0.4224,0.3564
+Model_B_DataLens_Corrected,67,cell phone,1.0,0.0,0.0,0.0
+Model_B_DataLens_Corrected,68,microwave,0.5729,1.0,1.0,1.0
+Model_B_DataLens_Corrected,71,sink,0.7423,0.5,0.595,0.413
+Model_B_DataLens_Corrected,72,refrigerator,1.0,0.0,0.5,0.5
+Model_B_DataLens_Corrected,73,book,0.4464,0.25,0.5615,0.3145
+Model_B_DataLens_Corrected,74,clock,1.0,0.4795,0.8076,0.5764
+Model_B_DataLens_Corrected,75,vase,0.5642,1.0,1.0,1.0
+Model_B_DataLens_Corrected,77,teddy bear,1.0,0.0,0.1895,0.0963
+Model_B_DataLens_Corrected,79,toothbrush,1.0,0.8163,1.0,0.6416
+Model_C_Clean_Reference,0,person,0.8442,0.6193,0.7669,0.5296
+Model_C_Clean_Reference,2,car,0.9844,0.1765,0.2985,0.1526
+Model_C_Clean_Reference,3,motorcycle,1.0,0.9862,1.0,0.7515
+Model_C_Clean_Reference,4,airplane,0.6714,1.0,1.0,0.8
+Model_C_Clean_Reference,6,train,0.4066,1.0,1.0,1.0
+Model_C_Clean_Reference,7,truck,1.0,0.0,0.1171,0.0613
+Model_C_Clean_Reference,15,cat,0.8179,1.0,1.0,0.9
+Model_C_Clean_Reference,16,dog,0.5695,1.0,1.0,0.9
+Model_C_Clean_Reference,22,zebra,0.8275,1.0,1.0,0.9663
+Model_C_Clean_Reference,25,umbrella,0.0946,0.1892,0.5,0.25
+Model_C_Clean_Reference,26,handbag,1.0,0.0,0.2,0.16
+Model_C_Clean_Reference,27,tie,1.0,0.0,0.0588,0.0471
+Model_C_Clean_Reference,31,snowboard,1.0,0.0,0.0909,0.0636
+Model_C_Clean_Reference,32,sports ball,1.0,0.8454,1.0,0.701
+Model_C_Clean_Reference,33,kite,0.7918,0.6667,0.6572,0.2687
+Model_C_Clean_Reference,34,baseball bat,0.8501,1.0,1.0,0.7
+Model_C_Clean_Reference,35,baseball glove,0.4553,1.0,1.0,0.4
+Model_C_Clean_Reference,36,skateboard,0.6242,1.0,1.0,0.8
+Model_C_Clean_Reference,38,tennis racket,0.7019,1.0,1.0,0.8
+Model_C_Clean_Reference,40,wine glass,0.6313,0.8,0.835,0.5727
+Model_C_Clean_Reference,41,cup,0.4425,0.4042,0.5459,0.3516
+Model_C_Clean_Reference,42,fork,0.6336,0.3333,0.3366,0.3366
+Model_C_Clean_Reference,43,knife,0.5242,0.1636,0.6253,0.1387
+Model_C_Clean_Reference,44,spoon,1.0,0.0,0.0579,0.0298
+Model_C_Clean_Reference,53,pizza,0.8242,1.0,1.0,0.8168
+Model_C_Clean_Reference,55,cake,0.771,1.0,1.0,0.9252
+Model_C_Clean_Reference,56,chair,0.1109,0.1109,0.2014,0.1355
+Model_C_Clean_Reference,57,couch,0.0,0.0,0.3098,0.2622
+Model_C_Clean_Reference,58,potted plant,0.6616,1.0,1.0,0.8505
+Model_C_Clean_Reference,60,dining table,0.4276,0.75,0.3762,0.2396
+Model_C_Clean_Reference,61,toilet,1.0,0.0,0.5,0.45
+Model_C_Clean_Reference,63,laptop,1.0,0.0,0.125,0.0875
+Model_C_Clean_Reference,64,mouse,1.0,0.0,0.3333,0.0333
+Model_C_Clean_Reference,65,remote,1.0,0.4255,0.505,0.4307
+Model_C_Clean_Reference,67,cell phone,1.0,0.0,0.0,0.0
+Model_C_Clean_Reference,68,microwave,0.6272,1.0,1.0,1.0
+Model_C_Clean_Reference,71,sink,0.7242,0.5,0.505,0.404
+Model_C_Clean_Reference,72,refrigerator,1.0,0.0,0.3333,0.3333
+Model_C_Clean_Reference,73,book,0.5488,0.3232,0.6266,0.4161
+Model_C_Clean_Reference,74,clock,1.0,0.428,0.8317,0.5812
+Model_C_Clean_Reference,75,vase,0.5248,1.0,1.0,1.0
+Model_C_Clean_Reference,77,teddy bear,1.0,0.0,0.1958,0.1649
+Model_C_Clean_Reference,79,toothbrush,1.0,0.8341,1.0,0.6416

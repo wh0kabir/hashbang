@@ -1,0 +1,7 @@
+model,checkpoint,mAP@0.5,mAP@0.5:0.95,precision,recall,final_train_box_loss,final_val_box_loss,train_seconds,val_seconds,ms_per_val_image,peak_vram_mb,train_images,train_annotations,val_images,val_annotations
+Model_A_Corrupted,best,0.6312,0.4666,0.7615,0.5164,0.95,1.456,45.45,1.105,42.5,2113.5,112,823,26,190
+Model_A_Corrupted,last,0.3531,0.2338,0.7059,0.2729,0.95,1.456,45.45,1.082,41.62,2113.5,112,823,26,190
+Model_B_DataLens_Corrected,best,0.6347,0.4749,0.7239,0.5109,1.0469,1.469,43.41,1.501,57.73,2101.8,99,743,26,190
+Model_B_DataLens_Corrected,last,0.369,0.2201,0.4697,0.3402,1.0469,1.469,43.41,1.62,62.31,2101.8,99,743,26,190
+Model_C_Clean_Reference,best,0.6264,0.4757,0.7463,0.5246,0.9779,1.4198,44.32,1.148,44.15,2102.6,102,739,26,190
+Model_C_Clean_Reference,last,0.3618,0.2384,0.6161,0.3294,0.9779,1.4198,44.32,1.069,41.12,2102.6,102,739,26,190

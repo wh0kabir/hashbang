@@ -1,0 +1,25 @@
+{
+  "timestamp_utc": "2026-12-18T15:01:03.430907+00:00",
+  "gpu": "Tesla T4",
+  "gpu_vram_gb": 14.56,
+  "python": "3.13.18",
+  "torch": "2.14.1+cu130",
+  "torchvision": "0.29.1+cu130",
+  "ultralytics": "8.4.247",
+  "train_cfg": {
+    "model": "yolov8n.pt",
+    "epochs": 25,
+    "imgsz": 640,
+    "batch": 16,
+    "seed": 42,
+    "deterministic": true,
+    "optimizer": "SGD",
+    "lr0": 0.01,
+    "patience": 0,
+    "device": 0,
+    "workers": 2,
+    "verbose": false
+  },
+  "conf_flag": 0.7,
+  "conf_accept": 0.8
+}

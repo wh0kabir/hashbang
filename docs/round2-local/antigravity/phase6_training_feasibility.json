@@ -1,0 +1,55 @@
+{
+  "local_hardware": {
+    "cpu": "AMD Ryzen 7 7730U with Radeon Graphics (8 cores / 16 logical processors)",
+    "gpu_cuda_available": false,
+    "gpu_display_adapter": "AMD Radeon (TM) Graphics (integrated, no CUDA)",
+    "ram_gb": 15.4,
+    "disk_c_free_gb": 84.54,
+    "disk_c_used_gb": 391.13
+  },
+  "local_python_env": {
+    "venv_path": "DATALENS_ROOT\\datalens-ai\\.venv\\Scripts\\python.exe",
+    "python_version": "3.12.10",
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "opencv_python_headless": "5.1.0.95",
+    "pillow": "13.0.0",
+    "imagehash": "4.3.2",
+    "pyyaml": "6.0.4",
+    "missing_for_downstream_training": [
+      "ultralytics",
+      "pycocotools",
+      "CUDA/GPU"
+    ]
+  },
+  "feasibility_verdict": "INFEASIBLE_LOCALLY_FOR_FULL_3_ARM_TRAINING",
+  "rationale": "Local environment has CPU-only PyTorch (2.15.0+cpu, cuda: False), no CUDA GPU, and no ultralytics/pycocotools installed. Running 3 controlled training arms (Model A corrupted, Model B DataLens-corrected, Model C clean reference) for 50 epochs at 640x640 on CPU would require several hours and would not match GPU training dynamics. A self-contained Google Colab notebook (cloud_training/downstream_training_colab_v2.ipynb) targeting a Colab T4 GPU was created instead; no cloud workloads were uploaded or executed.",
+  "colab_notebook": {
+    "path": "DATALENS_ROOT\\round2-local\\antigravity\\cloud_training/downstream_training_colab_v2.ipynb",
+    "arms": [
+      "Model_A_Corrupted",
+      "Model_B_DataLens_Corrected",
+      "Model_C_Clean_Reference"
+    ],
+    "anti_leakage_control": "Splits original coco128 image stems (80% train / 20% val) BEFORE error injection and duplication; val split remains 100% clean across all arms.",
+    "shared_hyperparams": {
+      "model": "yolov8n.pt",
+      "epochs": 50,
+      "imgsz": 640,
+      "batch": 16,
+      "seed": 42,
+      "deterministic": true,
+      "optimizer": "SGD",
+      "lr0": 0.01,
+      "patience": 50
+    },
+    "metrics_evaluated": [
+      "mAP@0.5",
+      "mAP@0.5:0.95",
+      "precision",
+      "recall",
+      "per_class_AP50_AP_P_R"
+    ],
+    "simulator_disclosure": "Clearly labels [EXPERIMENTAL SIMULATOR] (rule fixes + Faster R-CNN MobileNetV3 >= 0.80) vs production DataLens human-in-the-loop workflow."
+  }
+}
